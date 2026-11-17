@@ -1,4 +1,6 @@
+(require 'cl-lib)
 (require 'midi-constants)
+(require 'midi-utils)
 
 (cl-defstruct (midi-meta-event (:type list) :named (:conc-name mme-))
   (subevent))
@@ -91,28 +93,28 @@ ms/quarter-note and assigns this value to ST"
   (make-sequence-number :msb (first bytes) :lsb (second bytes)))
 
 (cl-defun create-text-event (bytes)
-  (make-text-event :text (bytes-to-string bytes)))
+  (make-text-event :text (midi-bytes-to-string bytes)))
 
 (cl-defun create-copyright-notice (bytes)
-  (make-copyright-notice :text (bytes-to-string bytes)))
+  (make-copyright-notice :text (midi-bytes-to-string bytes)))
 
 (cl-defun create-sequence-or-track-name (bytes)
-  (make-sequence-or-track-name :text (bytes-to-string bytes)))
+  (make-sequence-or-track-name :text (midi-bytes-to-string bytes)))
 
 (cl-defun create-instrument-name (bytes)
-  (make-instrument-name :text (bytes-to-string bytes)))
+  (make-instrument-name :text (midi-bytes-to-string bytes)))
 
 (cl-defun create-lyrics (bytes)
-  (make-lyrics :text (bytes-to-string bytes)))
+  (make-lyrics :text (midi-bytes-to-string bytes)))
 
 (cl-defun create-marker (bytes)
-  (make-marker :text (bytes-to-string bytes)))
+  (make-marker :text (midi-bytes-to-string bytes)))
 
 (cl-defun create-cue-point (bytes)
-  (make-cue-point :text (bytes-to-string bytes)))
+  (make-cue-point :text (midi-bytes-to-string bytes)))
 
 (cl-defun create-other-text-event (bytes)
-  (make-other-text-event :text (bytes-to-string bytes)))
+  (make-other-text-event :text (midi-bytes-to-string bytes)))
 
 (cl-defun create-midi-channel-prefix (bytes)
   (make-midi-channel-prefix :channel (first bytes)))
@@ -159,39 +161,39 @@ ms/quarter-note and assigns this value to ST"
 
 ;;; Converters to byte lists
 (cl-defun sequence-number-to-bytes (e) 
-  (list 2 (sequence-number-msb) (sequence-number-lsb)))
+  (list 2 (sequence-number-msb e) (sequence-number-lsb e)))
 
 (cl-defun text-event-to-bytes (e)
   (list (length (text-event-text e))
-	(string-to-bytes (text-event-text e))))
+	(string-to-list (text-event-text e))))
 
 (cl-defun copyright-notice-to-bytes (e)
   (list (length (copyright-notice-text e))
-	(string-to-bytes (copyright-notice-text e))))
+	(string-to-list (copyright-notice-text e))))
 
 (cl-defun sequence-or-track-name-to-bytes (e)
   (list (length (sequence-or-track-name-text e))
-	(string-to-bytes (sequence-or-track-name-text e))))
+	(string-to-list (sequence-or-track-name-text e))))
 
 (cl-defun instrument-name-to-bytes (e)
   (list (length (instrument-name-text e))
-	(string-to-bytes (instrument-name-text e))))
+	(string-to-list (instrument-name-text e))))
 
 (cl-defun lyrics-to-bytes (e)
   (list (length (lyrics-text e))
-	(string-to-bytes (lyrics-text e))))
+	(string-to-list (lyrics-text e))))
 
 (cl-defun midi-marker-to-bytes (e)
   (list (length (midi-marker-text e))
-	(string-to-bytes (midi-marker-text e))))
+	(string-to-list (midi-marker-text e))))
 
 (cl-defun cue-point-to-bytes (e)
   (list (length (cue-point-text e))
-	(string-to-bytes (cue-point-text e))))
+	(string-to-list (cue-point-text e))))
 
 (cl-defun other-text-event-to-bytes (e)
   (list (length (other-text-event-text e))
-	(string-to-bytes (other-text-event-text e))))
+	(string-to-list (other-text-event-text e))))
 
 (cl-defun midi-channel-prefix-to-bytes (e)
   (list 1 (midi-channel-prefix-channel e)))

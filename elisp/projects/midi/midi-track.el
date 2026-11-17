@@ -1,4 +1,6 @@
+(require 'cl-lib)
 (require 'midi-event)
+(require 'midi-utils)
 
 (cl-defstruct (midi-track (:type list) :named (:conc-name mt-))
   (header-tag)
@@ -11,7 +13,7 @@
 (cl-defun read-midi-track ()
   "Reads a MIDI track into the corresponding struct in the Midi model.
 The MIDI header always starts with the string 'MTrk'."
-  (let* ((track-header-tag (bytes-to-string (read-bytes 4)))
+  (let* ((track-header-tag (midi-bytes-to-string (read-bytes 4)))
 	 (track-size (bytes-to-int (read-bytes 4)))
 	 (track-stop-position (+ track-size (read-position) -1))
 	 (events (cl-loop while (< (read-position) track-stop-position)
@@ -20,7 +22,7 @@ The MIDI header always starts with the string 'MTrk'."
 
 (cl-defun midi-track-to-bytes (track)
   (let ((track-bytes (flatten (apply #'append (mapcar #'midi-event-to-bytes (mt-events track))))))
-    (append (string-to-bytes (mt-header-tag track))
+    (append (string-to-list (mt-header-tag track))
 	    (int-to-bytes (length track-bytes) 4)
 	    track-bytes)))
 

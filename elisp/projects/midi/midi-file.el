@@ -1,5 +1,7 @@
+(require 'cl-lib)
 (require 'midi-track)
 (require 'midi-time-division)
+(require 'midi-utils)
 
 (cl-defstruct (midi-file (:type list) :named (:conc-name mf-))
   (original-file)
@@ -16,7 +18,7 @@ header. Format is 0, 1, 2."
   (with-file-readonly file
     (hexl-mode)
     (hexl-beginning-of-buffer 1)
-    (let* ((header-tag (bytes-to-string (read-bytes 4)))
+    (let* ((header-tag (midi-bytes-to-string (read-bytes 4)))
 	  (header-size (bytes-to-int (read-bytes 4)))
 	  (format-type (bytes-to-int (read-bytes 2)))
 	  (number-of-tracks (bytes-to-int (read-bytes 2)))
@@ -41,7 +43,7 @@ header. Format is 0, 1, 2."
 ``write-midi-file''
 `write-midi-file'
 write-midi-file"
-  (append (string-to-bytes (mf-header-tag mf))
+  (append (string-to-list (mf-header-tag mf))
 	  (int-to-bytes 6 4)
 	  (int-to-bytes (mf-format-type mf) 2)
 	  (int-to-bytes (length (mf-tracks mf)) 2)
@@ -107,8 +109,8 @@ write-midi-file"
 	 (mt1 (second (mf-tracks mf)))
 	 (es (mt-events mt1))
 	 (npce (make-program-change :instrument 'violin))
-	 (nce (make-midi-channel-event :channel 0 :sub-event npce))
-	 (ne (make-midi-event :delta-time 0 :sub-event nce)))
+	 (nce (make-midi-channel-event :channel 0 :subevent npce))
+	 (ne (make-midi-event :delta-time 0 :subevent nce)))
     (list-insert ne 1 es)
     (write-midi-file mf nfile)))
 

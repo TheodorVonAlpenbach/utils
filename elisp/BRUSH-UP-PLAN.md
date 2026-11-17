@@ -1935,6 +1935,11 @@ The hard-coded `test-io-byte-vector` function and unused `file-to-bytes`,
 stream API used by the MIDI modules remains.
 The internal `product-safe` and `product-safe-list` fallback functions were
 removed because modern integer multiplication preserves exact bignums.
+The generic `bytes-to-string` and `string-to-bytes` wrappers were retired.
+MIDI decoding now expresses the repeated unibyte construction through the
+namespaced `midi-bytes-to-string` helper, while encoding uses `string-to-list`
+directly. Focused MIDI tests cover the helper, text-event, and track-header
+byte conversion.
 The uncalled `list-move` and `swimming-relative-distances` stubs were removed
 because they had no implementation and their only tests asserted that they
 failed.
@@ -1960,8 +1965,6 @@ matched. They are safe retirement candidates once callers are checked.
 | `diff-current-time-msec` | `time-subtract` plus `float-time` | The standard operations preserve timestamp representation independence; multiply the result by 1000 for milliseconds. |
 | `unix-time` and `ms-unix-time` | `float-time` | The local versions additionally accept the broader `parse-time` designators. |
 | `yearweek-number` and `week-number` | `format-time-string` with `%G` and `%V` | Results agree at tested ISO-year boundaries after repairing exact first-Monday handling. |
-| `bytes-to-string` | `unibyte-string` | The local wrapper now delegates to the standard constructor and genuinely returns a unibyte string for bytes above 127. |
-| `string-to-bytes` | `string-to-list` | The local wrapper now delegates directly to the standard function. |
 | `current-year` | `format-time-string` with `%Y`, or `decoded-time-year` | Retained because it makes three date-helper signatures express intent rather than decoded-time representation. |
 
 ### Differ in edge cases — do not substitute blindly

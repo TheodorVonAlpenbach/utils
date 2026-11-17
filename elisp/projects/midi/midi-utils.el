@@ -2,13 +2,17 @@
 
 ;;; Commentary:
 
-;; Conversion helpers for MIDI variable-length quantities.
+;; Conversion helpers for MIDI byte streams and variable-length quantities.
 
 ;;; Code:
 
 (require 'cl-lib)
 (require 'mb-utils-io)
 (require 'mb-utils-math)
+
+(defun midi-bytes-to-string (bytes)
+  "Convert a list of MIDI BYTES to a unibyte string."
+  (apply #'unibyte-string bytes))
 
 (defun midi-read-variable-length-integer ()
   "Read a MIDI variable-length integer from the current hexl stream.

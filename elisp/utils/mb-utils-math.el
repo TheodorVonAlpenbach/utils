@@ -598,16 +598,6 @@ prefixed by zeros."
 (cl-defun byte-to-char (byte) (format "%c" byte))
 ;;(mapcar #'byte-to-2hex (read-bytes-from-buffer midi-buffer))
 
-(cl-defun bytes-to-string (bytes)
-  "Convert a list of 8-bit BYTES to a unibyte string."
-  (apply #'unibyte-string bytes))
-;;(bytes-to-string '(65 66 67 68))
-
-(cl-defun string-to-bytes (string)
-  "Convert unibyte STRING to a list of 8-bit bytes."
-  (string-to-list string))
-;;(string-to-bytes "ABCD") ==> (65 66 67 68)
-
 (cl-defun nth-bit (integer n)
   (logand 1 (ash integer (- n))))
 ;;(mapcar (bind #'nth-bit 16 1) (b-a 7 0))
