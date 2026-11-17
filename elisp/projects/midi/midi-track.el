@@ -1,3 +1,11 @@
+;;; midi-track.el --- Standard MIDI file tracks -*- lexical-binding: t; -*-
+
+;;; Commentary:
+
+;; Reading, writing, and querying standard MIDI file tracks.
+
+;;; Code:
+
 (require 'cl-lib)
 (require 'midi-event)
 (require 'midi-utils)
@@ -6,13 +14,10 @@
   (header-tag)
   (events))
 
-(cl-defun test-track (&optional (track-number 1)) (nth track-number (mf-tracks (test-midi))))
-;;(test-track)
-
 ;;; read/write
 (cl-defun read-midi-track ()
-  "Reads a MIDI track into the corresponding struct in the Midi model.
-The MIDI header always starts with the string 'MTrk'."
+  "Read a MIDI track into the corresponding model structure.
+The MIDI header always starts with the string \"MTrk\"."
   (let* ((track-header-tag (midi-bytes-to-string (read-bytes 4)))
 	 (track-size (bytes-to-int (read-bytes 4)))
 	 (track-stop-position (+ track-size (read-position) -1))
@@ -32,7 +37,6 @@ The MIDI header always starts with the string 'MTrk'."
 	 (format "Track %d\n" track-number)
 	 (cl-loop for me in (mt-events mt)
 	       collect (midi-event-to-string me))))
-;;(midi-track-to-string (test-track) 1)
 
 ;;; queries
 (cl-defun midi-track-with-absolute-times (mt &optional (factor 1))
@@ -43,10 +47,10 @@ The MIDI header always starts with the string 'MTrk'."
 	do (setf (me-delta-time e) 
 		 (* factor absolute-time)))
   mt)
-;;(midi-track-to-string (midi-track-with-absolute-times (test-track)) 1)
 
 (cl-defun mt-find-first-event (mt subsubtype)
   (cl-find subsubtype (mt-events mt) :key #'me-subsubtype))
-;;(mt-find-first-event (test-track 0) 'set-tempo)
 
 (provide 'midi-track)
+
+;;; midi-track.el ends here

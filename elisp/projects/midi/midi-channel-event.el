@@ -14,7 +14,6 @@
 
 (cl-defun filter-mce-subevents (mce-list subevent-types)
   (copy-if (bind #'member subevent-types) mce-list :key #'mce-subtype))
-;;(filter-mce-subevents (midi-channel-events (mt-events (test-track))) '(note-on))
 
 (cl-defstruct (note-off (:type list) :named)
   (pitch)

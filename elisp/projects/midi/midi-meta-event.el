@@ -1,6 +1,19 @@
+;;; midi-meta-event.el --- MIDI meta events -*- lexical-binding: t; -*-
+
+;;; Commentary:
+
+;; Structures and conversions for standard MIDI file meta events.
+
+;;; Code:
+
 (require 'cl-lib)
 (require 'midi-constants)
+(require 'midi-pitch)
 (require 'midi-utils)
+
+(declare-function me-subsubtype "midi-event")
+(declare-function struct-to-bytes-function "midi-event")
+(declare-function struct-to-string-function "midi-event")
 
 (cl-defstruct (midi-meta-event (:type list) :named (:conc-name mme-))
   (subevent))
@@ -9,7 +22,6 @@
 
 (cl-defun mme-subevents (mme-list subevent-types)
   (copy-if (bind #'member subevent-types) mme-list :key #'me-subsubtype))
-;;(filter-mme-subevents (midi-meta-events (mt-events (test-track 0))) '(set-tempo))
 
 
 ;;; subevent types
@@ -90,7 +102,7 @@ ms/quarter-note and assigns this value to ST"
 
 ;;; Reader functions
 (cl-defun create-sequence-number (bytes)
-  (make-sequence-number :msb (first bytes) :lsb (second bytes)))
+  (make-sequence-number :msb (car bytes) :lsb (cadr bytes)))
 
 (cl-defun create-text-event (bytes)
   (make-text-event :text (midi-bytes-to-string bytes)))
@@ -107,8 +119,8 @@ ms/quarter-note and assigns this value to ST"
 (cl-defun create-lyrics (bytes)
   (make-lyrics :text (midi-bytes-to-string bytes)))
 
-(cl-defun create-marker (bytes)
-  (make-marker :text (midi-bytes-to-string bytes)))
+(cl-defun create-midi-marker (bytes)
+  (make-midi-marker :text (midi-bytes-to-string bytes)))
 
 (cl-defun create-cue-point (bytes)
   (make-cue-point :text (midi-bytes-to-string bytes)))
@@ -117,9 +129,9 @@ ms/quarter-note and assigns this value to ST"
   (make-other-text-event :text (midi-bytes-to-string bytes)))
 
 (cl-defun create-midi-channel-prefix (bytes)
-  (make-midi-channel-prefix :channel (first bytes)))
+  (make-midi-channel-prefix :channel (car bytes)))
 
-(cl-defun create-end-of-track (bytes)
+(cl-defun create-end-of-track (_bytes)
   (make-end-of-track))
 
 (cl-defun create-set-tempo (bytes)
@@ -127,24 +139,24 @@ ms/quarter-note and assigns this value to ST"
 
 (cl-defun create-smpte-offset (bytes)
   (make-smpte-offset
-   :hours (first bytes)
-   :minutes (second bytes)
-   :seconds (third bytes)
-   :frames (fourth bytes)
-   :sub-frames (fifth bytes)))
+   :hours (nth 0 bytes)
+   :minutes (nth 1 bytes)
+   :seconds (nth 2 bytes)
+   :frames (nth 3 bytes)
+   :sub-frames (nth 4 bytes)))
 
 (cl-defun create-midi-time-signature (bytes)
   (make-midi-time-signature
-   :numerator (first bytes)
-   :denominator (second bytes)
-   :metronome-pulse (third bytes)
-   :32nd-notes-per-quarter-note (fourth bytes)))
+   :numerator (nth 0 bytes)
+   :denominator (nth 1 bytes)
+   :metronome-pulse (nth 2 bytes)
+   :32nd-notes-per-quarter-note (nth 3 bytes)))
 ;;(create-midi-time-signature nil)
 
 (cl-defun create-key-signature (bytes)
   (make-key-signature
-     :accidentals (signed-byte-to-int (first bytes))
-     :mode (midi-mode (second bytes))))
+     :accidentals (signed-byte-to-int (car bytes))
+     :mode (midi-mode (cadr bytes))))
 
 (cl-defun create-sequencer-specific (bytes)
   (make-sequencer-specific :blob bytes))
@@ -198,7 +210,7 @@ ms/quarter-note and assigns this value to ST"
 (cl-defun midi-channel-prefix-to-bytes (e)
   (list 1 (midi-channel-prefix-channel e)))
 
-(cl-defun end-of-track-to-bytes (e)
+(cl-defun end-of-track-to-bytes (_e)
   (list 0))
 
 (cl-defun set-tempo-to-bytes (e)
@@ -263,13 +275,13 @@ ms/quarter-note and assigns this value to ST"
 (cl-defun midi-channel-prefix-to-string (mc)
   (format "%d" (midi-channel-prefix-channel mc)))
 
-(cl-defun end-of-track-to-string (eot) "")
+(cl-defun end-of-track-to-string (_eot) "")
 
 (cl-defun set-tempo-to-string (st)
   (format "%d" (set-tempo-ms-per-quarter-note st)))
 
 (cl-defun smpte-offset-to-string (offset)
-  (format "%02d:%02d:%02d frames=%d subframes=&d"
+  (format "%02d:%02d:%02d frames=%d subframes=%d"
     (smpte-offset-hours offset)
     (smpte-offset-minutes offset)
     (smpte-offset-seconds offset)
@@ -299,3 +311,5 @@ ms/quarter-note and assigns this value to ST"
 	     (mme-subevent mme))))
 
 (provide 'midi-meta-event)
+
+;;; midi-meta-event.el ends here

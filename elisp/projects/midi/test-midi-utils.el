@@ -4,6 +4,7 @@
 (require 'midi-utils)
 (require 'midi-meta-event)
 (require 'midi-track)
+(require 'midi-file)
 
 (ert-deftest midi-utils-variable-length-decoding ()
   "Test decoding MIDI variable-length quantities from a hexl stream."
@@ -47,12 +48,72 @@
            (make-sequence-number :msb #x12 :lsb #x34))
           '(2 #x12 #x34))))
 
+(ert-deftest midi-utils-marker-parsing ()
+  (let ((marker (create-midi-marker '(65 66))))
+    (should (midi-marker-p marker))
+    (should (string= (midi-marker-text marker) "AB"))))
+
+(ert-deftest midi-utils-smpte-offset-formatting ()
+  (should
+   (string=
+    (smpte-offset-to-string
+     (make-smpte-offset :hours 1 :minutes 2 :seconds 3
+                        :frames 4 :sub-frames 5))
+    "01:02:03 frames=4 subframes=5")))
+
+(ert-deftest midi-utils-meta-event-filtering ()
+  (let* ((tempo-event
+          (make-midi-event
+           :delta-time 0
+           :subevent
+           (make-midi-meta-event
+            :subevent (make-set-tempo :ms-per-quarter-note 500000))))
+         (text-event
+          (make-midi-event
+           :delta-time 0
+           :subevent
+           (make-midi-meta-event
+            :subevent (make-text-event :text "text"))))
+         (track (make-midi-track :header-tag "MTrk"
+                                 :events (list tempo-event text-event))))
+    (should (equal (get-midi-meta-events track)
+                   (list tempo-event text-event)))
+    (should (equal (get-midi-meta-events track 'set-tempo)
+                   (list tempo-event)))))
+
 (ert-deftest midi-utils-empty-track-header-bytes ()
   (should
    (equal (midi-track-to-bytes
            (make-midi-track :header-tag (unibyte-string ?M ?T ?r ?k)
                             :events nil))
           '(?M ?T ?r ?k 0 0 0 0))))
+
+(ert-deftest midi-utils-reads-empty-midi-file ()
+  (let ((file (make-temp-file "empty-midi-")))
+    (unwind-protect
+        (progn
+          (with-temp-file file
+            (set-buffer-multibyte nil)
+            (insert (midi-bytes-to-string
+                     '(?M ?T ?h ?d 0 0 0 6
+                       0 0 0 0 0 96))))
+          (let ((midi-file (read-midi-file file)))
+            (should (string= (mf-header-tag midi-file) "MThd"))
+            (should (= (mf-format-type midi-file) 0))
+            (should-not (mf-tracks midi-file))))
+      (delete-file file))))
+
+(ert-deftest midi-utils-rejects-invalid-file-header-size ()
+  (let ((file (make-temp-file "invalid-midi-")))
+    (unwind-protect
+        (progn
+          (with-temp-file file
+            (set-buffer-multibyte nil)
+            (insert (midi-bytes-to-string
+                     '(?M ?T ?h ?d 0 0 0 5))))
+          (should-error (read-midi-file file)
+                        :type 'error))
+      (delete-file file))))
 
 (provide 'test-midi-utils)
 

@@ -376,9 +376,11 @@ The first subset is intentionally conservative:
   non-killing buffer clearing, buffer-selection and point semantics, error
   restoration, multi-buffer iteration, CSV parsing and serialization, and
   generic hexl byte-stream movement and validation.
-* [`test-midi-utils.el`](./projects/midi/test-midi-utils.el): two ERT tests for
-  MIDI variable-length quantity encoding and decoding at one- through
-  four-byte boundaries.
+* [`test-midi-utils.el`](./projects/midi/test-midi-utils.el): eleven ERT tests for
+  MIDI variable-length quantity encoding and decoding, unibyte conversion,
+  text and sequence events, marker parsing, SMPTE formatting, meta-event
+  filtering, empty-file parsing, track-header serialization, and invalid file
+  headers.
 * [`test-mb-utils-buffer.el`](./utils/test-mb-utils-buffer.el): sixteen ERT
   tests for buffer metadata, marks and regions, line navigation, editing,
   comments, word transformations, temporary files, save-as behavior, and the
@@ -619,9 +621,13 @@ namespaced tests cover the retained I/O contracts.
 [`midi-utils.el`](./projects/midi/midi-utils.el) now owns both encoding and
 decoding of MIDI variable-length quantities. Decoding uses the generic hexl
 byte-stream operations from `mb-utils-io` but keeps MIDI framing semantics in
-the MIDI project. Two focused tests cover the standard one- through four-byte
-encodings, including the corrected stream-order decoding of `#x81 #x00` as
-128.
+the MIDI project. The MIDI file, track, and meta-event modules now have lexical
+binding and explicit dependencies. Repairs cover marker construction, SMPTE
+subframe formatting, sequence-number serialization, meta-event filtering, and
+header-size validation. Unreferenced machine-specific `test-midi*` scratch
+helpers were retired; their only non-comment consumer was archived music
+analysis code. Eleven focused tests cover the standard variable-length encodings
+and the repaired model conversions.
 
 The maintained file list and load paths now live in
 [`test-manifest.el`](./tests/test-manifest.el). Both the batch entry point and

@@ -7,8 +7,6 @@
   (delta-time)
   (subevent))
 
-(cl-defun test-events () (mt-events (test-track)))
-
 ;;; queries
 (cl-defun me-subtype (me) (struct-type (me-subevent me)))
 
@@ -57,7 +55,6 @@
     ((midi-channel-event) (mce-subtype (me-subevent e)))
     ((midi-meta-event) (mme-subtype (me-subevent e)))
     ((midi-system-exclusive-event) (mse-subtype (me-subevent e)))))
-;;(mapcar #'me-subsubtype (mt-events (test-track)))
 
 (cl-defun me-subsubevent (e)
   "Returns the subevent of E's subevent"
@@ -65,7 +62,6 @@
     ((midi-channel-event) (mce-subevent (me-subevent e)))
     ((midi-meta-event) (mme-subevent (me-subevent e)))
     ((midi-system-exclusive-event) (mse-subevent (me-subevent e)))))
-;;(mapcar #'me-subsubevent (mt-events (test-track)))
 
 
 ;;; object related queries
@@ -80,12 +76,10 @@ program (instrument) changes."
 			(= (mce-channel (me-subevent me))
 			   channel))))
 	   events))
-;;(midi-channel-events (mt-events (test-track 1)) 0)
 
 (cl-defun midi-meta-events (events)
   "Extracts from EVENTS all midi meta events."
   (copy-if #'(lambda (me) (eq (me-subtype me) 'midi-meta-event))
 	   events))
-;;(midi-meta-events (mt-events (test-track 1)))
 
 (provide 'midi-event)

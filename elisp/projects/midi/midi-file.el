@@ -1,3 +1,11 @@
+;;; midi-file.el --- Standard MIDI file model and I/O -*- lexical-binding: t; -*-
+
+;;; Commentary:
+
+;; Reading, writing, and manipulating standard MIDI files.
+
+;;; Code:
+
 (require 'cl-lib)
 (require 'midi-track)
 (require 'midi-time-division)
@@ -10,21 +18,25 @@
   (time-division)
   (tracks))
 
+(defun midi-file--read-header-tag ()
+  "Read and return the current MIDI file header tag."
+  (let ((header-tag (midi-bytes-to-string (read-bytes 4)))
+        (header-size (bytes-to-int (read-bytes 4))))
+    (unless (= header-size 6)
+      (error "Invalid MIDI header size: %d" header-size))
+    header-tag))
+
 (cl-defun read-midi-file (file)
-  "Reads a MIDI file into an Emacs Lisp model.
-The MIDI header always starts with the string 'MThd'. The second
-element, 6, is just the size of the three last elements in the
-header. Format is 0, 1, 2."
+  "Read FILE into an Emacs Lisp MIDI model."
   (with-file-readonly file
     (hexl-mode)
     (hexl-beginning-of-buffer 1)
-    (let* ((header-tag (midi-bytes-to-string (read-bytes 4)))
-	  (header-size (bytes-to-int (read-bytes 4)))
-	  (format-type (bytes-to-int (read-bytes 2)))
-	  (number-of-tracks (bytes-to-int (read-bytes 2)))
-	  (time-division (bytes-to-time-division (read-bytes 2)))
-	  (tracks (cl-loop for i below number-of-tracks
-			collect (read-midi-track))))
+    (let* ((header-tag (midi-file--read-header-tag))
+	   (format-type (bytes-to-int (read-bytes 2)))
+	   (number-of-tracks (bytes-to-int (read-bytes 2)))
+	   (time-division (bytes-to-time-division (read-bytes 2)))
+	   (tracks (cl-loop repeat number-of-tracks
+			    collect (read-midi-track))))
       (make-midi-file
        :original-file file
        :header-tag header-tag
@@ -65,9 +77,9 @@ write-midi-file"
 ;;; manipulations
 (cl-defun mf-set-tempo (mf bpm)
   "Sets tempo in mf to BPM"
-  (let* ((mt (first (mf-tracks mf)))
+  (let* ((mt (car (mf-tracks mf)))
 	 (mes (midi-meta-events (mt-events mt)))
-	 (ste (me-subsubevent (first (mme-subevents mes '(set-tempo))))))
+	 (ste (me-subsubevent (car (mme-subevents mes '(set-tempo))))))
     (if ste
       (setf-tempo-bpm ste bpm)
       (error "Couldn't set tempo in midi file MF. The MF lacks an
@@ -79,52 +91,14 @@ write-midi-file"
   (mf-time-division mf))
 
 (cl-defun get-midi-meta-events (mt &optional type)
-  (remove-if-not #'(lambda (x)
-	       (and (eq (me-subtype x) 'midi-meta-event)
-		    (or (not type)
-			(eq (struct-type (mme-sub-event (me-sub-event x))) type))))
-	   (mt-events track)))
-;;(midi-meta-events (first (midi-file-tracks (test-midi))))
-;;(midi-meta-events (first (midi-file-tracks (test-midi))) 'set-tempo)
+  "Return meta events from MIDI track MT.
+When TYPE is non-nil, return only events whose subevent has that type."
+  (cl-loop for event in (midi-meta-events (mt-events mt))
+           when (or (null type)
+                    (eq (me-subsubtype event) type))
+           collect event))
 
-(cl-defun find-meta-event (track)
-  (copy-if #'(lambda (x) (eq (struct-type (midi-event-sub-event x)) 'mide-meta-event))
-	     (midi-track-events (first (midi-file-tracks track)))))
-
-
-;;; test functions
-(cl-defun test-midi-filename (&optional (n 1)) 
-  (nth n (list (concat *mb-lisp-dir* "midi/test.midi")
-	       (concat *mb-lisp-dir* "midi/data/000206b_.mid")
-	       "c:/Documents and Settings/matsb/My Documents/projects/UiO/project/bach-chorals/midi/000206b_.mid"
-	       "c:/emacs-22.1/site-lisp/mb-lisp/midi/test.midi")))
-;;(test-midi-filename)
-
-(cl-defun test-midi (&optional (n 1)) 
-  (read-midi-file (test-midi-filename n)))
-;;(test-midi 1)
-
-(cl-defun test-midi-edit-instruments (file nfile)
-  (let* ((mf (read-midi-file file))
-	 (mt1 (second (mf-tracks mf)))
-	 (es (mt-events mt1))
-	 (npce (make-program-change :instrument 'violin))
-	 (nce (make-midi-channel-event :channel 0 :subevent npce))
-	 (ne (make-midi-event :delta-time 0 :subevent nce)))
-    (list-insert ne 1 es)
-    (write-midi-file mf nfile)))
-
-(cl-defun test-midi-stupid-copy (file nfile)
-  (write-midi-file (read-midi-file file) nfile))
-;;(test-midi-stupid-copy "c:/emacs-22.1/site-lisp/mb-lisp/midi/test.midi" "c:/emacs-22.1/site-lisp/mb-lisp/midi/new.midi")
-
-(cl-defun test-midi-set-tempo (bpm filename &optional (nfile (file-name-append filename (format "-%d" bpm))))
-  "Sets new tempo in midi FILE. Result is flushed to NFILE."
-  (let ((mf (read-midi-file filename)))
-    (mf-set-tempo mf bpm)
-    (write-midi-file mf nfile)))
-;;(test-midi-set-tempo 110 "c:/Documents and Settings/matsb/My Documents/projects/UiO/Host-2012/2710/Oppgave1/Oppgave1-edit.midi")
-;;(test-midi-set-tempo 110 "c:/Documents and Settings/matsb/My Documents/My Files/Coro/odk/arr/koraler/505/continuo-505.midi")
-;;(test-midi-set-tempo 90 "c:/Documents and Settings/matsb/My Documents/My Files/Coro/odk/arr/koraler/505/chorus-505.midi")
 
 (provide 'midi-file)
+
+;;; midi-file.el ends here
