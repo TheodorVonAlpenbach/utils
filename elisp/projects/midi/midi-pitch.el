@@ -1,3 +1,16 @@
+;;; midi-pitch.el --- MIDI pitch conversion -*- lexical-binding: t; -*-
+
+;;; Commentary:
+
+;; Convert between MIDI pitch bytes, pitch names, keys, and modes.
+
+;;; Code:
+
+(require 'cl-lib)
+(require 'mb-sequences)
+(require 'mb-utils-div)
+(require 'midi-constants)
+
 (cl-defun midi-chrome-from-byte (pitch-byte) (mod pitch-byte 12))
 ;;(midi-chrome-from-byte 100) ==> 4
 (cl-defun midi-octave-byte (pitch-byte) (1- (/ pitch-byte 12)))
@@ -11,8 +24,9 @@ where PITCH-CLASS is in [0 11] and OCTAVE in [-1 9]."
 ;;(midi-split-pitch-byte 100) => (4 7) i.e. E 7
 
 (cl-defun midi-split-pitch-string (pitch-string)
-  "Splits PITCH-STRING into its pitch class and octave parts: (PITCH-CLASS OCTAVE).
-where PITCH-CLASS is an element in constant MIDI-PITCH-CLASSES and OCTAVE in [-1 9]."
+  "Split PITCH-STRING into its pitch class and octave parts.
+Return (PITCH-CLASS OCTAVE), where PITCH-CLASS is a MIDI pitch name
+and OCTAVE is in the range -1 through 9."
   (split-at-position pitch-string
      (if (string-match "#" pitch-string) 2 1)))
 ;;(midi-split-pitch-string "C#1") ==> ("C#" "1")
@@ -24,12 +38,12 @@ where PITCH-CLASS is an element in constant MIDI-PITCH-CLASSES and OCTAVE in [-1
 
 (cl-defun midi-chrome-byte (chrome-string)
   "Converts the PITCH-CLASS-INT to the corresponding pitch class string."
-  (position chrome-string midi-chromees :test #'string-equal))
+  (cl-position chrome-string midi-chromees :test #'string=))
 ;;(midi-chrome-byte "C#") ==> 1
 
 (cl-defun midi-pitch-string (pitch-byte)
   (let ((spb (midi-split-pitch-byte pitch-byte)))
-    (format "%s%d" (midi-chrome-string (first spb)) (second spb))))
+    (format "%s%d" (midi-chrome-string (car spb)) (cadr spb))))
 ;;(midi-pitch-string 100) ==> "E7"
 
 (cl-defun midi-pitch-byte-from-parts (chrome-byte octave-byte)
@@ -41,8 +55,8 @@ Almost to an inverse of midi-split-pitch-byte."
 (cl-defun midi-pitch-byte (pitch-string)
   "Converts PITCH-STRING to a pitch byte"
   (let ((sps (midi-split-pitch-string pitch-string)))
-    (midi-pitch-byte-from-parts (midi-chrome-byte (first sps))
-				(string-to-int (second sps)))))
+    (midi-pitch-byte-from-parts (midi-chrome-byte (car sps))
+				(string-to-number (cadr sps)))))
 ;;(midi-pitch-byte "E7") ==> 100
 
 ;;midi-key conversions
@@ -52,7 +66,9 @@ Almost to an inverse of midi-split-pitch-byte."
 ;;(midi-key-to-chrome -1 'minor) ==> "F"
 
 (cl-defun midi-chrome-to-key (chrome mode)
-  (- (position chrome (tmap-0-1 mode midi-key-chromees) :test #'string-equal) 7))
+  (- (cl-position chrome (tmap-0-1 mode midi-key-chromees)
+                  :test #'string=)
+     7))
 ;;(midi-chrome-to-key "F" 'minor) ==> -4
 
 (cl-defun midi-mode (mode-byte)
@@ -66,3 +82,5 @@ Almost to an inverse of midi-split-pitch-byte."
 ;;(midi-mode-byte 'minor) ==> 1
 
 (provide 'midi-pitch)
+
+;;; midi-pitch.el ends here

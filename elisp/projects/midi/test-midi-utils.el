@@ -35,6 +35,73 @@
     (should-not (multibyte-string-p string))
     (should (equal (string-to-list string) '(0 127 128 255)))))
 
+(ert-deftest midi-utils-pitch-round-trip ()
+  (dolist (case '((0 "C-1")
+                  (60 "C4")
+                  (127 "G9")))
+    (should (string= (midi-pitch-string (car case))
+                     (cadr case)))
+    (should (= (midi-pitch-byte (cadr case))
+               (car case)))))
+
+(ert-deftest midi-utils-program-numbering ()
+  (should (eq (midi-instrument-name 0) 'acoustic-grand-piano))
+  (should (= (midi-instrument-id 'acoustic-grand-piano) 0))
+  (should (eq (midi-instrument-name 127) 'gunshot))
+  (should (= (midi-instrument-id 'gunshot) 127)))
+
+(ert-deftest midi-utils-channel-event-byte-conversion ()
+  (should
+   (equal
+    (midi-channel-event-to-bytes
+     (make-midi-channel-event
+      :channel 2
+      :subevent (make-program-change :instrument 'violin)))
+    '(#xc2 40)))
+  (should
+   (equal
+    (midi-channel-event-to-bytes
+     (make-midi-channel-event
+      :channel 2
+      :subevent (make-note-aftertouch :pitch "C4" :pressure 70)))
+    '(#xa2 60 70)))
+  (should
+   (equal
+    (midi-channel-event-to-bytes
+     (make-midi-channel-event
+      :channel 2
+      :subevent (make-channel-aftertouch :pressure 70)))
+    '(#xd2 70)))
+  (should
+   (equal
+    (midi-channel-event-to-bytes
+     (make-midi-channel-event
+      :channel 2
+      :subevent (make-pitch-bend :value 8192)))
+    '(#xe2 0 64))))
+
+(ert-deftest midi-utils-channel-event-data-lengths ()
+  (dolist (case '((#xc2 (40 99) program-change 99)
+                  (#xe2 (0 64 99) pitch-bend 99)))
+    (with-temp-buffer
+      (set-buffer-multibyte nil)
+      (insert (midi-bytes-to-string (nth 1 case)))
+      (hexl-mode)
+      (hexl-beginning-of-buffer 1)
+      (let ((event (read-midi-channel-event (car case))))
+        (should (= (mce-channel event) 2))
+        (should (eq (mce-subtype event) (nth 2 case)))
+        (should (= (read-byte) (nth 3 case)))))))
+
+(ert-deftest midi-utils-time-division-round-trip ()
+  (dolist (case '(((0 96) ticks-per-beat 96)
+                  ((#x80 25) frames-per-second 25)))
+    (let ((division (bytes-to-time-division (car case))))
+      (should (eq (td-type division) (cadr case)))
+      (should (= (td-value division) (nth 2 case)))
+      (should (equal (time-division-to-bytes division)
+                     (car case))))))
+
 (ert-deftest midi-utils-text-event-byte-round-trip ()
   (let* ((bytes '(0 127 128 255))
          (event (create-text-event bytes)))

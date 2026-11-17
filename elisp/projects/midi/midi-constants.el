@@ -1,3 +1,20 @@
+;;; midi-constants.el --- Standard MIDI mappings -*- lexical-binding: t; -*-
+
+;;; Commentary:
+
+;; Numeric mappings for standard MIDI events, controllers, and instruments.
+
+;;; Code:
+
+(require 'cl-lib)
+(require 'mb-utils-div)
+
+(defvar midi-channel-events)
+(defvar midi-meta-events)
+(defvar controller-types)
+(defvar midi-instruments)
+(defvar midi-chromees)
+
 (cl-defun mce-type-id (type)
   (tmap-1-0 type midi-channel-events))
 ;;(mce-type-id 'note-off) ==> 8
@@ -23,15 +40,15 @@
 ;;(mme-type 9) ==> cue-point
 
 (cl-defun midi-instrument-id (instrument-name)
-  (tmap-1-0 instrument-name midi-instruments))
-;;(midi-instrument-id 'gunshot) ==> 128
+  (1- (tmap-1-0 instrument-name midi-instruments)))
+;;(midi-instrument-id 'gunshot) ==> 127
 
 (cl-defun midi-instrument-name (instrument-id)
-  (tmap-0-1 instrument-id midi-instruments))
-;;(midi-instrument-name 128) ==> gunshot
+  (tmap-0-1 (1+ instrument-id) midi-instruments))
+;;(midi-instrument-name 127) ==> gunshot
 
 (cl-defun midi-chrome-id (chrome)
-  (position chrome midi-chromees))
+  (cl-position chrome midi-chromees :test #'string=))
 ;;()
 
 (defconst midi-chromees '("C" "C#" "D" "D#" "E" "F" "F#" "G" "G#" "A" "A#" "B"))
@@ -331,3 +348,5 @@
   "(Format: list of elements on form (PROGRAM-ID INSTRUMENT-NAME COMMENT)")
 
 (provide 'midi-constants)
+
+;;; midi-constants.el ends here

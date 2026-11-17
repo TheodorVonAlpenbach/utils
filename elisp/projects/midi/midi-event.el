@@ -1,3 +1,12 @@
+;;; midi-event.el --- Standard MIDI events -*- lexical-binding: t; -*-
+
+;;; Commentary:
+
+;; Read, write, print, and query channel and meta events.
+
+;;; Code:
+
+(require 'cl-lib)
 (require 'midi-channel-event)
 (require 'midi-meta-event)
 (require 'midi-utils)
@@ -12,7 +21,7 @@
 
 ;;; read/write
 (cl-defun read-midi-event ()
-  (let ((delta-time (first (midi-read-variable-length-integer)))
+  (let ((delta-time (car (midi-read-variable-length-integer)))
 	(status-byte (read-byte)))
     (make-midi-event
      :delta-time delta-time
@@ -21,7 +30,7 @@
 		  (if (= status-byte #xff)
 		    (let* ((type-id (read-byte))
 			  (event-length
-                           (first (midi-read-variable-length-integer)))
+                           (car (midi-read-variable-length-integer)))
 			  (event-bytes (read-bytes event-length)))
 		      (read-midi-meta-event type-id event-bytes))
 		    (error "read-midi-system-exclusive-event is not implemented!"))))))
@@ -45,23 +54,20 @@
     (funcall (struct-to-string-function (struct-name (me-subevent me)))
 	     (me-subevent me))))
 
-(cl-defun midi-subsubtype (e) "Error: Use me-subsubtype instead")
-(cl-defun midi-subsubevent (e) "Error: Use me-subsubevent instead")
-
 ;;; object queries
 (cl-defun me-subsubtype (e)
-  "Probably obsolete"
+  "Return the type of event E's nested subevent."
   (cl-case (me-subtype e)
     ((midi-channel-event) (mce-subtype (me-subevent e)))
     ((midi-meta-event) (mme-subtype (me-subevent e)))
-    ((midi-system-exclusive-event) (mse-subtype (me-subevent e)))))
+    (otherwise (error "Unsupported MIDI event: %S" e))))
 
 (cl-defun me-subsubevent (e)
-  "Returns the subevent of E's subevent"
+  "Return event E's nested subevent."
   (cl-case (me-subtype e)
     ((midi-channel-event) (mce-subevent (me-subevent e)))
     ((midi-meta-event) (mme-subevent (me-subevent e)))
-    ((midi-system-exclusive-event) (mse-subevent (me-subevent e)))))
+    (otherwise (error "Unsupported MIDI event: %S" e))))
 
 
 ;;; object related queries
@@ -70,16 +76,19 @@
 If CHANNEL is not specified, it returns the midi channel events
 from all channels. Note. This methods discards
 program (instrument) changes."
-  (copy-if #'(lambda (me) 
-	       (and (eq (me-subtype me) 'midi-channel-event)
-		    (or (not (numberp channel))
-			(= (mce-channel (me-subevent me))
-			   channel))))
-	   events))
+  (cl-loop for event in events
+           when (and (eq (me-subtype event) 'midi-channel-event)
+                     (or (not (numberp channel))
+                         (= (mce-channel (me-subevent event))
+                            channel)))
+           collect event))
 
 (cl-defun midi-meta-events (events)
   "Extracts from EVENTS all midi meta events."
-  (copy-if #'(lambda (me) (eq (me-subtype me) 'midi-meta-event))
-	   events))
+  (cl-loop for event in events
+           when (eq (me-subtype event) 'midi-meta-event)
+           collect event))
 
 (provide 'midi-event)
+
+;;; midi-event.el ends here

@@ -1,3 +1,14 @@
+;;; midi-time-division.el --- MIDI time division -*- lexical-binding: t; -*-
+
+;;; Commentary:
+
+;; Convert the two-byte standard MIDI file time-division field.
+
+;;; Code:
+
+(require 'cl-lib)
+(require 'mb-utils-math)
+
 (cl-defstruct (time-division (:type list) :named (:conc-name td-))
   (type) ;'ticks-per-beat or 'frames-per-second
   (value))
@@ -7,16 +18,16 @@
 First bit defines time division type while the remaining 15 bits
 defines the value itself."
   (let* ((td-int (bytes-to-int bytes))
-	 (type-bit (nth-bit td-int 16))
+	 (type-bit (nth-bit td-int 15))
 	 (value (logand td-int #x7FFF)))
     (make-time-division
-     :type (nth type-bit '(frames-per-second ticks-per-beat))
+     :type (nth type-bit '(ticks-per-beat frames-per-second))
      :value value)))
 
 (cl-defun time-division-to-bytes (td)
   "Converts a time-division struct to MIDI file bytes."
-  (int-to-bytes (+ (* (position (td-type td)
-				  '(frames-per-second ticks-per-beat))
+  (int-to-bytes (+ (* (cl-position (td-type td)
+				     '(ticks-per-beat frames-per-second))
 			(expt 2 15))
 		     (td-value td))
 		2))
@@ -27,3 +38,5 @@ defines the value itself."
 ;;(time-division-to-string (mf-time-division (test-midi)))
 
 (provide 'midi-time-division)
+
+;;; midi-time-division.el ends here
