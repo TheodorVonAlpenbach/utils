@@ -9,6 +9,7 @@
 (require 'cl-lib)
 (require 'midi-channel-event)
 (require 'midi-meta-event)
+(require 'midi-system-exclusive-event)
 (require 'midi-utils)
 
 (cl-defstruct (midi-event (:type list) :named (:conc-name me-))
@@ -33,7 +34,7 @@
                            (car (midi-read-variable-length-integer)))
 			  (event-bytes (read-bytes event-length)))
 		      (read-midi-meta-event type-id event-bytes))
-		    (error "read-midi-system-exclusive-event is not implemented!"))))))
+		    (read-midi-system-exclusive-event status-byte))))))
 ;;(read-midi-file "c:/Documents and Settings/matsb/My Documents/projects/UiO/midi-files/bach-chorals/000206b_.mid")
 
 (cl-defun struct-to-bytes-function (struct)

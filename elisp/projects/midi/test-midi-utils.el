@@ -93,6 +93,28 @@
         (should (eq (mce-subtype event) (nth 2 case)))
         (should (= (read-byte) (nth 3 case)))))))
 
+(ert-deftest midi-utils-system-exclusive-event-round-trip ()
+  (dolist (bytes '((0 #xf0 3 1 2 #xf7)
+                   (0 #xf7 2 #x80 #x81)))
+    (with-temp-buffer
+      (set-buffer-multibyte nil)
+      (insert (midi-bytes-to-string bytes))
+      (hexl-mode)
+      (hexl-beginning-of-buffer 1)
+      (let ((event (read-midi-event)))
+        (should (midi-system-exclusive-event-p (me-subevent event)))
+        (should (equal (midi-event-to-bytes event) bytes))))))
+
+(ert-deftest midi-utils-system-exclusive-event-data-length ()
+  (with-temp-buffer
+    (set-buffer-multibyte nil)
+    (insert (midi-bytes-to-string '(0 #xf0 2 1 2 99)))
+    (hexl-mode)
+    (hexl-beginning-of-buffer 1)
+    (let ((event (read-midi-event)))
+      (should (equal (mse-data (me-subevent event)) '(1 2)))
+      (should (= (read-byte) 99)))))
+
 (ert-deftest midi-utils-time-division-round-trip ()
   (dolist (case '(((0 96) ticks-per-beat 96)
                   ((#x80 25) frames-per-second 25)))
