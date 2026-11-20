@@ -39,6 +39,13 @@
   (tmap-0-1 type-id midi-meta-events))
 ;;(mme-type 9) ==> cue-point
 
+(cl-defun mme-payload-length (type-id)
+  "Return the payload-length specification for meta event TYPE-ID."
+  (let ((definition (assq type-id midi-meta-events)))
+    (unless definition
+      (error "Unsupported MIDI meta event type: %#x" type-id))
+    (nth 2 definition)))
+
 (cl-defun midi-instrument-id (instrument-name)
   (1- (tmap-1-0 instrument-name midi-instruments)))
 ;;(midi-instrument-id 'gunshot) ==> 127
@@ -67,21 +74,21 @@
 
 (defconst midi-meta-events
   '((#x0	sequence-number		2)
-    (#x1	text-event		'string-length)	
-    (#x2	copyright-notice	'string-length)
-    (#x3	sequence-or-track-name	'string-length)
-    (#x4	instrument-name		'string-length)
-    (#x5	lyrics			'string-length)
-    (#x6	midi-marker		'string-length)
-    (#x7	cue-point		'string-length)
-    (#x9	other-text-event        'string-length)
+    (#x1	text-event		string-length)
+    (#x2	copyright-notice	string-length)
+    (#x3	sequence-or-track-name	string-length)
+    (#x4	instrument-name		string-length)
+    (#x5	lyrics			string-length)
+    (#x6	midi-marker		string-length)
+    (#x7	cue-point		string-length)
+    (#x9	other-text-event        string-length)
     (#x20	midi-channel-prefix	1)
     (#x2f	end-of-track		0)
     (#x51	set-tempo		3)
     (#x54	smpte-offset		5)
     (#x58	midi-time-signature	4)
     (#x59	key-signature		2)
-    (#x7f	sequencer-specific	'blob-length)))
+    (#x7f	sequencer-specific	blob-length)))
 
 (defconst controller-types
   '((0		bank-select				0-127	MSB)

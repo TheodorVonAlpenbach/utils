@@ -183,9 +183,17 @@ ms/quarter-note and assigns this value to ST"
   (intern-soft (format "create-%s" (symbol-name subevent))))
 
 (cl-defun read-midi-meta-event (type-id bytes)
-  (make-midi-meta-event
-   :subevent (funcall (create-mme-subevent-function (mme-type type-id))
-		       bytes)))
+  (let ((type (mme-type type-id))
+        (expected-length (mme-payload-length type-id))
+        (actual-length (length bytes)))
+    (when (and (numberp expected-length)
+               (/= actual-length expected-length))
+      (error "Invalid %S payload length: expected %d, got %d"
+             type expected-length actual-length))
+    (make-midi-meta-event
+     :subevent
+     (funcall (create-mme-subevent-function type)
+              bytes))))
 ;;(read-midi-meta-event 1 2)
 
 

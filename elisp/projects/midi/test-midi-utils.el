@@ -146,6 +146,13 @@
     (should (equal (text-event-to-bytes event)
                    (list (length bytes) bytes)))))
 
+(ert-deftest midi-utils-validates-meta-event-payload-length ()
+  (should-error (read-midi-meta-event #x51 '(1 2)))
+  (should-error (read-midi-meta-event #x10 nil))
+  (should
+   (text-event-p
+    (mme-subevent (read-midi-meta-event #x1 '(1 2 3 4))))))
+
 (ert-deftest midi-utils-sequence-number-to-bytes ()
   (should
    (equal (sequence-number-to-bytes
