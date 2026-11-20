@@ -199,52 +199,43 @@ ms/quarter-note and assigns this value to ST"
 
 ;;; Converters to byte lists
 (cl-defun sequence-number-to-bytes (e) 
-  (list 2 (sequence-number-msb e) (sequence-number-lsb e)))
+  (list (sequence-number-msb e) (sequence-number-lsb e)))
 
 (cl-defun text-event-to-bytes (e)
-  (list (length (text-event-text e))
-	(string-to-list (text-event-text e))))
+  (string-to-list (text-event-text e)))
 
 (cl-defun copyright-notice-to-bytes (e)
-  (list (length (copyright-notice-text e))
-	(string-to-list (copyright-notice-text e))))
+  (string-to-list (copyright-notice-text e)))
 
 (cl-defun sequence-or-track-name-to-bytes (e)
-  (list (length (sequence-or-track-name-text e))
-	(string-to-list (sequence-or-track-name-text e))))
+  (string-to-list (sequence-or-track-name-text e)))
 
 (cl-defun instrument-name-to-bytes (e)
-  (list (length (instrument-name-text e))
-	(string-to-list (instrument-name-text e))))
+  (string-to-list (instrument-name-text e)))
 
 (cl-defun lyrics-to-bytes (e)
-  (list (length (lyrics-text e))
-	(string-to-list (lyrics-text e))))
+  (string-to-list (lyrics-text e)))
 
 (cl-defun midi-marker-to-bytes (e)
-  (list (length (midi-marker-text e))
-	(string-to-list (midi-marker-text e))))
+  (string-to-list (midi-marker-text e)))
 
 (cl-defun cue-point-to-bytes (e)
-  (list (length (cue-point-text e))
-	(string-to-list (cue-point-text e))))
+  (string-to-list (cue-point-text e)))
 
 (cl-defun other-text-event-to-bytes (e)
-  (list (length (other-text-event-text e))
-	(string-to-list (other-text-event-text e))))
+  (string-to-list (other-text-event-text e)))
 
 (cl-defun midi-channel-prefix-to-bytes (e)
-  (list 1 (midi-channel-prefix-channel e)))
+  (list (midi-channel-prefix-channel e)))
 
 (cl-defun end-of-track-to-bytes (_e)
-  (list 0))
+  nil)
 
 (cl-defun set-tempo-to-bytes (e)
-  (list 3 (int-to-bytes (set-tempo-ms-per-quarter-note e) 3)))
+  (int-to-bytes (set-tempo-ms-per-quarter-note e) 3))
 
 (cl-defun smpte-offset-to-bytes (e)
-  (list 5
-        (logior
+  (list (logior
          (smpte-offset-hours e)
          (ash
           (midi-meta-event--encode-smpte-frame-rate
@@ -257,24 +248,25 @@ ms/quarter-note and assigns this value to ST"
 	(smpte-offset-sub-frames e)))
 
 (cl-defun midi-time-signature-to-bytes (e)
-  (list 4 
-	(midi-time-signature-numerator e)
+  (list (midi-time-signature-numerator e)
 	(midi-time-signature-denominator e)
 	(midi-time-signature-metronome-pulse e)
 	(midi-time-signature-32nd-notes-per-quarter-note e)))
 
 (cl-defun key-signature-to-bytes (e)
-  (list 2 
-	(int-to-signed-byte (key-signature-accidentals e))
+  (list (int-to-signed-byte (key-signature-accidentals e))
 	(midi-mode-byte (key-signature-mode e))))
 
 (cl-defun sequencer-specific-to-bytes (e)
-  (list (length (sequencer-specific-blob e))
-	(sequencer-specific-blob e)))
+  (sequencer-specific-blob e))
 
 (cl-defun midi-meta-event-to-bytes (mme)
+  (let ((payload
+         (funcall (struct-to-bytes-function (mme-subtype mme))
+                  (mme-subevent mme))))
     (append (list #xff (mme-type-id (mme-subtype mme)))
-	    (funcall (struct-to-bytes-function (mme-subtype mme)) (mme-subevent mme))))
+            (midi-int-to-variable-length-quantity (length payload))
+            payload)))
 
 ;;; print
 (cl-defun sequence-number-to-string (sn)

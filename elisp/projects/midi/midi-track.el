@@ -43,7 +43,8 @@ The MIDI header always starts with the string \"MTrk\"."
      :events (midi-track--read-events (read-bytes track-size)))))
 
 (cl-defun midi-track-to-bytes (track)
-  (let ((track-bytes (flatten (apply #'append (mapcar #'midi-event-to-bytes (mt-events track))))))
+  (let ((track-bytes
+         (apply #'append (mapcar #'midi-event-to-bytes (mt-events track)))))
     (append (string-to-list (mt-header-tag track))
 	    (int-to-bytes (length track-bytes) 4)
 	    track-bytes)))

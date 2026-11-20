@@ -60,7 +60,7 @@ write-midi-file"
 	  (int-to-bytes (mf-format-type mf) 2)
 	  (int-to-bytes (length (mf-tracks mf)) 2)
 	  (time-division-to-bytes (mf-time-division mf))
-	  (flatten (mapcar #'midi-track-to-bytes (mf-tracks mf)))))
+	  (apply #'append (mapcar #'midi-track-to-bytes (mf-tracks mf)))))
 
 ;;; print
 (cl-defun midi-file-to-string (mf)

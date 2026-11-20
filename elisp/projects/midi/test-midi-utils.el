@@ -144,7 +144,23 @@
          (event (create-text-event bytes)))
     (should-not (multibyte-string-p (text-event-text event)))
     (should (equal (text-event-to-bytes event)
-                   (list (length bytes) bytes)))))
+                   bytes))))
+
+(ert-deftest midi-utils-meta-event-variable-length-encoding ()
+  (let* ((text (make-string 128 ?A))
+         (event
+          (make-midi-event
+           :delta-time 0
+           :subevent
+           (make-midi-meta-event
+            :subevent (make-text-event :text text))))
+         (bytes (midi-event-to-bytes event))
+         (decoded (car (midi-track--read-events bytes))))
+    (should (equal (cl-subseq bytes 0 5)
+                   '(0 #xff #x1 #x81 0)))
+    (should
+     (string= (text-event-text (me-subsubevent decoded))
+              text))))
 
 (ert-deftest midi-utils-validates-meta-event-payload-length ()
   (should-error (read-midi-meta-event #x51 '(1 2)))
@@ -157,7 +173,7 @@
   (should
    (equal (sequence-number-to-bytes
            (make-sequence-number :msb #x12 :lsb #x34))
-          '(2 #x12 #x34))))
+          '(#x12 #x34))))
 
 (ert-deftest midi-utils-marker-parsing ()
   (let ((marker (create-midi-marker '(65 66))))
@@ -175,7 +191,7 @@
       (should (= (smpte-offset-frame-rate offset) (nth 1 case)))
       (should (eq (smpte-offset-drop-frame-p offset) (nth 2 case)))
       (should (equal (smpte-offset-to-bytes offset)
-                     (cons 5 bytes))))))
+                     bytes)))))
 
 (ert-deftest midi-utils-smpte-offset-formatting ()
   (should
@@ -211,6 +227,34 @@
            (make-midi-track :header-tag (unibyte-string ?M ?T ?r ?k)
                             :events nil))
           '(?M ?T ?r ?k 0 0 0 0))))
+
+(ert-deftest midi-utils-serialization-preserves-event-payloads ()
+  (let* ((blob (list 1 2 3))
+         (sequencer-event
+          (make-midi-event
+           :delta-time 0
+           :subevent
+           (make-midi-meta-event
+            :subevent (make-sequencer-specific :blob blob))))
+         (end-event
+          (make-midi-event
+           :delta-time 0
+           :subevent
+           (make-midi-meta-event :subevent (make-end-of-track))))
+         (first-track
+          (make-midi-track :header-tag "MTrk"
+                           :events (list sequencer-event end-event)))
+         (second-track
+          (make-midi-track :header-tag "MTrk" :events nil))
+         (midi-file
+          (make-midi-file
+           :header-tag "MThd"
+           :format-type 1
+           :time-division
+           (make-time-division :type 'ticks-per-beat :value 96)
+           :tracks (list first-track second-track))))
+    (midi-file-to-bytes midi-file)
+    (should (equal blob '(1 2 3)))))
 
 (ert-deftest midi-utils-reads-empty-midi-file ()
   (let ((file (make-temp-file "empty-midi-")))
