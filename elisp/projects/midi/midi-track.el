@@ -18,12 +18,12 @@
 (cl-defun read-midi-track ()
   "Read a MIDI track into the corresponding model structure.
 The MIDI header always starts with the string \"MTrk\"."
-  (let* ((track-header-tag (midi-bytes-to-string (read-bytes 4)))
-	 (track-size (bytes-to-int (read-bytes 4)))
-	 (track-stop-position (+ track-size (read-position) -1))
-	 (events (cl-loop while (< (read-position) track-stop-position)
-		       collect (read-midi-event))))
-    (make-midi-track :header-tag track-header-tag :events events)))
+  (cl-destructuring-bind (track-header-tag track-size)
+      (midi-read-chunk-header "MTrk")
+    (let* ((track-stop-position (+ track-size (read-position) -1))
+           (events (cl-loop while (< (read-position) track-stop-position)
+                            collect (read-midi-event))))
+      (make-midi-track :header-tag track-header-tag :events events))))
 
 (cl-defun midi-track-to-bytes (track)
   (let ((track-bytes (flatten (apply #'append (mapcar #'midi-event-to-bytes (mt-events track))))))

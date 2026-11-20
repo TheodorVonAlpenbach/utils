@@ -232,6 +232,32 @@
                         :type 'error))
       (delete-file file))))
 
+(ert-deftest midi-utils-rejects-invalid-file-header-tag ()
+  (let ((file (make-temp-file "invalid-midi-")))
+    (unwind-protect
+        (progn
+          (with-temp-file file
+            (set-buffer-multibyte nil)
+            (insert (midi-bytes-to-string
+                     '(?N ?o ?p ?e 0 0 0 6))))
+          (should-error (read-midi-file file)
+                        :type 'error))
+      (delete-file file))))
+
+(ert-deftest midi-utils-rejects-invalid-track-header-tag ()
+  (let ((file (make-temp-file "invalid-midi-")))
+    (unwind-protect
+        (progn
+          (with-temp-file file
+            (set-buffer-multibyte nil)
+            (insert (midi-bytes-to-string
+                     '(?M ?T ?h ?d 0 0 0 6
+                       0 0 0 1 0 96
+                       ?N ?o ?p ?e 0 0 0 0))))
+          (should-error (read-midi-file file)
+                        :type 'error))
+      (delete-file file))))
+
 (provide 'test-midi-utils)
 
 ;;; test-midi-utils.el ends here

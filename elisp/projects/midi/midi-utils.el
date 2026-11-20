@@ -14,6 +14,16 @@
   "Convert a list of MIDI BYTES to a unibyte string."
   (apply #'unibyte-string bytes))
 
+(defun midi-read-chunk-header (expected-tag)
+  "Read a MIDI chunk header and return its tag and payload size.
+Signal an error unless the four-byte tag equals EXPECTED-TAG."
+  (let ((tag (midi-bytes-to-string (read-bytes 4)))
+        (size (bytes-to-int (read-bytes 4))))
+    (unless (string= tag expected-tag)
+      (error "Invalid MIDI chunk tag: expected %S, got %S"
+             expected-tag tag))
+    (list tag size)))
+
 (defun midi-read-variable-length-integer ()
   "Read a MIDI variable-length integer from the current hexl stream.
 Return a list containing its decoded value and encoded byte count."

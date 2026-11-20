@@ -20,8 +20,8 @@
 
 (defun midi-file--read-header-tag ()
   "Read and return the current MIDI file header tag."
-  (let ((header-tag (midi-bytes-to-string (read-bytes 4)))
-        (header-size (bytes-to-int (read-bytes 4))))
+  (cl-destructuring-bind (header-tag header-size)
+      (midi-read-chunk-header "MThd")
     (unless (= header-size 6)
       (error "Invalid MIDI header size: %d" header-size))
     header-tag))
