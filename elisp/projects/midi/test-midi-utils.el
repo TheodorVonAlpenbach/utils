@@ -258,6 +258,38 @@
                         :type 'error))
       (delete-file file))))
 
+(ert-deftest midi-utils-reads-bounded-track-payload ()
+  (let ((file (make-temp-file "midi-track-")))
+    (unwind-protect
+        (progn
+          (with-temp-file file
+            (set-buffer-multibyte nil)
+            (insert (midi-bytes-to-string
+                     '(?M ?T ?h ?d 0 0 0 6
+                       0 0 0 1 0 96
+                       ?M ?T ?r ?k 0 0 0 4
+                       0 #x90 60 64))))
+          (let* ((midi-file (read-midi-file file))
+                 (event (car (mt-events (car (mf-tracks midi-file))))))
+            (should (eq (me-subsubtype event) 'note-on))
+            (should (= (note-on-velocity (me-subsubevent event)) 64))))
+      (delete-file file))))
+
+(ert-deftest midi-utils-rejects-event-beyond-track-payload ()
+  (let ((file (make-temp-file "invalid-midi-track-")))
+    (unwind-protect
+        (progn
+          (with-temp-file file
+            (set-buffer-multibyte nil)
+            (insert (midi-bytes-to-string
+                     '(?M ?T ?h ?d 0 0 0 6
+                       0 0 0 1 0 96
+                       ?M ?T ?r ?k 0 0 0 3
+                       0 #x90 60))))
+          (should-error (read-midi-file file)
+                        :type 'error))
+      (delete-file file))))
+
 (provide 'test-midi-utils)
 
 ;;; test-midi-utils.el ends here

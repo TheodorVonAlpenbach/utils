@@ -15,15 +15,31 @@
   (events))
 
 ;;; read/write
+(defun midi-track--read-events (track-bytes)
+  "Read events from the bounded payload TRACK-BYTES.
+Append a sentinel so consuming the final payload byte advances the
+hexl cursor to the exact payload boundary."
+  (let ((track-size (length track-bytes)))
+    (with-temp-buffer
+      (set-buffer-multibyte nil)
+      (insert (midi-bytes-to-string (append track-bytes '(0))))
+      (hexl-mode)
+      (hexl-beginning-of-buffer 1)
+      (cl-loop while (< (read-position) track-size)
+               for event = (read-midi-event)
+               do (when (> (read-position) track-size)
+                    (error "MIDI event exceeds declared track size: %d"
+                           track-size))
+               collect event))))
+
 (cl-defun read-midi-track ()
   "Read a MIDI track into the corresponding model structure.
 The MIDI header always starts with the string \"MTrk\"."
   (cl-destructuring-bind (track-header-tag track-size)
       (midi-read-chunk-header "MTrk")
-    (let* ((track-stop-position (+ track-size (read-position) -1))
-           (events (cl-loop while (< (read-position) track-stop-position)
-                            collect (read-midi-event))))
-      (make-midi-track :header-tag track-header-tag :events events))))
+    (make-midi-track
+     :header-tag track-header-tag
+     :events (midi-track--read-events (read-bytes track-size)))))
 
 (cl-defun midi-track-to-bytes (track)
   (let ((track-bytes (flatten (apply #'append (mapcar #'midi-event-to-bytes (mt-events track))))))
