@@ -76,19 +76,26 @@ write-midi-file"
 
 ;;; manipulations
 (cl-defun mf-set-tempo (mf bpm)
-  "Sets tempo in mf to BPM"
-  (let* ((mt (car (mf-tracks mf)))
-	 (mes (midi-meta-events (mt-events mt)))
-	 (ste (me-subsubevent (car (mme-subevents mes '(set-tempo))))))
-    (if ste
-      (setf-tempo-bpm ste bpm)
-      (error "Couldn't set tempo in midi file MF. The MF lacks an
-      existing set-tempo event. This version doesn't support
-      adding a new one"))))
+  "Set the existing tempo event in MF to BPM."
+  (let* ((track (car (mf-tracks mf)))
+         (tempo-event
+          (and track
+               (car
+                (mme-subevents
+                 (midi-meta-events (mt-events track))
+                 '(set-tempo))))))
+    (unless tempo-event
+      (error "MIDI file has no set-tempo event"))
+    (setf-tempo-bpm (me-subsubevent tempo-event) bpm)))
 
 ;;; queries
 (cl-defun midi-file-ticks-per-beat (mf)
-  (mf-time-division mf))
+  "Return MF's ticks per beat.
+Signal an error when MF uses SMPTE time division."
+  (let ((division (mf-time-division mf)))
+    (unless (eq (td-type division) 'ticks-per-beat)
+      (error "MIDI file uses %S time division" (td-type division)))
+    (td-value division)))
 
 (cl-defun get-midi-meta-events (mt &optional type)
   "Return meta events from MIDI track MT.

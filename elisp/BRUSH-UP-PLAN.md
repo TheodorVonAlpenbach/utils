@@ -640,9 +640,11 @@ status between tracks. Meta-event parsing rejects unknown types and payloads
 whose lengths disagree with fixed-length event definitions. Meta-event
 serialization applies variable-length payload framing centrally, including
 payloads of 128 bytes or more, and now produces flat byte lists throughout
-without destructively joining model-owned payload lists.
+without destructively joining model-owned payload lists. File-model queries now
+return the numeric ticks-per-beat value and reject SMPTE division, while tempo
+updates report a missing tempo event explicitly.
 Unreferenced machine-specific `test-midi*` scratch helpers were retired; their
-only non-comment consumer was archived music analysis code. Thirty focused
+only non-comment consumer was archived music analysis code. Thirty-three focused
 tests cover the standard variable-length encodings and the repaired model
 conversions.
 

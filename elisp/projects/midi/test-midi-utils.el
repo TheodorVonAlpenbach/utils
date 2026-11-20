@@ -221,6 +221,44 @@
     (should (equal (get-midi-meta-events track 'set-tempo)
                    (list tempo-event)))))
 
+(ert-deftest midi-utils-sets-existing-tempo ()
+  (let* ((tempo (make-set-tempo :ms-per-quarter-note 1000000))
+         (midi-file
+          (make-midi-file
+           :tracks
+           (list
+            (make-midi-track
+             :events
+             (list
+              (make-midi-event
+               :delta-time 0
+               :subevent
+               (make-midi-meta-event :subevent tempo))))))))
+    (mf-set-tempo midi-file 120)
+    (should (= (set-tempo-ms-per-quarter-note tempo) 500000))))
+
+(ert-deftest midi-utils-rejects-setting-missing-tempo ()
+  (should-error
+   (mf-set-tempo
+    (make-midi-file
+     :tracks (list (make-midi-track :events nil)))
+    120)
+   :type 'error))
+
+(ert-deftest midi-utils-midi-file-ticks-per-beat ()
+  (should
+   (= (midi-file-ticks-per-beat
+       (make-midi-file
+        :time-division
+        (make-time-division :type 'ticks-per-beat :value 96)))
+      96))
+  (should-error
+   (midi-file-ticks-per-beat
+    (make-midi-file
+     :time-division
+     (make-time-division
+      :type 'frames-per-second :value 24 :ticks-per-frame 40)))))
+
 (ert-deftest midi-utils-empty-track-header-bytes ()
   (should
    (equal (midi-track-to-bytes
