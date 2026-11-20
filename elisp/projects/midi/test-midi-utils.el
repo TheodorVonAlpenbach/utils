@@ -142,13 +142,26 @@
     (should (midi-marker-p marker))
     (should (string= (midi-marker-text marker) "AB"))))
 
+(ert-deftest midi-utils-smpte-offset-round-trip ()
+  (dolist (case '((#x01 24 nil)
+                  (#x21 25 nil)
+                  (#x41 30 t)
+                  (#x61 30 nil)))
+    (let* ((bytes (list (car case) 2 3 4 5))
+           (offset (create-smpte-offset bytes)))
+      (should (= (smpte-offset-hours offset) 1))
+      (should (= (smpte-offset-frame-rate offset) (nth 1 case)))
+      (should (eq (smpte-offset-drop-frame-p offset) (nth 2 case)))
+      (should (equal (smpte-offset-to-bytes offset)
+                     (cons 5 bytes))))))
+
 (ert-deftest midi-utils-smpte-offset-formatting ()
   (should
    (string=
     (smpte-offset-to-string
      (make-smpte-offset :hours 1 :minutes 2 :seconds 3
                         :frames 4 :sub-frames 5))
-    "01:02:03 frames=4 subframes=5")))
+    "01:02:03 frames=4 subframes=5 fps=24")))
 
 (ert-deftest midi-utils-meta-event-filtering ()
   (let* ((tempo-event

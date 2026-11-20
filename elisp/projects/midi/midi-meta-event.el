@@ -74,17 +74,14 @@ ms/quarter-note and assigns this value to ST"
   (setf (set-tempo-ms-per-quarter-note st)
 	(round (/ (* 60 1000000) bpm))))
 
-;; TODO! NB! Handling of this event is a bit simplified. The fram rate
-;; is hidden in the hour byte as follows:
-;; 0rrhhhhh
-;; where for rr:  00=24 fps, 01=25 fps, 10=30 fps (drop frame), 11=30 fps
-;; what is drop frame?
 (cl-defstruct (smpte-offset (:type list) :named)
   (hours)
   (minutes)
   (seconds)
   (frames)
-  (sub-frames))
+  (sub-frames)
+  (frame-rate 24)
+  (drop-frame-p nil))
 
 (cl-defstruct (midi-time-signature (:type list) :named)
   (numerator)
@@ -137,13 +134,34 @@ ms/quarter-note and assigns this value to ST"
 (cl-defun create-set-tempo (bytes)
   (make-set-tempo :ms-per-quarter-note (bytes-to-int bytes)))
 
+(cl-defun midi-meta-event--decode-smpte-frame-rate (hour-byte)
+  (cl-case (logand (ash hour-byte -5) #x3)
+    (0 '(24 nil))
+    (1 '(25 nil))
+    (2 '(30 t))
+    (3 '(30 nil))))
+
+(cl-defun midi-meta-event--encode-smpte-frame-rate (frame-rate drop-frame-p)
+  (cond ((and (= frame-rate 24) (not drop-frame-p)) 0)
+        ((and (= frame-rate 25) (not drop-frame-p)) 1)
+        ((and (= frame-rate 30) drop-frame-p) 2)
+        ((and (= frame-rate 30) (not drop-frame-p)) 3)
+        (t (error "Invalid SMPTE frame rate: %S%s"
+                  frame-rate
+                  (if drop-frame-p " drop-frame" "")))))
+
 (cl-defun create-smpte-offset (bytes)
-  (make-smpte-offset
-   :hours (nth 0 bytes)
-   :minutes (nth 1 bytes)
-   :seconds (nth 2 bytes)
-   :frames (nth 3 bytes)
-   :sub-frames (nth 4 bytes)))
+  (let ((hour-byte (car bytes)))
+    (cl-destructuring-bind (frame-rate drop-frame-p)
+        (midi-meta-event--decode-smpte-frame-rate hour-byte)
+      (make-smpte-offset
+       :hours (logand hour-byte #x1f)
+       :minutes (nth 1 bytes)
+       :seconds (nth 2 bytes)
+       :frames (nth 3 bytes)
+       :sub-frames (nth 4 bytes)
+       :frame-rate frame-rate
+       :drop-frame-p drop-frame-p))))
 
 (cl-defun create-midi-time-signature (bytes)
   (make-midi-time-signature
@@ -217,8 +235,14 @@ ms/quarter-note and assigns this value to ST"
   (list 3 (int-to-bytes (set-tempo-ms-per-quarter-note e) 3)))
 
 (cl-defun smpte-offset-to-bytes (e)
-  (list 5 
-	(smpte-offset-hours e)
+  (list 5
+        (logior
+         (smpte-offset-hours e)
+         (ash
+          (midi-meta-event--encode-smpte-frame-rate
+           (smpte-offset-frame-rate e)
+           (smpte-offset-drop-frame-p e))
+          5))
 	(smpte-offset-minutes e)
 	(smpte-offset-seconds e)
 	(smpte-offset-frames e)
@@ -281,12 +305,14 @@ ms/quarter-note and assigns this value to ST"
   (format "%d" (set-tempo-ms-per-quarter-note st)))
 
 (cl-defun smpte-offset-to-string (offset)
-  (format "%02d:%02d:%02d frames=%d subframes=%d"
+  (format "%02d:%02d:%02d frames=%d subframes=%d fps=%d%s"
     (smpte-offset-hours offset)
     (smpte-offset-minutes offset)
     (smpte-offset-seconds offset)
     (smpte-offset-frames offset)
-    (smpte-offset-sub-frames offset)))
+    (smpte-offset-sub-frames offset)
+    (smpte-offset-frame-rate offset)
+    (if (smpte-offset-drop-frame-p offset) " drop-frame" "")))
 
 (cl-defun midi-time-signature-to-string (ts)
   (format "%d/%d MM=:%d 32nds/quarters=%d"

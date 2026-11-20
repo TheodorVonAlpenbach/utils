@@ -629,10 +629,11 @@ modules likewise load independently with lexical binding. Program numbers now
 map correctly between zero-based MIDI bytes and the human-numbered instrument
 table; note and channel pressure, pitch bend, and one-byte channel events are
 implemented; system exclusive `F0` and `F7` events round-trip with their
-variable-length payload framing; and the time-division high bit now follows
-the MIDI format.
+variable-length payload framing; SMPTE offsets retain the frame rate and
+drop-frame flag encoded in the hour byte; and the time-division high bit now
+follows the MIDI format.
 Unreferenced machine-specific `test-midi*` scratch helpers were retired; their
-only non-comment consumer was archived music analysis code. Eighteen focused
+only non-comment consumer was archived music analysis code. Nineteen focused
 tests cover the standard variable-length encodings and the repaired model
 conversions.
 
