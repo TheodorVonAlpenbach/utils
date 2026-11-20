@@ -630,10 +630,10 @@ map correctly between zero-based MIDI bytes and the human-numbered instrument
 table; note and channel pressure, pitch bend, and one-byte channel events are
 implemented; system exclusive `F0` and `F7` events round-trip with their
 variable-length payload framing; SMPTE offsets retain the frame rate and
-drop-frame flag encoded in the hour byte; and the time-division high bit now
-follows the MIDI format.
+drop-frame flag encoded in the hour byte; and time division now distinguishes
+ticks per beat from the signed SMPTE frame-rate byte and ticks-per-frame byte.
 Unreferenced machine-specific `test-midi*` scratch helpers were retired; their
-only non-comment consumer was archived music analysis code. Nineteen focused
+only non-comment consumer was archived music analysis code. Twenty focused
 tests cover the standard variable-length encodings and the repaired model
 conversions.
 

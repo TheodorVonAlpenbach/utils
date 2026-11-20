@@ -116,13 +116,28 @@
       (should (= (read-byte) 99)))))
 
 (ert-deftest midi-utils-time-division-round-trip ()
-  (dolist (case '(((0 96) ticks-per-beat 96)
-                  ((#x80 25) frames-per-second 25)))
+  (dolist (case
+           (append
+            '(((1 #xe0) ticks-per-beat 480 nil))
+            (cl-loop for frame-rate in midi-smpte-frame-rates
+                     collect
+                     (list (list (- 256 frame-rate) 40)
+                           'frames-per-second
+                           frame-rate
+                           40))))
     (let ((division (bytes-to-time-division (car case))))
       (should (eq (td-type division) (cadr case)))
       (should (= (td-value division) (nth 2 case)))
+      (should (equal (td-ticks-per-frame division) (nth 3 case)))
       (should (equal (time-division-to-bytes division)
                      (car case))))))
+
+(ert-deftest midi-utils-rejects-invalid-time-division ()
+  (should-error (bytes-to-time-division '(#x80 40)))
+  (should-error
+   (time-division-to-bytes
+    (make-time-division
+     :type 'frames-per-second :value 24 :ticks-per-frame 0))))
 
 (ert-deftest midi-utils-text-event-byte-round-trip ()
   (let* ((bytes '(0 127 128 255))
