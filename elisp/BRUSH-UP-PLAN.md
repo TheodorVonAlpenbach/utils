@@ -634,9 +634,11 @@ drop-frame flag encoded in the hour byte; and time division now distinguishes
 ticks per beat from the signed SMPTE frame-rate byte and ticks-per-frame byte.
 File and track chunk headers are decoded through one helper and reject tags
 other than `MThd` and `MTrk`. Track events are parsed from an isolated payload,
-so malformed events cannot consume bytes from the following chunk.
+so malformed events cannot consume bytes from the following chunk. A
+track-local reader state supports channel-event running status without leaking
+status between tracks.
 Unreferenced machine-specific `test-midi*` scratch helpers were retired; their
-only non-comment consumer was archived music analysis code. Twenty-four focused
+only non-comment consumer was archived music analysis code. Twenty-seven focused
 tests cover the standard variable-length encodings and the repaired model
 conversions.
 

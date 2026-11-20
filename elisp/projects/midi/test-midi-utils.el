@@ -290,6 +290,38 @@
                         :type 'error))
       (delete-file file))))
 
+(ert-deftest midi-utils-reads-channel-running-status ()
+  (let ((events
+         (midi-track--read-events
+          '(0 #x90 60 64
+            10 62 65
+            0 #xc0 40
+            0 41))))
+    (should (= (length events) 4))
+    (should (= (me-delta-time (cadr events)) 10))
+    (should (equal
+             (cl-loop for event in (cl-subseq events 0 2)
+                      collect (note-on-pitch (me-subsubevent event)))
+             '("C4" "D4")))
+    (should (equal
+             (cl-loop for event in (cl-subseq events 2)
+                      collect (program-change-instrument
+                               (me-subsubevent event)))
+             '(violin viola)))))
+
+(ert-deftest midi-utils-rejects-running-status-without-channel-status ()
+  (should-error
+   (midi-track--read-events '(0 60 64))
+   :type 'error))
+
+(ert-deftest midi-utils-meta-event-clears-running-status ()
+  (should-error
+   (midi-track--read-events
+    '(0 #x90 60 64
+      0 #xff #x2f 0
+      0 62 65))
+   :type 'error))
+
 (provide 'test-midi-utils)
 
 ;;; test-midi-utils.el ends here

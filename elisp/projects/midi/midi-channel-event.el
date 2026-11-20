@@ -83,13 +83,18 @@
 (cl-defun create-mce-subevent-function (subevent)
   (intern-soft (format "create-%s" (symbol-name subevent))))
 
-(cl-defun read-midi-channel-event (status-byte)
+(cl-defun read-midi-channel-event (status-byte &optional first-data-byte)
   (cl-destructuring-bind (type-id channel) (split-byte status-byte)
     (let* ((type (mce-type type-id))
            (creator (create-mce-subevent-function type))
-           (arguments (if (memq type '(program-change channel-aftertouch))
-			(read-bytes 1)
-			(read-bytes 2))))
+           (argument-count
+            (if (memq type '(program-change channel-aftertouch))
+              1
+              2))
+           (arguments
+            (if first-data-byte
+              (cons first-data-byte (read-bytes (1- argument-count)))
+              (read-bytes argument-count))))
       (make-midi-channel-event
        :channel channel
        :subevent (apply creator arguments)))))

@@ -19,14 +19,15 @@
   "Read events from the bounded payload TRACK-BYTES.
 Append a sentinel so consuming the final payload byte advances the
 hexl cursor to the exact payload boundary."
-  (let ((track-size (length track-bytes)))
+  (let ((track-size (length track-bytes))
+        (reader (make-midi-event-reader)))
     (with-temp-buffer
       (set-buffer-multibyte nil)
       (insert (midi-bytes-to-string (append track-bytes '(0))))
       (hexl-mode)
       (hexl-beginning-of-buffer 1)
       (cl-loop while (< (read-position) track-size)
-               for event = (read-midi-event)
+               for event = (read-midi-event reader)
                do (when (> (read-position) track-size)
                     (error "MIDI event exceeds declared track size: %d"
                            track-size))

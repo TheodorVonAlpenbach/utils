@@ -17,24 +17,47 @@
   (delta-time)
   (subevent))
 
+(cl-defstruct midi-event-reader
+  "Hold state needed while reading one MIDI track."
+  (running-status))
+
 ;;; queries
 (cl-defun me-subtype (me) (struct-type (me-subevent me)))
 
 ;;; read/write
-(cl-defun read-midi-event ()
-  (let ((delta-time (car (midi-read-variable-length-integer)))
-	(status-byte (read-byte)))
+(defun midi-event--read-subevent (status-byte first-data-byte)
+  (cond ((< status-byte #xf0)
+         (read-midi-channel-event status-byte first-data-byte))
+        ((= status-byte #xff)
+         (let* ((type-id (read-byte))
+                (event-length
+                 (car (midi-read-variable-length-integer)))
+                (event-bytes (read-bytes event-length)))
+           (read-midi-meta-event type-id event-bytes)))
+        (t
+         (read-midi-system-exclusive-event status-byte))))
+
+(cl-defun read-midi-event (&optional reader)
+  "Read one MIDI event, using running status stored in READER.
+When READER is nil, the event must contain an explicit status byte."
+  (let* ((delta-time (car (midi-read-variable-length-integer)))
+         (status-or-data (read-byte))
+         (running-status-p (< status-or-data #x80))
+         (status-byte
+          (if running-status-p
+            (and reader (midi-event-reader-running-status reader))
+            status-or-data)))
+    (unless status-byte
+      (error "MIDI running status used without a preceding channel status"))
+    (when reader
+      (setf (midi-event-reader-running-status reader)
+            (and (< status-byte #xf0) status-byte)))
     (make-midi-event
      :delta-time delta-time
-     :subevent (if (< status-byte #xf0)
-		  (read-midi-channel-event status-byte)
-		  (if (= status-byte #xff)
-		    (let* ((type-id (read-byte))
-			  (event-length
-                           (car (midi-read-variable-length-integer)))
-			  (event-bytes (read-bytes event-length)))
-		      (read-midi-meta-event type-id event-bytes))
-		    (read-midi-system-exclusive-event status-byte))))))
+     :subevent
+     (midi-event--read-subevent
+      status-byte
+      (and running-status-p status-or-data)))))
 ;;(read-midi-file "c:/Documents and Settings/matsb/My Documents/projects/UiO/midi-files/bach-chorals/000206b_.mid")
 
 (cl-defun struct-to-bytes-function (struct)
