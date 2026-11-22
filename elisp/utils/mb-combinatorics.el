@@ -71,13 +71,13 @@ START-VALUES must contain exactly the first two numeric values."
   "Return the cons (F(N) . F(N + 1)) using fast doubling."
   (if (zerop n)
       '(0 . 1)
-    (pcase-let* ((`(,a . ,b)
-                  (mb-combinatorics--fibonacci-pair (/ n 2)))
-                 (c (* a (- (* 2 b) a)))
-                 (d (+ (* a a) (* b b))))
-      (if (cl-evenp n)
-          (cons c d)
-        (cons d (+ c d))))))
+    (cl-destructuring-bind (a . b)
+        (mb-combinatorics--fibonacci-pair (/ n 2))
+      (let ((c (* a (- (* 2 b) a)))
+            (d (+ (* a a) (* b b))))
+        (if (cl-evenp n)
+            (cons c d)
+          (cons d (+ c d)))))))
 
 (defun fibonacci-nth (n)
   "Return the exact Nth Fibonacci number."

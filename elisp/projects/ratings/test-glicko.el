@@ -30,12 +30,12 @@
     (should (> left 0.5))))
 
 (ert-deftest glicko-matches-published-example ()
-  (pcase-let ((`(,rating ,RD)
-               (glicko-rating
-                '(1500 200)
-                '(((1400 30) 1)
-                  ((1550 100) 0)
-                  ((1700 300) 0)))))
+  (cl-destructuring-bind (rating RD)
+      (glicko-rating
+       '(1500 200)
+       '(((1400 30) 1)
+         ((1550 100) 0)
+         ((1700 300) 0)))
     (should (glicko-test--approximately=
              rating 1464.06 0.1))
     (should (glicko-test--approximately=
@@ -49,8 +49,8 @@
     (should (equal single list-form))))
 
 (ert-deftest glicko-inflates-inactive-player-without-matches ()
-  (pcase-let ((`(,rating ,RD)
-               (glicko-rating '(1500 50) nil 10)))
+  (cl-destructuring-bind (rating RD)
+      (glicko-rating '(1500 50) nil 10)
     (should (= rating 1500.0))
     (should (> RD 50))
     (should (<= RD +glicko-max-RD+))))

@@ -21,7 +21,7 @@ values may be numbers or Glicko rating/deviation pairs."
         (current-time (now)))
     (with-temp-file data-path
       (dolist (entry (reverse ratings))
-        (pcase-let ((`(,rating ,timestamp) entry))
+        (cl-destructuring-bind (rating timestamp) entry
           (insert
            (format
             "%g %g\n"

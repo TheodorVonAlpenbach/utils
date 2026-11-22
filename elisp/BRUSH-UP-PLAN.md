@@ -89,11 +89,12 @@ release; those cases are tracked in the
   machine profiles among the [local initialization files](./); abandoned
   alternatives in [chess/old](./games/chess/old/); and unfinished scratch code.
   Confirm usage and references before archiving or deleting.
-* **Platform-specific rather than automatically obsolete:** Notepad printing in
-  [`mb-print.el`](./global/mb-print.el), Cygwin setup in [`.emacs`](./.emacs), and
-  Windows temporary-file helpers in [`mb-utils-io.el`](./utils/mb-utils-io.el).
-  Keep only the supported platforms, with explicit platform checks and portable
-  temporary-file handling where appropriate.
+* **Platform support:** Linux and WSL are the supported platforms. Cygwin is
+  not supported, and native Windows Emacs is outside the maintained setup.
+  The Cygwin detector and `cygpath` translation in [`.emacs`](./.emacs) remain
+  only until startup is split. Notepad printing in
+  [`mb-print.el`](./global/mb-print.el) is a retirement candidate. Archived
+  Cygwin paths stay archived.
 * **Third-party maintenance decisions:** [download](./download/) contains copied
   libraries; [`scilab.el`](./external/scilab/scilab.el) has 2001/2009 origins and
   accounts for over 7,000 lines. Its last repository edit does not establish
@@ -116,7 +117,8 @@ platforms, and whether loading a module changes global state or performs I/O.
 Decisions needed before implementation:
 
 * Which Emacs version is the minimum supported version?
-* Are Windows/Cygwin and Scilab still required?
+* Supported platforms are Linux and WSL. Cygwin is not supported.
+  Scilab remains undecided.
 * Which tools, games, and project integrations are still used?
 
 Start from the features loaded by [`.emacs`](./.emacs), but also inspect
@@ -570,8 +572,9 @@ replaced with built-in operations.
 
 The classifications above describe evidence from startup, not confirmed personal
 usage. Static inspection cannot decide which optional integrations should remain
-supported. The minimum Emacs version and the status of Windows/Cygwin and Scilab
-also remain explicit decisions before retirement or compatibility work begins.
+supported. The minimum Emacs version and the status of Scilab remain explicit
+decisions before further retirement or compatibility work begins.
+Supported platforms are Linux and WSL.
 
 ### Initial utility migrations
 
@@ -1873,6 +1876,32 @@ and built-in Emacs time conversion rather than relying circularly on
 numbered regexp capture groups are preserved. Timezones are now genuinely
 optional in `iso-time-regexp`, and fractional seconds require a literal dot
 followed by at least one digit.
+
+Maintained code now follows the Emacs Lisp style rule that destructuring
+uses `cl-destructuring-bind` rather than `pcase-let` or `pcase-let*`. The
+conversion covers grep prefix decoding, Fibonacci fast doubling, rating
+rows, Cram CSV fields, Texinfo symbol wrapping, Octave breakpoint and
+debugger locations, Emacs Lisp form heads, and the tests that inspect
+those return values. Each converted value already has a fixed list or
+cons shape, so the stricter mismatch error does not change the tested
+contracts. `octave-debug-mode` now declares its `cl-lib` dependency
+directly.
+
+[`mb-gnuplot.el`](./external/mb-gnuplot.el), which startup still loads,
+now loads independently with lexical binding. Its duplicate command
+definition is gone. Plot files live in one temporary directory, data
+paths are quoted, and Gnuplot writes PDF directly with `pdfcairo`
+instead of an unquoted `ps2pdf` pipeline. The command validates plot
+type, ranges, points, function results, expressions, and polynomials
+before invoking the program. Missing executables, unsuccessful exits,
+and missing PDF output produce explicit user errors. The former
+polynomial path passed a formatted string to the function sampler;
+polynomials now use the expression plot. Unused infinity formatting
+and the ignored title, directory, and suffix arguments were removed
+after confirming that the module had no callers outside startup.
+Six tests cover the plot contracts and mock the process boundary.
+The maintained time limit no longer has a separate Cygwin value;
+Linux and WSL keep the existing latest representable date.
 
 ## Standard-library supersession register
 

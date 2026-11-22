@@ -263,11 +263,9 @@ Argument may be a time objects itself or a string."
 ;;(decode-time +the-creation+)
 
 (defconst +the-apocalypse+
-  (if (eq system-type 'cygwin)
-      (encode-time 0 0 0 31 12 2147483647 0)
-      (encode-time 0 0 0 31 12 2147485547 0))
+  (encode-time 0 0 0 31 12 2147485547 0)
   "The latest date that encode-time and decode-time can handle on
-  my current system.")
+  Linux and WSL.")
 ;;(decode-time +the-apocalypse+)
 
 (cl-defun the-creation () (copy-time +the-creation+))

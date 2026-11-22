@@ -34,8 +34,8 @@
 
 (ert-deftest maths-backend-generates-valid-division-arguments ()
   (dotimes (_ 50)
-    (pcase-let ((`(,numerator ,denominator)
-                 (maths-arguments 3 :division)))
+    (cl-destructuring-bind (numerator denominator)
+        (maths-arguments 3 :division)
       (should-not (zerop denominator))
       (should (zerop (% numerator denominator))))))
 

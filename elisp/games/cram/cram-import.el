@@ -19,9 +19,9 @@
   (unless (= (length row) 7)
     (user-error "Expected 7 CSV fields, received %d in row %S"
                 (length row) row))
-  (pcase-let ((`(,source-id ,question ,answer ,picture
-                  ,alternatives ,hints ,_difficulty)
-               row))
+  (cl-destructuring-bind
+      (source-id question answer picture alternatives hints _difficulty)
+      row
     (list
      (cram-import--field-value source-id)
      (cram-import--field-value question)
@@ -61,7 +61,7 @@ inserted or updated rows."
 
 (defun cram-format-picture (string)
   "Convert a space-separated scientific name STRING to a JPG name."
-  (pcase-let ((`(,first . ,rest) (split-string string " " t)))
+  (cl-destructuring-bind (first . rest) (split-string string " " t)
     (concat
      (string-join (cons (capitalize first) rest) "_")
      ".jpg")))

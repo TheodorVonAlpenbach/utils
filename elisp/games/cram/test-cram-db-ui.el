@@ -115,10 +115,10 @@
     (cl-letf (((symbol-function 'format-time-string)
                (lambda (&rest _) "now"))
               ((symbol-function 'message) #'ignore))
-      (pcase-let ((`(,updated-user ,updated-problem)
-                   (cram-db-report-match
-                    user problem "2026-11-11T15:00" "Rose" 1000 1.0
-                    '(1500 90) '(1400 80))))
+      (cl-destructuring-bind (updated-user updated-problem)
+          (cram-db-report-match
+           user problem "2026-11-11T15:00" "Rose" 1000 1.0
+           '(1500 90) '(1400 80))
         (should (equal (cram-user-rating updated-user)
                        '(1500 90)))
         (should (equal (cram-problem-rating updated-problem)

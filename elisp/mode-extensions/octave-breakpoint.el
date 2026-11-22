@@ -129,7 +129,7 @@ LINE defaults to the current line."
 SCOPE may be nil or `:line' for the current line, a line number,
 or `:buffer' for the entire current buffer.  Return non-nil when
 at least one marker was deleted."
-  (pcase-let ((`(,beg . ,end) (octave--scope-region scope)))
+  (cl-destructuring-bind (beg . end) (octave--scope-region scope)
     (let ((end-marker (copy-marker end))
           deleted)
       (unwind-protect
@@ -166,7 +166,7 @@ Each result has the form (BUFFER BREAKPOINTS)."
 
 (defun octave-dbstop-p (&optional pos)
   "Return non-nil when Octave has a dbstop at POS."
-  (pcase-let ((`(,function ,line) (octave--function-location pos)))
+  (cl-destructuring-bind (function line) (octave--function-location pos)
     (when-let ((entry (assoc-string function (octave-dbstop-list))))
       (memq line (cadr entry)))))
 
@@ -211,10 +211,10 @@ inferior Octave buffer."
   "Convert BUFFER-BREAKPOINTS to Octave dbstops.
 BUFFER-BREAKPOINTS contains (BUFFER FUNCTION-BREAKPOINTS) items."
   (dolist (entry buffer-breakpoints)
-    (pcase-let ((`(,buffer ,function-breakpoints) entry))
+    (cl-destructuring-bind (buffer function-breakpoints) entry
       (octave-source-buffer t buffer)
       (dolist (breakpoint function-breakpoints)
-        (pcase-let ((`(,function ,lines) breakpoint))
+        (cl-destructuring-bind (function lines) breakpoint
           (octave-set-dbstops function lines t))))))
 
 (defun octave-update-dbstops-buffer (&optional buffer)
@@ -241,7 +241,7 @@ BUFFER-BREAKPOINTS contains (BUFFER FUNCTION-BREAKPOINTS) items."
   "Set an Octave breakpoint on the line containing POS."
   (if (octave-breakpoint-p pos)
       (message "Breakpoint is already present")
-    (pcase-let ((`(,function ,line) (octave--function-location pos)))
+    (cl-destructuring-bind (function line) (octave--function-location pos)
       (octave-set-dbstops
        (unless (and (fboundp 'octave-debug-p) (octave-debug-p))
          function)
@@ -252,7 +252,7 @@ BUFFER-BREAKPOINTS contains (BUFFER FUNCTION-BREAKPOINTS) items."
   "Unset any Octave breakpoint on the line containing POS."
   (if (not (octave-breakpoint-p pos))
       (message "No breakpoint to unset")
-    (pcase-let ((`(,function ,line) (octave--function-location pos)))
+    (cl-destructuring-bind (function line) (octave--function-location pos)
       (octave-send-string
        (if (and (fboundp 'octave-debug-p) (octave-debug-p))
            (format "dbclear %d" line)

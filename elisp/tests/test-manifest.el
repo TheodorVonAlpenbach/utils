@@ -64,6 +64,7 @@
     "mode-extensions/test-mb-sql.el"
     "mode-extensions/test-mb-tex.el"
     "mode-extensions/test-mb-texinfo.el"
+    "external/test-mb-gnuplot.el"
     "projects/midi/test-midi-utils.el"
     "projects/ratings/test-glicko.el"
     "projects/ratings/test-rating-plot.el"

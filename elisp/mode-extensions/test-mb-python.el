@@ -43,12 +43,12 @@
     (python-mode)
     (goto-char (point-min))
     (search-forward "return value")
-    (pcase-let ((`(,start ,end) (mb-python-defun-region)))
+    (cl-destructuring-bind (start end) (mb-python-defun-region)
       (should (equal (buffer-substring-no-properties start end)
                      "    def inner():\n        return value\n")))
     (goto-char (point-min))
     (search-forward "value = 1")
-    (pcase-let ((`(,start ,end) (mb-python-defun-region)))
+    (cl-destructuring-bind (start end) (mb-python-defun-region)
       (should (equal (buffer-substring-no-properties start end)
                      (concat "def outer():\n"
                              "    value = 1\n"

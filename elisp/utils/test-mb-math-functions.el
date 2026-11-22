@@ -64,11 +64,11 @@
 
 (ert-deftest mb-math-functions-newton-raphson ()
   "Test Newton-Raphson convergence and result metadata."
-  (pcase-let ((`(,root ,scaled-error ,iterations ,partial)
-               (newton-raphson
-                (lambda (x) (- (* x x) 2))
-                (lambda (x) (* 2 x))
-                1.0)))
+  (cl-destructuring-bind (root scaled-error iterations partial)
+      (newton-raphson
+       (lambda (x) (- (* x x) 2))
+       (lambda (x) (* 2 x))
+       1.0)
     (should (mb-math-functions-test--close-p root (sqrt 2)))
     (should (< (abs scaled-error) 1))
     (should (= iterations (1- (length partial)))))

@@ -54,8 +54,8 @@ already available.  Return the prefix map."
   "Prefix the head at FORM-START with `cl-'.
 Do nothing when it already has that prefix.  Signal a user error
 when Emacs has no corresponding `cl-' function or macro."
-  (pcase-let ((`(,position . ,symbol)
-               (mb-elisp--form-head-position form-start)))
+  (cl-destructuring-bind (position . symbol)
+      (mb-elisp--form-head-position form-start)
     (let ((name (symbol-name symbol)))
       (unless (string-prefix-p "cl-" name)
         (let ((cl-symbol (intern (concat "cl-" name))))

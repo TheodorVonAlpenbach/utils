@@ -171,14 +171,14 @@ depth five, and -14 selects the fourth parent through depth one."
        ((> value 0)
         (if (< value 10)
             (mb-grep-dirs-1 value nil directory)
-          (pcase-let ((`(,up ,max-depth) (cl-multiple-value-list
-                                          (cl-floor value 10))))
+          (cl-destructuring-bind (up max-depth)
+              (cl-multiple-value-list (cl-floor value 10))
             (mb-grep-dirs-1 up max-depth directory))))
        ((> value -10)
         (mb-grep-dirs-1 0 (- value) directory))
        (t
-        (pcase-let ((`(,max-depth ,up) (cl-multiple-value-list
-                                        (cl-floor (- value) 10))))
+        (cl-destructuring-bind (max-depth up)
+            (cl-multiple-value-list (cl-floor (- value) 10))
           (mb-grep-dirs-1 up max-depth directory))))))))
 
 (defun mb-grep-interactive ()

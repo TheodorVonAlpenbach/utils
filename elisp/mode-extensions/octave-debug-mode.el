@@ -2,6 +2,7 @@
 
 ;;; Code:
 
+(require 'cl-lib)
 (require 'octave-breakpoint)
 (require 'subr-x)
 (require 'xref)
@@ -127,7 +128,7 @@ current buffer."
   "Refresh the current Octave debugger source location."
   (if (not (octave-debug-p))
       (octave-exit-debug-mode)
-    (pcase-let ((`(,line ,function) (octave-where)))
+    (cl-destructuring-bind (line function) (octave-where)
       (octave-debug--find-function function)
       (octave-debug-mode 1)
       (mb-octave-set-debug-marker line)

@@ -87,10 +87,10 @@
     (cl-letf (((symbol-function 'format-time-string)
                (lambda (&rest _) "now"))
               ((symbol-function 'message) #'ignore))
-      (pcase-let ((`(,updated-user ,updated-task)
-                   (maths-db-report-match
-                    user task "2026-11-11T15:00" 7 1000
-                    '(1500 90) '(1400 80))))
+      (cl-destructuring-bind (updated-user updated-task)
+          (maths-db-report-match
+           user task "2026-11-11T15:00" 7 1000
+           '(1500 90) '(1400 80))
         (should (equal (list (maths-user-rating updated-user)
                              (maths-user-RD updated-user))
                        '(1500 90)))
