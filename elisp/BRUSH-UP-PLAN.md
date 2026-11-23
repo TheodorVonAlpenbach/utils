@@ -642,9 +642,10 @@ serialization applies variable-length payload framing centrally, including
 payloads of 128 bytes or more, and now produces flat byte lists throughout
 without destructively joining model-owned payload lists. File-model queries now
 return the numeric ticks-per-beat value and reject SMPTE division, while tempo
-updates report a missing tempo event explicitly.
+updates report a missing tempo event explicitly. Channel-event parsing and
+serialization reject invalid statuses, channel numbers, and non-seven-bit data.
 Unreferenced machine-specific `test-midi*` scratch helpers were retired; their
-only non-comment consumer was archived music analysis code. Thirty-three focused
+only non-comment consumer was archived music analysis code. Thirty-five focused
 tests cover the standard variable-length encodings and the repaired model
 conversions.
 

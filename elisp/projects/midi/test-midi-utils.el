@@ -93,6 +93,32 @@
         (should (eq (mce-subtype event) (nth 2 case)))
         (should (= (read-byte) (nth 3 case)))))))
 
+(ert-deftest midi-utils-rejects-invalid-channel-event-bytes ()
+  (should-error (read-midi-channel-event #x70))
+  (with-temp-buffer
+    (set-buffer-multibyte nil)
+    (insert (midi-bytes-to-string '(60 #x80)))
+    (hexl-mode)
+    (hexl-beginning-of-buffer 1)
+    (should-error (read-midi-channel-event #x90))))
+
+(ert-deftest midi-utils-rejects-invalid-channel-event-models ()
+  (should-error
+   (midi-channel-event-to-bytes
+    (make-midi-channel-event
+     :channel 16
+     :subevent (make-note-on :pitch "C4" :velocity 64))))
+  (should-error
+   (midi-channel-event-to-bytes
+    (make-midi-channel-event
+     :channel 0
+     :subevent (make-note-on :pitch "C4" :velocity 128))))
+  (should-error
+   (midi-channel-event-to-bytes
+    (make-midi-channel-event
+     :channel 0
+     :subevent (make-pitch-bend :value 16384)))))
+
 (ert-deftest midi-utils-system-exclusive-event-round-trip ()
   (dolist (bytes '((0 #xf0 3 1 2 #xf7)
                    (0 #xf7 2 #x80 #x81)))

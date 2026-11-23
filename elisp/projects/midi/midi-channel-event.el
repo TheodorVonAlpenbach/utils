@@ -12,6 +12,7 @@
 (require 'mb-utils-math)
 (require 'midi-pitch)
 (require 'midi-constants)
+(require 'midi-utils)
 
 (declare-function struct-to-bytes-function "midi-event")
 (declare-function struct-to-string-function "midi-event")
@@ -84,6 +85,8 @@
   (intern-soft (format "create-%s" (symbol-name subevent))))
 
 (cl-defun read-midi-channel-event (status-byte &optional first-data-byte)
+  (unless (and (integerp status-byte) (<= #x80 status-byte #xef))
+    (error "Invalid MIDI channel status byte: %S" status-byte))
   (cl-destructuring-bind (type-id channel) (split-byte status-byte)
     (let* ((type (mce-type type-id))
            (creator (create-mce-subevent-function type))
@@ -95,6 +98,7 @@
             (if first-data-byte
               (cons first-data-byte (read-bytes (1- argument-count)))
               (read-bytes argument-count))))
+      (midi-validate-data-bytes arguments)
       (make-midi-channel-event
        :channel channel
        :subevent (apply creator arguments)))))
@@ -127,10 +131,16 @@
         (ash (pitch-bend-value e) -7)))
 
 (cl-defun midi-channel-event-to-bytes (mce)
-  (append (list (join-ints (mce-type-id (mce-subtype mce))
-			   (mce-channel mce)))
-	  (funcall (struct-to-bytes-function (mce-subtype mce)) 
-		   (mce-subevent mce))))
+  (unless (and (integerp (mce-channel mce))
+               (<= 0 (mce-channel mce) 15))
+    (error "Invalid MIDI channel: %S" (mce-channel mce)))
+  (let ((data-bytes
+         (funcall (struct-to-bytes-function (mce-subtype mce))
+                  (mce-subevent mce))))
+    (midi-validate-data-bytes data-bytes)
+    (cons (join-ints (mce-type-id (mce-subtype mce))
+                     (mce-channel mce))
+          data-bytes)))
 ;;(midi-channel-event-to-bytes (make-midi-channel-event :channel 2 :subevent (make-note-on :pitch "E7" :velocity 100)))
 
 ;;; print

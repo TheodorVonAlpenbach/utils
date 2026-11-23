@@ -14,6 +14,17 @@
   "Convert a list of MIDI BYTES to a unibyte string."
   (apply #'unibyte-string bytes))
 
+(defun midi-data-byte-p (byte)
+  "Return non-nil when BYTE is a valid seven-bit MIDI data byte."
+  (and (integerp byte) (<= 0 byte #x7f)))
+
+(defun midi-validate-data-bytes (bytes)
+  "Return BYTES after validating them as seven-bit MIDI data bytes."
+  (dolist (byte bytes)
+    (unless (midi-data-byte-p byte)
+      (error "Invalid MIDI data byte: %S" byte)))
+  bytes)
+
 (defun midi-read-chunk-header (expected-tag)
   "Read a MIDI chunk header and return its tag and payload size.
 Signal an error unless the four-byte tag equals EXPECTED-TAG."

@@ -2,6 +2,11 @@
   "chat.tools.terminal.autoApprove": {
     "gdbus": true,
     "gnome-terminal": true,
-    "gjs": true
+    "gjs": true,
+    "dpkg": true,
+    "snap": true,
+    "flatpak": true,
+    "zgrep": true,
+    "type": true
   }
 }
