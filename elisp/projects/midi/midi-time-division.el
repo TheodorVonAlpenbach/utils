@@ -1,68 +1,77 @@
-;;; midi-time-division.el --- MIDI time division -*- lexical-binding: t; -*-
+;;; midi-time-division.el --- MIDI header time-division coding -*- lexical-binding: t; -*-
 
 ;;; Commentary:
 
-;; Convert the two-byte standard MIDI file time-division field.
+;; A Standard MIDI File division is a 16-bit word.  Bit 15 clear means
+;; `ticks-per-beat': the low 15 bits are ticks per quarter note.  Bit 15
+;; set means `frames-per-second': the low 15 bits are the SMPTE payload.
+;; The old decoder tested bit 16, so every 16-bit word was reported as
+;; frames per second, and the old encoder set bit 15 for ticks per beat.
 
 ;;; Code:
 
 (require 'cl-lib)
-(require 'mb-utils-math)
-
-(defconst midi-smpte-frame-rates '(24 25 29 30)
-  "Frame rates supported by the MIDI SMPTE time-division format.")
 
 (cl-defstruct (time-division (:type list) :named (:conc-name td-))
+  "MIDI header division.
+TYPE is `ticks-per-beat' or `frames-per-second'.  VALUE is the
+unsigned low 15 bits of the division word."
   (type)
-  (value)
-  (ticks-per-frame))
+  (value))
 
-(cl-defun bytes-to-time-division (bytes)
-  "Convert the two-byte MIDI time division field BYTES to a structure."
-  (cl-destructuring-bind (high-byte low-byte) bytes
-    (if (< high-byte #x80)
+(defconst midi-time-division--types '(ticks-per-beat frames-per-second)
+  "Division types.  The first leaves bit 15 clear.")
+
+(defun midi-time-division--check-type (type)
+  "Signal a user error unless TYPE is a known division type."
+  (unless (memq type midi-time-division--types)
+    (user-error "MIDI time division type must be ticks-per-beat or frames-per-second: %S"
+                type))
+  type)
+
+(defun midi-time-division--check-value (value)
+  "Signal a user error unless VALUE fits in 15 unsigned bits."
+  (unless (and (integerp value) (<= 0 value #x7fff))
+    (user-error "MIDI time division value out of range: %S" value))
+  value)
+
+(defun bytes-to-time-division (bytes)
+  "Convert two MIDI division BYTES into a time-division struct."
+  (unless (and (consp bytes)
+               (consp (cdr bytes))
+               (null (cddr bytes)))
+    (user-error "MIDI time division must be two bytes: %S" bytes))
+  (cl-destructuring-bind (high low) bytes
+    (unless (and (integerp high) (<= 0 high 255)
+                 (integerp low) (<= 0 low 255))
+      (user-error "MIDI time division bytes must be integers from 0 through 255: %S"
+                  bytes))
+    (let ((word (+ (* high 256) low)))
       (make-time-division
-       :type 'ticks-per-beat
-       :value (bytes-to-int bytes))
-      (let ((frame-rate (- (signed-byte-to-int high-byte))))
-        (unless (memq frame-rate midi-smpte-frame-rates)
-          (error "Invalid MIDI SMPTE frame rate: %d" frame-rate))
-        (make-time-division
-         :type 'frames-per-second
-         :value frame-rate
-         :ticks-per-frame low-byte)))))
+       :type (if (zerop (logand word #x8000))
+                 'ticks-per-beat
+               'frames-per-second)
+       :value (logand word #x7fff)))))
 
-(cl-defun time-division-to-bytes (td)
-  "Convert time division structure TD to its two MIDI file bytes."
-  (cl-case (td-type td)
-    (ticks-per-beat
-     (unless (and (integerp (td-value td))
-                  (<= 1 (td-value td) #x7fff))
-       (error "Invalid MIDI ticks per beat: %S" (td-value td)))
-     (int-to-bytes (td-value td) 2))
-    (frames-per-second
-     (unless (memq (td-value td) midi-smpte-frame-rates)
-       (error "Invalid MIDI SMPTE frame rate: %S" (td-value td)))
-     (unless (and (integerp (td-ticks-per-frame td))
-                  (<= 1 (td-ticks-per-frame td) #xff))
-       (error "Invalid MIDI ticks per frame: %S" (td-ticks-per-frame td)))
-     (list (int-to-signed-byte (- (td-value td)))
-           (td-ticks-per-frame td)))
-    (otherwise
-     (error "Invalid MIDI time division type: %S" (td-type td)))))
-;;(time-division-to-bytes (mf-time-division (test-midi)))
+(defun time-division-to-bytes (td)
+  "Convert time-division struct TD into two MIDI division bytes."
+  (unless (time-division-p td)
+    (user-error "Not a MIDI time division: %S" td))
+  (let* ((value (midi-time-division--check-value (td-value td)))
+         (word (logior value
+                       (if (eq (midi-time-division--check-type (td-type td))
+                               'frames-per-second)
+                           #x8000
+                         0))))
+    (list (ash word -8) (logand word #xff))))
 
-(cl-defun time-division-to-string (td)
-  (cl-case (td-type td)
-    (ticks-per-beat
-     (format "Time division: %d ticks per beat" (td-value td)))
-    (frames-per-second
-     (format "Time division: %d frames per second, %d ticks per frame"
-             (td-value td)
-             (td-ticks-per-frame td)))
-    (otherwise
-     (error "Invalid MIDI time division type: %S" (td-type td)))))
-;;(time-division-to-string (mf-time-division (test-midi)))
+(defun time-division-to-string (td)
+  "Return a short description of time-division struct TD."
+  (unless (time-division-p td)
+    (user-error "Not a MIDI time division: %S" td))
+  (midi-time-division--check-type (td-type td))
+  (midi-time-division--check-value (td-value td))
+  (format "Time division: %d %S" (td-value td) (td-type td)))
 
 (provide 'midi-time-division)
 

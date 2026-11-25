@@ -385,6 +385,9 @@ The first subset is intentionally conservative:
   tests for channel, meta, controller, instrument, and pitch-class lookup.
 * [`test-midi-pitch.el`](./projects/midi/test-midi-pitch.el): three ERT tests
   for note names, key signatures, modes, and rejected input.
+* [`test-midi-time-division.el`](./projects/midi/test-midi-time-division.el):
+  three ERT tests for ticks per quarter note, the SMPTE division bit, and
+  rejected input.
 * [`test-mb-utils-buffer.el`](./utils/test-mb-utils-buffer.el): sixteen ERT
   tests for buffer metadata, marks and regions, line navigation, editing,
   comments, word transformations, temporary files, save-as behavior, and the
@@ -1920,6 +1923,18 @@ must be 0 or 1, and key signatures must be integers from -7 through 7.
 A signature of -1 is F major and D minor. Eight tests cover the
 vocabulary and the rejected inputs. The event, track, file, and
 time-division modules are unchanged.
+
+[`midi-time-division.el`](./projects/midi/midi-time-division.el) now loads
+independently with lexical binding. Division coding no longer uses
+`nth-bit`, `position`, or the broad math helpers. A division word follows
+the Standard MIDI File rule: bit 15 clear means `ticks-per-beat`, and bit
+15 set means `frames-per-second`. The low 15 bits are the value. The old
+decoder tested bit 16, so every 16-bit word was reported as frames per
+second, and the old encoder set bit 15 for ticks per beat. The sample
+files use 384 ticks per quarter note with bit 15 clear, so their division
+value is unchanged and their type is now `ticks-per-beat`. Invalid bytes,
+types, and values are user errors. Three tests cover both formats and the
+round trip. The event, track, and file modules are unchanged.
 
 ## Standard-library supersession register
 
