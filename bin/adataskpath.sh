@@ -1,8 +1,8 @@
 #!/bin/bash
 
 function printUsage {
-    echo "Usage: cdadatask ADA-NUMBER"
-    echo "Move to ~/ada-tasks/ADATAG/README, where ADA-JIRANUMBER is created from ADATAG with adatagtemplate."
+    echo "Usage: adataskpath ADANUMBER"
+    echo "Print path to ~/ada-tasks/ADATAG/README, where ADATAG is created from ADANUMBER with adatagtemplate."
     echo ""
     echo "See also adatagtemplate, mkadatask"
     echo ""
@@ -40,8 +40,5 @@ if [ -n "$verbose" ]; then
 fi
 
 adaTag=$(adatagtemplate "$1")
-targetPath="$HOME/ada-tasks/$adaTag"
+echo "$HOME/ada-tasks/$adaTag"
 
-[ -n "$verbose" ] && echo "targetPath is '$targetPath'"
-
-cd "$targetPath" || return
