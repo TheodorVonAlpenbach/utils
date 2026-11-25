@@ -378,11 +378,13 @@ The first subset is intentionally conservative:
   non-killing buffer clearing, buffer-selection and point semantics, error
   restoration, multi-buffer iteration, CSV parsing and serialization, and
   generic hexl byte-stream movement and validation.
-* [`test-midi-utils.el`](./projects/midi/test-midi-utils.el): sixteen ERT tests for
-  MIDI variable-length quantity encoding and decoding, unibyte conversion,
-  pitch and program conversion, channel and meta events, time division, marker
-  parsing, SMPTE formatting, event filtering, empty-file parsing, track-header
-  serialization, and invalid file headers.
+* [`test-midi-utils.el`](./projects/midi/test-midi-utils.el): two ERT tests for
+  MIDI variable-length quantity encoding and decoding at one- through
+  four-byte boundaries.
+* [`test-midi-constants.el`](./projects/midi/test-midi-constants.el): five ERT
+  tests for channel, meta, controller, instrument, and pitch-class lookup.
+* [`test-midi-pitch.el`](./projects/midi/test-midi-pitch.el): three ERT tests
+  for note names, key signatures, modes, and rejected input.
 * [`test-mb-utils-buffer.el`](./utils/test-mb-utils-buffer.el): sixteen ERT
   tests for buffer metadata, marks and regions, line navigation, editing,
   comments, word transformations, temporary files, save-as behavior, and the
@@ -1902,6 +1904,22 @@ after confirming that the module had no callers outside startup.
 Six tests cover the plot contracts and mock the process boundary.
 The maintained time limit no longer has a separate Cygwin value;
 Linux and WSL keep the existing latest representable date.
+
+[`midi-constants.el`](./projects/midi/midi-constants.el) and
+[`midi-pitch.el`](./projects/midi/midi-pitch.el) now load independently
+with lexical binding. Table lookup is local, so the vocabulary no longer
+depends on `mb-utils-div` or on startup aliases such as `position`,
+`first`, and `string-to-int`. Unknown table keys still return nil, and
+the first matching name still wins, so `bank-select` is controller 0 and
+`undefined` is controller 3. Instrument numbers stay 1-based through
+gunshot at 128. Instrument 36 is fretless bass; its old entry was the
+symbol `a36`. The seven-sharp minor key is `A#`. Pitch names are parsed
+locally and use sharps: note 0 is `C-1`, note 25 is `C#1`, and note 100
+is `E7`. Note numbers must be integers from 0 through 127, mode bytes
+must be 0 or 1, and key signatures must be integers from -7 through 7.
+A signature of -1 is F major and D minor. Eight tests cover the
+vocabulary and the rejected inputs. The event, track, file, and
+time-division modules are unchanged.
 
 ## Standard-library supersession register
 

@@ -1,66 +1,71 @@
-;;; midi-constants.el --- Standard MIDI mappings -*- lexical-binding: t; -*-
+;;; midi-constants.el --- MIDI event, controller, and instrument tables -*- lexical-binding: t; -*-
 
 ;;; Commentary:
 
-;; Numeric mappings for standard MIDI events, controllers, and instruments.
+;; Name and id lookups for the MIDI vocabulary used by the event modules.
+;; Unknown keys return nil.  When a name occurs more than once, the first
+;; row wins.
 
 ;;; Code:
 
 (require 'cl-lib)
-(require 'mb-utils-div)
 
+;; The tables are defined below.  Declare them here so the compiler treats
+;; the lookups as dynamic variables.
 (defvar midi-channel-events)
-(defvar midi-meta-events)
 (defvar controller-types)
+(defvar midi-meta-events)
 (defvar midi-instruments)
 (defvar midi-chromees)
+(defvar midi-key-chromees)
 
-(cl-defun mce-type-id (type)
-  (tmap-1-0 type midi-channel-events))
-;;(mce-type-id 'note-off) ==> 8
+(defun midi-constants--field (table key column result-column)
+  "Return RESULT-COLUMN from the first TABLE row whose COLUMN equals KEY.
+Return nil when no row matches."
+  (cl-loop for row in table
+           when (equal key (nth column row))
+           return (nth result-column row)))
 
-(cl-defun mce-type (type-id)
-  (tmap-0-1 type-id midi-channel-events))
-;;(mce-type 8) ==> note-off
+(defun mce-type-id (type)
+  "Return the status nibble of channel-event TYPE, or nil if unknown."
+  (midi-constants--field midi-channel-events type 1 0))
 
-(cl-defun midi-controller-type-id (type)
-  (tmap-1-0 type controller-types))
-;;(controller-type-id 'pan) ==> 10
+(defun mce-type (type-id)
+  "Return the channel-event name for status nibble TYPE-ID, or nil."
+  (midi-constants--field midi-channel-events type-id 0 1))
 
-(cl-defun midi-controller-type (type-id)
-  (tmap-0-1 type-id controller-types))
-;;(controller-type 10) ==> pan
+(defun midi-controller-type-id (type)
+  "Return the first controller id named TYPE, or nil if unknown."
+  (midi-constants--field controller-types type 1 0))
 
-(cl-defun mme-type-id (type)
-  (tmap-1-0 type midi-meta-events))
-;;(mme-type-id 'cue-point) ==> 7
+(defun midi-controller-type (type-id)
+  "Return the controller name for TYPE-ID, or nil if unknown."
+  (midi-constants--field controller-types type-id 0 1))
 
-(cl-defun mme-type (type-id)
-  (tmap-0-1 type-id midi-meta-events))
-;;(mme-type 9) ==> cue-point
+(defun mme-type-id (type)
+  "Return the meta-event id of TYPE, or nil if unknown."
+  (midi-constants--field midi-meta-events type 1 0))
 
-(cl-defun mme-payload-length (type-id)
-  "Return the payload-length specification for meta event TYPE-ID."
-  (let ((definition (assq type-id midi-meta-events)))
-    (unless definition
-      (error "Unsupported MIDI meta event type: %#x" type-id))
-    (nth 2 definition)))
+(defun mme-type (type-id)
+  "Return the meta-event name for TYPE-ID, or nil if unknown."
+  (midi-constants--field midi-meta-events type-id 0 1))
 
-(cl-defun midi-instrument-id (instrument-name)
-  (1- (tmap-1-0 instrument-name midi-instruments)))
-;;(midi-instrument-id 'gunshot) ==> 127
+(defun midi-instrument-id (instrument-name)
+  "Return the 1-based program id of INSTRUMENT-NAME, or nil if unknown."
+  (midi-constants--field midi-instruments instrument-name 1 0))
 
-(cl-defun midi-instrument-name (instrument-id)
-  (tmap-0-1 (1+ instrument-id) midi-instruments))
-;;(midi-instrument-name 127) ==> gunshot
+(defun midi-instrument-name (instrument-id)
+  "Return the instrument name for 1-based INSTRUMENT-ID, or nil."
+  (midi-constants--field midi-instruments instrument-id 0 1))
 
-(cl-defun midi-chrome-id (chrome)
-  (cl-position chrome midi-chromees :test #'string=))
-;;()
+(defun midi-chrome-id (chrome)
+  "Return the pitch-class index of CHROME, or nil if it is unknown."
+  (cl-position chrome midi-chromees :test #'equal))
+>>>>>>> 1e283af (Modernize MIDI pitch and constants)
 
 (defconst midi-chromees '("C" "C#" "D" "D#" "E" "F" "F#" "G" "G#" "A" "A#" "B"))
 (defconst midi-key-chromees '((major ("Cb" "Gb" "Db" "Ab" "Eb" "Bb" "F" "C" "G" "D" "A" "E" "B" "F#" "C#"))
-				   (minor ("Ab" "Eb" "Bb" "F" "C" "G" "D" "A" "E" "B" "F#" "C#" "G#" "D#" "#A"))))
+				   (minor ("Ab" "Eb" "Bb" "F" "C" "G" "D" "A" "E" "B" "F#" "C#" "G#" "D#" "A#"))))
 
 (defconst midi-channel-events
   '((#x8 note-off)
@@ -258,7 +263,7 @@
 (33	acoustic-bass			"")
 (34	electric-bass-finger		"finger")
 (35	electric-bass-pick		"pick")
-(a36	fretless-bass			"")
+(36	fretless-bass			"")
 (37	slap-bass-1			"")
 (38	slap-bass-2			"")
 (39	synth-bass-1			"")
