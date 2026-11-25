@@ -69,6 +69,7 @@
     "projects/midi/test-midi-constants.el"
     "projects/midi/test-midi-pitch.el"
     "projects/midi/test-midi-time-division.el"
+    "projects/midi/test-midi-channel-event.el"
     "projects/ratings/test-glicko.el"
     "projects/ratings/test-rating-plot.el"
     "quiz/test-quiz-cleanup.el"

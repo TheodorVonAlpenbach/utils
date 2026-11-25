@@ -388,6 +388,9 @@ The first subset is intentionally conservative:
 * [`test-midi-time-division.el`](./projects/midi/test-midi-time-division.el):
   three ERT tests for ticks per quarter note, the SMPTE division bit, and
   rejected input.
+* [`test-midi-channel-event.el`](./projects/midi/test-midi-channel-event.el):
+  five ERT tests for channel voice messages, data-byte lengths, and
+  rejected input.
 * [`test-mb-utils-buffer.el`](./utils/test-mb-utils-buffer.el): sixteen ERT
   tests for buffer metadata, marks and regions, line navigation, editing,
   comments, word transformations, temporary files, save-as behavior, and the
@@ -1935,6 +1938,22 @@ files use 384 ticks per quarter note with bit 15 clear, so their division
 value is unchanged and their type is now `ticks-per-beat`. Invalid bytes,
 types, and values are user errors. Three tests cover both formats and the
 round trip. The event, track, and file modules are unchanged.
+
+[`midi-channel-event.el`](./projects/midi/midi-channel-event.el) now loads
+independently with lexical binding. Status nibbles, data bytes, and
+subtype filtering are local, so the module no longer needs `split-byte`,
+`join-ints`, `struct-type`, or the startup aliases. Note, controller,
+key-pressure, and pitch-bend messages have two data bytes. Program change
+and channel pressure have one, and a program change leaves the following
+stream byte in place. The old program-change parameter list treated
+`&option` as a required argument, and its printer applied `%d` to an
+instrument symbol. Wire program numbers are 0 through 127 while the
+instrument table stays 1 through 128, so acoustic grand piano is program
+0 and gunshot is program 127. Pitch bend is the 14-bit value with the
+little byte first. The unfinished `aftertouch` struct is now
+`note-aftertouch`, with pressure and bend able to round-trip. A note-on
+with velocity 0 stays a note-on. Five tests cover the voice messages.
+The meta-event, event, track, and file modules are unchanged.
 
 ## Standard-library supersession register
 
