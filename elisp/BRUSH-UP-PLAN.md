@@ -391,6 +391,9 @@ The first subset is intentionally conservative:
 * [`test-midi-channel-event.el`](./projects/midi/test-midi-channel-event.el):
   five ERT tests for channel voice messages, data-byte lengths, and
   rejected input.
+* [`test-midi-meta-event.el`](./projects/midi/test-midi-meta-event.el): six
+  ERT tests for meta-event wire bytes, tempo, signatures, and rejected
+  input.
 * [`test-mb-utils-buffer.el`](./utils/test-mb-utils-buffer.el): sixteen ERT
   tests for buffer metadata, marks and regions, line navigation, editing,
   comments, word transformations, temporary files, save-as behavior, and the
@@ -1954,6 +1957,23 @@ little byte first. The unfinished `aftertouch` struct is now
 `note-aftertouch`, with pressure and bend able to round-trip. A note-on
 with velocity 0 stays a note-on. Five tests cover the voice messages.
 The meta-event, event, track, and file modules are unchanged.
+
+[`midi-meta-event.el`](./projects/midi/midi-meta-event.el) now loads
+independently with lexical binding. Byte packing, variable-length
+lengths, and subtype filtering are local, so the module no longer needs
+`bytes-to-int`, `struct-type`, or the startup aliases. A meta event is
+the flat wire sequence `FF`, type, length, and data. The old converters
+left the data nested inside the length and called the sequence-number
+accessors without the event. The marker reader is `create-midi-marker`;
+`create-marker` called Emacs `make-marker`. `mme-subevents` still
+accepts the midi-event wrappers that `mf-set-tempo` passes, and also
+accepts bare meta events. The tempo slot keeps the name
+`ms-per-quarter-note` and stores microseconds per quarter note. The
+sample file's tempo is 1000000 microseconds, 60 beats per minute, and
+its first track name is "control track". The SMPTE printer includes the
+subframe. The hour byte still carries the undecoded frame-rate bits, and
+the time-signature denominator remains the MIDI exponent byte. Six tests
+cover the meta messages. The event, track, and file modules are unchanged.
 
 ## Standard-library supersession register
 
