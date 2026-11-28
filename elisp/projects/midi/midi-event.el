@@ -1,114 +1,135 @@
-;;; midi-event.el --- Standard MIDI events -*- lexical-binding: t; -*-
+;;; midi-event.el --- MIDI track events -*- lexical-binding: t; -*-
 
 ;;; Commentary:
 
-;; Read, write, print, and query channel and meta events.
+;; A track event is a variable-length delta time followed by one
+;; channel or meta message.  A data byte below 128 reuses the previous
+;; channel status.  A meta event cancels that running status.  System
+;; exclusive events are rejected.  Writing always emits an explicit
+;; status byte.
 
 ;;; Code:
 
 (require 'cl-lib)
+(require 'mb-utils-io)
 (require 'midi-channel-event)
 (require 'midi-meta-event)
 (require 'midi-system-exclusive-event)
 (require 'midi-utils)
 
+(defvar-local midi-event--running-status nil
+  "Channel status in effect for this hexl buffer, or nil.")
+
+(defun midi-event-reset-running-status ()
+  "Forget the running status in the current buffer."
+  (setq midi-event--running-status nil))
+
 (cl-defstruct (midi-event (:type list) :named (:conc-name me-))
-  "Represent a general midi event."
+  "A track event with DELTA-TIME and SUBEVENT."
   (delta-time)
   (subevent))
 
-(cl-defstruct midi-event-reader
-  "Hold state needed while reading one MIDI track."
-  (running-status))
+(defun me-subtype (event)
+  "Return the type symbol of EVENT's subevent."
+  (unless (midi-event-p event)
+    (user-error "Not a MIDI event: %S" event))
+  (let ((subevent (me-subevent event)))
+    (unless (consp subevent)
+      (user-error "MIDI event has no subevent: %S" event))
+    (car subevent)))
 
-;;; queries
-(cl-defun me-subtype (me) (struct-type (me-subevent me)))
+(defun midi-event--converter (type purpose)
+  "Return the TYPE converter named for PURPOSE, `bytes' or `string'."
+  (let ((converter (intern-soft (format "%s-to-%s" type purpose))))
+    (unless (and converter (fboundp converter))
+      (user-error "No MIDI event %s converter for %s" purpose type))
+    converter))
 
-;;; read/write
-(defun midi-event--read-subevent (status-byte first-data-byte)
-  (cond ((< status-byte #xf0)
-         (read-midi-channel-event status-byte first-data-byte))
-        ((= status-byte #xff)
-         (let* ((type-id (read-byte))
-                (event-length
-                 (car (midi-read-variable-length-integer)))
-                (event-bytes (read-bytes event-length)))
-           (read-midi-meta-event type-id event-bytes)))
-        (t
-         (read-midi-system-exclusive-event status-byte))))
+(defun midi-event--peek-byte ()
+  "Return the next hexl byte without moving point."
+  (hexl-char-after-point))
 
-(cl-defun read-midi-event (&optional reader)
-  "Read one MIDI event, using running status stored in READER.
-When READER is nil, the event must contain an explicit status byte."
-  (let* ((delta-time (car (midi-read-variable-length-integer)))
-         (status-or-data (read-byte))
-         (running-status-p (< status-or-data #x80))
-         (status-byte
-          (if running-status-p
-            (and reader (midi-event-reader-running-status reader))
-            status-or-data)))
-    (unless status-byte
-      (error "MIDI running status used without a preceding channel status"))
-    (when reader
-      (setf (midi-event-reader-running-status reader)
-            (and (< status-byte #xf0) status-byte)))
-    (make-midi-event
-     :delta-time delta-time
-     :subevent
-     (midi-event--read-subevent
-      status-byte
-      (and running-status-p status-or-data)))))
-;;(read-midi-file "c:/Documents and Settings/matsb/My Documents/projects/UiO/midi-files/bach-chorals/000206b_.mid")
+(defun midi-event--check-delta (delta)
+  "Signal a user error unless DELTA is a MIDI variable-length value."
+  (unless (and (integerp delta) (<= 0 delta #x0fffffff))
+    (user-error "MIDI delta time out of range: %S" delta))
+  delta)
 
-(cl-defun struct-to-bytes-function (struct)
-  (intern-soft (format "%s-to-bytes" (if (symbolp struct) (symbol-name struct) struct))))
+(defun read-midi-event ()
+  "Read one track event from the current hexl stream.
+A data byte reuses the running channel status.  A meta event cancels
+that status."
+  (let* ((delta (midi-event--check-delta
+                 (car (midi-read-variable-length-integer))))
+         (peek (midi-event--peek-byte))
+         (status (if (>= peek #x80)
+                     (progn (read-byte) peek)
+                   (or midi-event--running-status
+                       (user-error "MIDI running status is not set")))))
+    (cond ((<= #x80 status #xef)
+           (setq midi-event--running-status status)
+           (make-midi-event
+            :delta-time delta
+            :subevent (read-midi-channel-event status)))
+          ((= status #xff)
+           (setq midi-event--running-status nil)
+           (let* ((type-id (read-byte))
+                  (length (car (midi-read-variable-length-integer)))
+                  (bytes (read-bytes length)))
+             (make-midi-event
+              :delta-time delta
+              :subevent (read-midi-meta-event type-id bytes))))
+          ((memq status '(#xf0 #xf7))
+           (setq midi-event--running-status nil)
+           (user-error "MIDI system-exclusive events are not implemented"))
+          (t (user-error "Unsupported MIDI status: %S" status)))))
 
-(cl-defun midi-event-to-bytes (e)
-  (append (int-to-variable-length-quantity (me-delta-time e))
-	  (funcall (struct-to-bytes-function (struct-name (me-subevent e)))
-		   (me-subevent e))))
+(defun midi-event-to-bytes (event)
+  "Return the delta time and message bytes of EVENT."
+  (unless (midi-event-p event)
+    (user-error "Not a MIDI event: %S" event))
+  (let ((delta (midi-event--check-delta (me-delta-time event))))
+    (append (midi-int-to-variable-length-quantity delta)
+            (funcall (midi-event--converter (me-subtype event) "bytes")
+                     (me-subevent event)))))
 
-;;; print
-(cl-defun struct-to-string-function (struct)
-  (intern-soft (format "%s-to-string" (if (symbolp struct) (symbol-name struct) struct))))
+(defun midi-event-to-string (event)
+  "Return a one-line description of EVENT, including its delta time."
+  (unless (midi-event-p event)
+    (user-error "Not a MIDI event: %S" event))
+  (format "%6d %s\n"
+          (me-delta-time event)
+          (funcall (midi-event--converter (me-subtype event) "string")
+                   (me-subevent event))))
 
-(cl-defun midi-event-to-string (me)
-  (format "%6d %s\n" 
-    (me-delta-time me)
-    (funcall (struct-to-string-function (struct-name (me-subevent me)))
-	     (me-subevent me))))
+(defun me-subsubtype (event)
+  "Return the payload type inside EVENT's channel or meta subevent."
+  (cl-case (me-subtype event)
+    (midi-channel-event (mce-subtype (me-subevent event)))
+    (midi-meta-event (mme-subtype (me-subevent event)))
+    (midi-system-exclusive-event
+     (user-error "MIDI system-exclusive events are not implemented"))
+    (t (user-error "Unknown MIDI event type: %S" (me-subtype event)))))
 
-;;; object queries
-(cl-defun me-subsubtype (e)
-  "Return the type of event E's nested subevent."
-  (cl-case (me-subtype e)
-    ((midi-channel-event) (mce-subtype (me-subevent e)))
-    ((midi-meta-event) (mme-subtype (me-subevent e)))
-    (otherwise (error "Unsupported MIDI event: %S" e))))
+(defun me-subsubevent (event)
+  "Return the payload inside EVENT's channel or meta subevent."
+  (cl-case (me-subtype event)
+    (midi-channel-event (mce-subevent (me-subevent event)))
+    (midi-meta-event (mme-subevent (me-subevent event)))
+    (midi-system-exclusive-event
+     (user-error "MIDI system-exclusive events are not implemented"))
+    (t (user-error "Unknown MIDI event type: %S" (me-subtype event)))))
 
-(cl-defun me-subsubevent (e)
-  "Return event E's nested subevent."
-  (cl-case (me-subtype e)
-    ((midi-channel-event) (mce-subevent (me-subevent e)))
-    ((midi-meta-event) (mme-subevent (me-subevent e)))
-    (otherwise (error "Unsupported MIDI event: %S" e))))
-
-
-;;; object related queries
-(cl-defun midi-channel-events (events &optional channel)
-  "Extracts from EVENTS all midi channel events for CHANNEL (0-15).
-If CHANNEL is not specified, it returns the midi channel events
-from all channels. Note. This methods discards
-program (instrument) changes."
+(defun midi-channel-events (events &optional channel)
+  "Return the channel events in EVENTS.
+When CHANNEL is a number, keep only events on that channel.
+Program changes are included."
   (cl-loop for event in events
            when (and (eq (me-subtype event) 'midi-channel-event)
                      (or (not (numberp channel))
-                         (= (mce-channel (me-subevent event))
-                            channel)))
+                         (= (mce-channel (me-subevent event)) channel)))
            collect event))
 
-(cl-defun midi-meta-events (events)
-  "Extracts from EVENTS all midi meta events."
   (cl-loop for event in events
            when (eq (me-subtype event) 'midi-meta-event)
            collect event))

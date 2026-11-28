@@ -394,6 +394,8 @@ The first subset is intentionally conservative:
 * [`test-midi-meta-event.el`](./projects/midi/test-midi-meta-event.el): six
   ERT tests for meta-event wire bytes, tempo, signatures, and rejected
   input.
+* [`test-midi-event.el`](./projects/midi/test-midi-event.el): four ERT tests
+  for track events, running status, channel filtering, and rejected input.
 * [`test-mb-utils-buffer.el`](./utils/test-mb-utils-buffer.el): sixteen ERT
   tests for buffer metadata, marks and regions, line navigation, editing,
   comments, word transformations, temporary files, save-as behavior, and the
@@ -1974,6 +1976,20 @@ its first track name is "control track". The SMPTE printer includes the
 subframe. The hour byte still carries the undecoded frame-rate bits, and
 the time-signature denominator remains the MIDI exponent byte. Six tests
 cover the meta messages. The event, track, and file modules are unchanged.
+
+[`midi-event.el`](./projects/midi/midi-event.el) now loads independently
+with lexical binding. Delta times use the MIDI variable-length helpers,
+and message dispatch is local, so the module no longer needs
+`struct-type`, `copy-if`, or the startup aliases. A data byte below 128
+reuses the previous channel status, and a meta event cancels it. The
+sample files do not use running status; their first track still round-trips
+from its opening name through the 60-beat tempo and end of track. Writing
+always emits an explicit status byte. System-exclusive events are
+rejected. Channel filtering keeps program changes; the old docstring
+said they were discarded, but the code retained them. The scratch
+`test-events` helper and the two stub functions that returned reminder
+strings are gone. Four tests cover track events. The track and file
+modules are unchanged.
 
 ## Standard-library supersession register
 
