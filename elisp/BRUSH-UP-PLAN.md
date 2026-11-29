@@ -398,6 +398,8 @@ The first subset is intentionally conservative:
   for track events, running status, channel filtering, and rejected input.
 * [`test-midi-track.el`](./projects/midi/test-midi-track.el): four ERT tests
   for track chunks, running status, absolute times, and rejected input.
+* [`test-midi-file.el`](./projects/midi/test-midi-file.el): four ERT tests
+  for the sample file, header length, tempo, and rejected input.
 * [`test-mb-utils-buffer.el`](./utils/test-mb-utils-buffer.el): sixteen ERT
   tests for buffer metadata, marks and regions, line navigation, editing,
   comments, word transformations, temporary files, save-as behavior, and the
@@ -2008,6 +2010,21 @@ the first event at time 0 and never added its delta, so a leading rest
 disappeared. Tracks that already start at delta 0, including the sample,
 keep the same times. The scratch `test-track` helper is gone. Four tests
 cover tracks. The file module is unchanged.
+
+[`midi-file.el`](./projects/midi/midi-file.el) now loads independently
+with lexical binding. The header and the file bytes are local, so the
+module no longer needs `bytes-to-string`, `bytes-to-int`, `flatten`,
+`with-file-readonly`, or the startup aliases. A file is the tag `MThd`,
+a header of at least 6 bytes, and the declared number of track chunks.
+Format 0 must contain one track. Extra header bytes are skipped on
+read, and writing emits a 6-byte header. The sample file round-trips:
+format 1, three tracks, 384 ticks per quarter note, the control track,
+and the 60-beat tempo. Setting that tempo to 120 stores 500000
+microseconds, and an integer tempo of 90 stores 666666.
+`midi-file-ticks-per-beat` still returns the division struct. The
+broken meta queries and the scratch helpers with Windows paths are
+gone. The printer says "Original file". Four tests cover files. The
+system-exclusive stub is unchanged.
 
 ## Standard-library supersession register
 

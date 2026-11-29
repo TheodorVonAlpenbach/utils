@@ -1,110 +1,163 @@
-;;; midi-file.el --- Standard MIDI file model and I/O -*- lexical-binding: t; -*-
+;;; midi-file.el --- Standard MIDI files -*- lexical-binding: t; -*-
 
 ;;; Commentary:
 
-;; Reading, writing, and manipulating standard MIDI files.
+;; A Standard MIDI file is the tag "MThd", a 4-byte header length, the
+;; format, the track count, the time division, and that many track
+;; chunks.  Format 0 contains one track.  Extra header bytes are skipped
+;; when reading.  Writing emits a 6-byte header.
 
 ;;; Code:
 
 (require 'cl-lib)
-(require 'midi-track)
+(require 'mb-utils-io)
 (require 'midi-time-division)
-(require 'midi-utils)
+(require 'midi-track)
+
+(defconst midi-file--tag "MThd"
+  "Chunk tag of a Standard MIDI File header.")
 
 (cl-defstruct (midi-file (:type list) :named (:conc-name mf-))
+  "A Standard MIDI file.
+ORIGINAL-FILE is the path that was read, or nil.  HEADER-TAG is
+\"MThd\".  FORMAT-TYPE is 0, 1, or 2.  TIME-DIVISION is a
+time-division struct.  TRACKS is a list of midi-track values."
   (original-file)
   (header-tag)
   (format-type)
   (time-division)
   (tracks))
 
-(defun midi-file--read-header-tag ()
-  "Read and return the current MIDI file header tag."
-  (cl-destructuring-bind (header-tag header-size)
-      (midi-read-chunk-header "MThd")
-    (unless (= header-size 6)
-      (error "Invalid MIDI header size: %d" header-size))
-    header-tag))
+(defun midi-file--check (mf)
+  "Signal a user error unless MF is a Standard MIDI file."
+  (unless (midi-file-p mf)
+    (user-error "Not a MIDI file: %S" mf))
+  (unless (equal (mf-header-tag mf) midi-file--tag)
+    (user-error "MIDI file tag must be %s: %S"
+                midi-file--tag (mf-header-tag mf)))
+  (unless (memq (mf-format-type mf) '(0 1 2))
+    (user-error "MIDI format out of range: %S" (mf-format-type mf)))
+  (unless (time-division-p (mf-time-division mf))
+    (user-error "Not a MIDI time division: %S" (mf-time-division mf)))
+  (unless (proper-list-p (mf-tracks mf))
+    (user-error "MIDI tracks must be a list: %S" (mf-tracks mf)))
+  (when (and (= (mf-format-type mf) 0)
+             (/= (length (mf-tracks mf)) 1))
+    (user-error "MIDI format 0 must contain one track: %S"
+                (length (mf-tracks mf))))
+  (dolist (track (mf-tracks mf))
+    (unless (midi-track-p track)
+      (user-error "Not a MIDI track: %S" track)))
+  mf)
 
-(cl-defun read-midi-file (file)
-  "Read FILE into an Emacs Lisp MIDI model."
-  (with-file-readonly file
-    (hexl-mode)
-    (hexl-beginning-of-buffer 1)
-    (let* ((header-tag (midi-file--read-header-tag))
-	   (format-type (bytes-to-int (read-bytes 2)))
-	   (number-of-tracks (bytes-to-int (read-bytes 2)))
-	   (time-division (bytes-to-time-division (read-bytes 2)))
-	   (tracks (cl-loop repeat number-of-tracks
-			    collect (read-midi-track))))
-      (make-midi-file
-       :original-file file
-       :header-tag header-tag
-       :format-type format-type
-       :time-division time-division
-       :tracks tracks))))
-;;(read-midi-file "c:/Documents and Settings/matsb/My Documents/projects/UiO/project/bach-chorals/midi/000206b_.mid")
+(defun midi-file--integer (bytes)
+  "Return the big-endian integer in BYTES."
+  (cl-loop for byte in bytes
+           for value = byte then (+ (* value 256) byte)
+           finally return value))
 
-(cl-defun write-midi-file (mf file)
-  (bytes-to-file (midi-file-to-bytes mf) file))
-;;(write-midi-file (read-midi-file "c:/emacs-22.1/site-lisp/mb-lisp/midi/test.midi") "c:/emacs-22.1/site-lisp/mb-lisp/midi/test-new.midi")
-;;(read-midi-file "c:/emacs-22.1/site-lisp/mb-lisp/midi/test-new.midi")
+(defun midi-file--integer-bytes (integer length what)
+  "Return INTEGER as LENGTH big-endian bytes."
+  (unless (and (integerp integer)
+               (<= 0 integer (1- (expt 256 length))))
+    (user-error "MIDI %s out of range: %S" what integer))
+  (cl-loop for shift from (* 8 (1- length)) downto 0 by 8
+           collect (logand (ash integer (- shift)) #xff)))
 
-(cl-defun midi-file-to-bytes (mf)
-  "Converts midi-file MF to bytes.
-``write-midi-file''
-`write-midi-file'
-write-midi-file"
-  (append (string-to-list (mf-header-tag mf))
-	  (int-to-bytes 6 4)
-	  (int-to-bytes (mf-format-type mf) 2)
-	  (int-to-bytes (length (mf-tracks mf)) 2)
-	  (time-division-to-bytes (mf-time-division mf))
-	  (apply #'append (mapcar #'midi-track-to-bytes (mf-tracks mf)))))
+(defun read-midi-file (file)
+  "Read FILE into a MIDI file struct.
+The header tag is MThd.  The header length must be at least 6, and
+any bytes beyond those six are skipped.  The file must contain the
+declared number of tracks and no trailing bytes."
+  (unless (and (stringp file)
+               (file-regular-p file)
+               (file-readable-p file))
+    (user-error "MIDI file is not readable: %S" file))
+  (with-temp-buffer
+    (set-buffer-multibyte nil)
+    (insert-file-contents-literally file)
+    (let ((size (buffer-size)))
+      (hexl-mode)
+      (hexl-beginning-of-buffer 1)
+      (let ((tag (apply #'unibyte-string (read-bytes 4))))
+        (unless (equal tag midi-file--tag)
+          (user-error "MIDI file tag must be %s: %S" midi-file--tag tag))
+        (let* ((header-size (midi-file--integer (read-bytes 4)))
+               (remaining (- size (read-position))))
+          (unless (and (integerp header-size)
+                       (>= header-size 6)
+                       (<= header-size remaining))
+            (user-error "MIDI header length out of range: %S" header-size))
+          (let ((format-type (midi-file--integer (read-bytes 2)))
+                (ntracks (midi-file--integer (read-bytes 2)))
+                (division (bytes-to-time-division (read-bytes 2))))
+            (unless (memq format-type '(0 1 2))
+              (user-error "MIDI format out of range: %S" format-type))
+            (when (> header-size 6)
+              (read-bytes (- header-size 6)))
+            (when (and (= format-type 0) (/= ntracks 1))
+              (user-error "MIDI format 0 must contain one track: %S"
+                          ntracks))
+            (let ((tracks (cl-loop repeat ntracks
+                                   collect (read-midi-track))))
+              (when (< (read-position) size)
+                (user-error "MIDI file has trailing bytes"))
+              (make-midi-file :original-file file
+                              :header-tag tag
+                              :format-type format-type
+                              :time-division division
+                              :tracks tracks))))))))
 
-;;; print
-(cl-defun midi-file-to-string (mf)
-  (apply #'concat 
-	 (format "\n")
-	 (format "Orignal file: %s\n" (mf-original-file mf))
-	 (format "Format type: %d\n" (mf-format-type mf))
-	 (format "%s\n" (time-division-to-string (mf-time-division mf))) 
-	 (cl-loop for track in (mf-tracks mf)
-	       for track-number from 1
-	       collect (midi-track-to-string track track-number))))
-;;(midi-file-to-string (test-midi))
+(defun midi-file-to-bytes (mf)
+  "Return the header and track bytes of MF.
+The header length is 6."
+  (midi-file--check mf)
+  (append (string-to-list midi-file--tag)
+          (midi-file--integer-bytes 6 4 "header length")
+          (midi-file--integer-bytes (mf-format-type mf) 2 "format")
+          (midi-file--integer-bytes (length (mf-tracks mf)) 2
+                                    "track count")
+          (time-division-to-bytes (mf-time-division mf))
+          (cl-loop for track in (mf-tracks mf)
+                   append (midi-track-to-bytes track))))
 
-;;; manipulations
-(cl-defun mf-set-tempo (mf bpm)
-  "Set the existing tempo event in MF to BPM."
+(defun write-midi-file (mf file)
+  "Write MF to FILE, replacing any existing contents."
+  (unless (stringp file)
+    (user-error "MIDI file name must be a string: %S" file))
+  (let ((bytes (midi-file-to-bytes mf)))
+    (with-temp-file file
+      (set-buffer-multibyte nil)
+      (insert (apply #'unibyte-string bytes)))))
+
+(defun midi-file-to-string (mf)
+  "Return a description of MF and its tracks."
+  (midi-file--check mf)
+  (apply #'concat
+         "\n"
+         (format "Original file: %s\n" (mf-original-file mf))
+         (format "Format type: %d\n" (mf-format-type mf))
+         (format "%s\n" (time-division-to-string (mf-time-division mf)))
+         (cl-loop for track in (mf-tracks mf)
+                  for number from 1
+                  collect (midi-track-to-string track number))))
+
+(defun mf-set-tempo (mf bpm)
+  "Set the first set-tempo event in MF to BPM.
+Return the stored microseconds.  A file with no set-tempo event is
+a user error.  An integer BPM uses the tempo module's truncating
+division."
+  (midi-file--check mf)
   (let* ((track (car (mf-tracks mf)))
-         (tempo-event
-          (and track
-               (car
-                (mme-subevents
-                 (midi-meta-events (mt-events track))
-                 '(set-tempo))))))
-    (unless tempo-event
-      (error "MIDI file has no set-tempo event"))
-    (setf-tempo-bpm (me-subsubevent tempo-event) bpm)))
+         (events (and track (midi-meta-events (mt-events track))))
+         (tempo (car (mme-subevents events '(set-tempo)))))
+    (unless tempo
+      (user-error "MIDI file has no set-tempo event"))
+    (setf-tempo-bpm (me-subsubevent tempo) bpm)))
 
-;;; queries
-(cl-defun midi-file-ticks-per-beat (mf)
-  "Return MF's ticks per beat.
-Signal an error when MF uses SMPTE time division."
-  (let ((division (mf-time-division mf)))
-    (unless (eq (td-type division) 'ticks-per-beat)
-      (error "MIDI file uses %S time division" (td-type division)))
-    (td-value division)))
-
-(cl-defun get-midi-meta-events (mt &optional type)
-  "Return meta events from MIDI track MT.
-When TYPE is non-nil, return only events whose subevent has that type."
-  (cl-loop for event in (midi-meta-events (mt-events mt))
-           when (or (null type)
-                    (eq (me-subsubtype event) type))
-           collect event))
-
+(defun midi-file-ticks-per-beat (mf)
+  "Return the time-division struct of MF."
+  (mf-time-division (midi-file--check mf)))
 
 (provide 'midi-file)
 
