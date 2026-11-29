@@ -72,6 +72,7 @@
     "projects/midi/test-midi-channel-event.el"
     "projects/midi/test-midi-meta-event.el"
     "projects/midi/test-midi-event.el"
+    "projects/midi/test-midi-track.el"
     "projects/ratings/test-glicko.el"
     "projects/ratings/test-rating-plot.el"
     "quiz/test-quiz-cleanup.el"

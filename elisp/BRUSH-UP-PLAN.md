@@ -396,6 +396,8 @@ The first subset is intentionally conservative:
   input.
 * [`test-midi-event.el`](./projects/midi/test-midi-event.el): four ERT tests
   for track events, running status, channel filtering, and rejected input.
+* [`test-midi-track.el`](./projects/midi/test-midi-track.el): four ERT tests
+  for track chunks, running status, absolute times, and rejected input.
 * [`test-mb-utils-buffer.el`](./utils/test-mb-utils-buffer.el): sixteen ERT
   tests for buffer metadata, marks and regions, line navigation, editing,
   comments, word transformations, temporary files, save-as behavior, and the
@@ -1990,6 +1992,22 @@ said they were discarded, but the code retained them. The scratch
 `test-events` helper and the two stub functions that returned reminder
 strings are gone. Four tests cover track events. The track and file
 modules are unchanged.
+
+[`midi-track.el`](./projects/midi/midi-track.el) now loads independently
+with lexical binding. Chunk headers and event bytes are local, so the
+module no longer needs `bytes-to-string`, `bytes-to-int`, `flatten`, or
+the startup aliases. A track chunk is the tag `MTrk`, a 4-byte big-endian
+length, and that many event bytes. Reading clears the running status, so
+a channel status from the previous track cannot leak. The old reader
+stopped one byte before the declared end. The reader now stops at that
+exclusive end, and an event that passes it is a user error. The sample
+file's three tracks still round-trip, including the control track and the
+C4 and A4 notes. Absolute time is the running sum of delta times through
+the current event, multiplied by the optional factor. The old loop left
+the first event at time 0 and never added its delta, so a leading rest
+disappeared. Tracks that already start at delta 0, including the sample,
+keep the same times. The scratch `test-track` helper is gone. Four tests
+cover tracks. The file module is unchanged.
 
 ## Standard-library supersession register
 
