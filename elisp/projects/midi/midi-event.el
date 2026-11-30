@@ -3,10 +3,10 @@
 ;;; Commentary:
 
 ;; A track event is a variable-length delta time followed by one
-;; channel or meta message.  A data byte below 128 reuses the previous
-;; channel status.  A meta event cancels that running status.  System
-;; exclusive events are rejected.  Writing always emits an explicit
-;; status byte.
+;; channel, meta, or system-exclusive message.  A data byte below 128
+;; reuses the previous channel status.  A meta or system-exclusive
+;; event cancels that running status.  Writing always emits an
+;; explicit status byte.
 
 ;;; Code:
 
@@ -57,8 +57,8 @@
 
 (defun read-midi-event ()
   "Read one track event from the current hexl stream.
-A data byte reuses the running channel status.  A meta event cancels
-that status."
+A data byte reuses the running channel status.  A meta or
+system-exclusive event cancels that status."
   (let* ((delta (midi-event--check-delta
                  (car (midi-read-variable-length-integer))))
          (peek (midi-event--peek-byte))
@@ -81,7 +81,11 @@ that status."
               :subevent (read-midi-meta-event type-id bytes))))
           ((memq status '(#xf0 #xf7))
            (setq midi-event--running-status nil)
-           (user-error "MIDI system-exclusive events are not implemented"))
+           (let* ((length (car (midi-read-variable-length-integer)))
+                  (bytes (read-bytes length)))
+             (make-midi-event
+              :delta-time delta
+              :subevent (read-midi-system-exclusive-event status bytes))))
           (t (user-error "Unsupported MIDI status: %S" status)))))
 
 (defun midi-event-to-bytes (event)
@@ -102,22 +106,33 @@ that status."
           (funcall (midi-event--converter (me-subtype event) "string")
                    (me-subevent event))))
 
+(defun midi-event--sysex (event)
+  "Return EVENT's system-exclusive payload, or signal a user error."
+  (let ((sysex (me-subevent event)))
+    (unless (midi-system-exclusive-event-p sysex)
+      (user-error "Not a MIDI system-exclusive event: %S" sysex))
+    sysex))
+
 (defun me-subsubtype (event)
-  "Return the payload type inside EVENT's channel or meta subevent."
+  "Return the payload type inside EVENT's channel, meta, or sysex."
   (cl-case (me-subtype event)
     (midi-channel-event (mce-subtype (me-subevent event)))
     (midi-meta-event (mme-subtype (me-subevent event)))
     (midi-system-exclusive-event
-     (user-error "MIDI system-exclusive events are not implemented"))
+     (let ((status (mse-status (midi-event--sysex event))))
+       (cl-case status
+         (#xf0 'system-exclusive)
+         (#xf7 'sysex-escape)
+         (t (user-error "MIDI system-exclusive status out of range: %S"
+                        status)))))
     (t (user-error "Unknown MIDI event type: %S" (me-subtype event)))))
 
 (defun me-subsubevent (event)
-  "Return the payload inside EVENT's channel or meta subevent."
+  "Return the payload inside EVENT's channel, meta, or sysex."
   (cl-case (me-subtype event)
     (midi-channel-event (mce-subevent (me-subevent event)))
     (midi-meta-event (mme-subevent (me-subevent event)))
-    (midi-system-exclusive-event
-     (user-error "MIDI system-exclusive events are not implemented"))
+    (midi-system-exclusive-event (mse-data (midi-event--sysex event)))
     (t (user-error "Unknown MIDI event type: %S" (me-subtype event)))))
 
 (defun midi-channel-events (events &optional channel)

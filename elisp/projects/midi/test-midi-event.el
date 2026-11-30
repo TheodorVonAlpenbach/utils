@@ -86,9 +86,8 @@
     (should (equal (note-on-pitch (me-subsubevent note)) "A4"))))
 
 (ert-deftest midi-event-rejects-invalid-input ()
-  "Missing running status, sysex, and bad delta times are user errors."
+  "Missing running status, unsupported status, and bad deltas are errors."
   (should-error (midi-event-test-read '(0 60 0) 1) :type 'user-error)
-  (should-error (midi-event-test-read '(0 #xf0 0) 1) :type 'user-error)
   (should-error (midi-event-test-read '(0 #xf8) 1) :type 'user-error)
   (should-error (midi-event-to-bytes nil) :type 'user-error)
   (should-error (midi-event-to-bytes

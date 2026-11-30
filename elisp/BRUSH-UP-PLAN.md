@@ -400,6 +400,9 @@ The first subset is intentionally conservative:
   for track chunks, running status, absolute times, and rejected input.
 * [`test-midi-file.el`](./projects/midi/test-midi-file.el): four ERT tests
   for the sample file, header length, tempo, and rejected input.
+* [`test-midi-system-exclusive-event.el`](./projects/midi/test-midi-system-exclusive-event.el):
+  four ERT tests for system-exclusive messages, escaped bytes, running
+  status, and rejected input.
 * [`test-mb-utils-buffer.el`](./utils/test-mb-utils-buffer.el): sixteen ERT
   tests for buffer metadata, marks and regions, line navigation, editing,
   comments, word transformations, temporary files, save-as behavior, and the
@@ -2025,6 +2028,15 @@ microseconds, and an integer tempo of 90 stores 666666.
 broken meta queries and the scratch helpers with Windows paths are
 gone. The printer says "Original file". Four tests cover files. The
 system-exclusive stub is unchanged.
+
+[`midi-system-exclusive-event.el`](./projects/midi/midi-system-exclusive-event.el)
+now loads independently with lexical binding. An F0 event stores the
+bytes after its variable-length count and is sent with a fresh F0.
+An F7 event stores an escaped sequence and is sent as stored. The
+count covers the stored bytes and not the status byte. Reading either
+form clears the running status. The sample files contain neither
+form. The old converter signaled that it was not implemented. Four
+tests cover both forms, a 128-byte length, and rejected input.
 
 ## Standard-library supersession register
 
