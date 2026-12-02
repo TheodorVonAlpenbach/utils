@@ -1,127 +1,143 @@
+;;; ly-functions.el --- LilyPond source fragments -*- lexical-binding: t; -*-
+
+;;; Commentary:
+
+;; Small builders for LilyPond strings.  Music lists keep the spacing
+;; produced by `concat*', including "{  }" for an empty list.
+
+;;; Code:
+
+(require 'cl-lib)
 (require 'mb-utils-strings)
 
-(cl-defun ly-string (symbol-or-string)
+(defun ly-string (symbol-or-string)
+  "Return SYMBOL-OR-STRING as a LilyPond string literal."
   (format "\"%s\"" (sstring symbol-or-string)))
-;;(insert (ly-string 'qwe))
 
-(cl-defun ly-scheme (string)
+(defun ly-scheme (string)
+  "Return STRING as a LilyPond Scheme value."
   (format "#%s" string))
-;;(insert (ly-scheme 1))#1
 
-(cl-defun ly-scheme-string (string)
+(defun ly-scheme-string (string)
+  "Return STRING as a quoted LilyPond Scheme string."
   (ly-scheme (ly-string string)))
-;;(insert (ly-scheme-string 'qwe))
 
-(cl-defun ly-variable (variable-symbol-or-string)
+(defun ly-variable (variable-symbol-or-string)
+  "Return VARIABLE-SYMBOL-OR-STRING as a LilyPond command."
   (format "\\%s" (sstring variable-symbol-or-string)))
-;;(insert (ly-variable 'qwe))
-;;(insert (ly-variable "qwe"))
 
-(cl-defun ly-markup (markup)
-  (format "%s {
-%s
-}" (ly-variable 'markup) markup))
-;;(insert (ly-markup "string"))
+(defun ly-markup (markup)
+  "Return MARKUP inside a LilyPond markup block."
+  (format "%s {\n%s\n}" (ly-variable 'markup) markup))
 
-(cl-defun ly-list (list &optional with-line-breaks)
-  (concat* list 
-	   :pre (if with-line-breaks "{\n" "{ ")
-	   :in (if with-line-breaks "\n" " ")
-	   :suf (if with-line-breaks "\n}" " }")))
-;;(insert (ly-list (list "qwe" "qwe" "qwe") t))
+(defun ly-list (list &optional with-line-breaks)
+  "Return LIST as a LilyPond brace list.
+Line breaks separate the elements when WITH-LINE-BREAKS is non-nil."
+  (concat* list
+           :pre (if with-line-breaks "{\n" "{ ")
+           :in (if with-line-breaks "\n" " ")
+           :suf (if with-line-breaks "\n}" " }")))
 
-(cl-defun ly-sequential-music* (list &optional with-line-breaks) 
+(defun ly-sequential-music* (list &optional with-line-breaks)
+  "Return LIST as sequential music."
   (ly-list list with-line-breaks))
-;;(ly-sequential-music* (list "a" "b"))
 
-(cl-defun ly-sequential-music (&rest musics) 
+(defun ly-sequential-music (&rest musics)
+  "Return MUSICS as sequential music on one line."
   (ly-sequential-music* musics))
-;;(ly-sequential-music "a" "b")
 
-(cl-defun ly-sequential-music-lines (&rest musics) 
+(defun ly-sequential-music-lines (&rest musics)
+  "Return MUSICS as sequential music, one element per line."
   (ly-sequential-music* musics t))
-;;(ly-sequential-music-lines "a" "b")
 
+(defun ly-simultaneous-music* (list &optional with-line-breaks)
+  "Return LIST as simultaneous music."
+  (concat* list
+           :pre (if with-line-breaks "<<\n" "<< ")
+           :in (if with-line-breaks "\n" " ")
+           :suf (if with-line-breaks "\n>>" " >>")))
 
-(cl-defun ly-simultaneous-music* (list &optional with-line-breaks)
-  (concat* list 
-	   :pre (if with-line-breaks "<<\n" "<< ")
-	   :in (if with-line-breaks "\n" " ")
-	   :suf (if with-line-breaks "\n>>" " >>")))
-;;(insert (ly-simultaneous-music (list "qwe" "qwe" "qwe") t))
-
-(cl-defun ly-simultaneous-music (&rest musics)
+(defun ly-simultaneous-music (&rest musics)
+  "Return MUSICS as simultaneous music on one line."
   (ly-simultaneous-music* musics))
 
-(cl-defun ly-simultaneous-music-lines (&rest musics)
+(defun ly-simultaneous-music-lines (&rest musics)
+  "Return MUSICS as simultaneous music, one element per line."
   (ly-simultaneous-music* musics t))
-;;(ly-simultaneous-music-lines "a" "b")
 
-(cl-defun ly-line (&rest markups)
+(defun ly-line (&rest markups)
+  "Return MARKUPS as a LilyPond line."
   (concat "\\line " (ly-list markups)))
-;;(insert (ly-line "qwe" "qwe" "qwe"))
 
-(cl-defun ly-concat (&rest markups)
+(defun ly-concat (&rest markups)
+  "Return MARKUPS as a LilyPond concat."
   (concat "\\concat " (ly-list markups)))
-;;(insert (ly-concat "qwe" "qwe" "qwe"))
 
-(cl-defun ly-column (&rest columns)
+(defun ly-column (&rest columns)
+  "Return COLUMNS as a LilyPond column."
   (concat "\\column " (ly-list columns t)))
-;;(insert (ly-column (ly-string "string") (ly-string "string")))
 
-(defconst ly-flat (ly-variable 'flat))
-(defconst ly-smaller (ly-variable 'smaller))
-(defconst ly-include (ly-variable 'include))
+(defconst ly-flat (ly-variable 'flat)
+  "LilyPond flat command.")
 
-(cl-defun ly-clef (clef-symbol)
+(defconst ly-smaller (ly-variable 'smaller)
+  "LilyPond smaller command.")
+
+(defconst ly-include (ly-variable 'include)
+  "LilyPond include command.")
+
+(defun ly-clef (clef-symbol)
+  "Return a clef command for CLEF-SYMBOL."
   (format "\\clef %S" clef-symbol))
-;;(insert (ly-clef 'bass))
 
 (cl-defun ly-transpose (music from-note &optional (to-note "c"))
-  (format "%s %s %s %s" (ly-variable 'transpose) from-note to-note music))
-;;(insert (ly-transpose "\\hornStaff" "f,"))
+  "Return MUSIC transposed from FROM-NOTE to TO-NOTE.
+TO-NOTE defaults to \"c\"."
+  (format "%s %s %s %s"
+          (ly-variable 'transpose) from-note to-note music))
 
-(cl-defun ly-include (filename)
+(defun ly-include (filename)
+  "Return an include command for FILENAME."
   (format "%s %s" ly-include (ly-string filename)))
-;;(insert "\n\n" (ly-include "oboe.ily"))
 
-(cl-defun ly-layout-block ()
-  "Only empty layout object"
+(defun ly-layout-block ()
+  "Return an empty layout block."
   (format "%s {}" (ly-variable 'layout)))
-;;(ly-layout-block)
-  
-(cl-defun ly-midi-block ()
-  "Only empty layout object"
+
+(defun ly-midi-block ()
+  "Return an empty MIDI block."
   (format "%s {}" (ly-variable 'midi)))
-;;(ly-midi-block)
-  
 
-(cl-defun ly-variable-definition (name value)
+(defun ly-variable-definition (name value)
+  "Return a LilyPond assignment of VALUE to NAME."
   (format "%s = %s" (sstring name) value))
-;;(insert (ly-variable-definition 'qwe (ly-string "string")))
 
-(cl-defun ly-with (variable-definitions)
+(defun ly-with (variable-definitions)
+  "Return VARIABLE-DEFINITIONS as a LilyPond with-block."
   (concat "\\with " (ly-list variable-definitions t)))
-;;(insert (ly-with (list (ly-string "string") (ly-string "string"))))
 
-(cl-defun ly-new-staff (music &optional name with)
-  "Optional NAME should be a string, WITH is a list of variable definitions"
+(defun ly-new-staff (music &optional name with)
+  "Return a Staff containing MUSIC.
+NAME is an optional staff name.  WITH is a list of variable
+definitions."
   (format "\\new Staff%s%s\n%s"
-    (if name (format " = %s" (ly-string name)) "")
-    (if with (concat " " (ly-with with)) "")
-    music))
-;;(insert (ly-new-staff "{ c e g }" "Qwe StafF" (list (ly-variable-definition 'instrumentName "Trumpet") (ly-variable-definition 'instrumentName "Pipe"))))
+          (if name (format " = %s" (ly-string name)) "")
+          (if with (concat " " (ly-with with)) "")
+          music))
 
-(cl-defun ly-new-staff-group (staffs &optional name with)
-  "Optional NAME should be a string, WITH is a list of variable definitions"
+(defun ly-new-staff-group (staffs &optional name with)
+  "Return a StaffGroup containing STAFFS.
+NAME is an optional group name.  WITH is a list of variable
+definitions."
   (format "\\new StaffGroup%s%s\n%s"
-    (if name (format " = %s" (ly-string name)) "")
-    (if with (concat " " (ly-with with)) "")
-    (ly-simultaneous-music* staffs t)))
-;;(insert "\n\n" (ly-new-staff-group (list (ly-new-staff "{ c e g }" "Qwe StafF" (list (ly-variable-definition 'instrumentName "Trumpet") (ly-variable-definition 'instrumentName "Pipe"))) (ly-new-staff "{ c e g }" "Ewq StafF" (list (ly-variable-definition 'instrumentName "Horn") (ly-variable-definition 'instrumentName "Pipe")))) "Qwe StafF Group"))
+          (if name (format " = %s" (ly-string name)) "")
+          (if with (concat " " (ly-with with)) "")
+          (ly-simultaneous-music* staffs t)))
 
-(cl-defun ly-new-score (sequential-music)
+(defun ly-new-score (sequential-music)
+  "Return a score command around SEQUENTIAL-MUSIC."
   (format "%s %s" (ly-variable 'score) sequential-music))
-;;(insert "\n\n" (ly-new-score (ly-sequential-music '("c" "e" "g") t)))
 
 (provide 'ly-functions)
+
+;;; ly-functions.el ends here

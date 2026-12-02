@@ -403,6 +403,8 @@ The first subset is intentionally conservative:
 * [`test-midi-system-exclusive-event.el`](./projects/midi/test-midi-system-exclusive-event.el):
   four ERT tests for system-exclusive messages, escaped bytes, running
   status, and rejected input.
+* [`test-ly-functions.el`](./lilypond/test-ly-functions.el): four ERT
+  tests for LilyPond strings, music lists, markup, and scores.
 * [`test-mb-utils-buffer.el`](./utils/test-mb-utils-buffer.el): sixteen ERT
   tests for buffer metadata, marks and regions, line navigation, editing,
   comments, word transformations, temporary files, save-as behavior, and the
@@ -2037,6 +2039,13 @@ count covers the stored bytes and not the status byte. Reading either
 form clears the running status. The sample files contain neither
 form. The old converter signaled that it was not implemented. Four
 tests cover both forms, a 128-byte length, and rejected input.
+
+[`ly-functions.el`](./lilypond/ly-functions.el) now loads independently
+with lexical binding. It declares `cl-lib` and `mb-utils-strings`, so
+`sstring` and `concat*` no longer depend on startup. The builders keep
+their LilyPond spelling, including the two spaces in an empty brace
+list. Scratch evaluations are gone. Four tests cover strings, music
+lists, markup, and scores. `make-source.el` is unchanged.
 
 ## Standard-library supersession register
 

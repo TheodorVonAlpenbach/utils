@@ -6,7 +6,7 @@
 
 (defconst mb-tests-load-directories
   '("" "download" "elisp" "external" "games/cram" "games/maths" "global"
-    "list-database" "mode-extensions"
+    "lilypond" "list-database" "mode-extensions"
     "projects/midi" "projects/ratings" "prototypes/geometry" "quiz" "utils"))
 
 (defconst mb-tests-baseline-files
@@ -50,6 +50,7 @@
     "mode-extensions/test-mb-js-mode.el"
     "mode-extensions/test-mb-json.el"
     "mode-extensions/test-mb-lilypond.el"
+    "lilypond/test-ly-functions.el"
     "mode-extensions/test-mb-lisp.el"
     "mode-extensions/test-mb-metafont.el"
     "mode-extensions/test-mb-octave-eval.el"
