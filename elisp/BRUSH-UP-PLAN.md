@@ -417,6 +417,9 @@ The first subset is intentionally conservative:
 * [`test-cube-utils.el`](./games/cube/test-cube-utils.el): four ERT
   tests for reversed moves, left-right mirrors, quarter turns, and
   algorithm text.
+* [`test-oll.el`](./games/cube/test-oll.el): six ERT tests for corner
+  expansion, yellow faces, side colors, TeX, a table row, and the
+  document.
 * [`test-mb-utils-buffer.el`](./utils/test-mb-utils-buffer.el): sixteen ERT
   tests for buffer metadata, marks and regions, line navigation, editing,
   comments, word transformations, temporary files, save-as behavior, and the
@@ -2109,9 +2112,18 @@ so it no longer needs `sstring` or `char`. A prime is still w inside
 a move symbol. Reversal still toggles that marker and reverses
 lists. A left-right mirror swaps l with r and no longer rewrites
 the symbol's own name. A quarter turn keeps a 2 or w suffix, so R2
-becomes B2. The y table maps M to s, so Mw becomes sw. An
+becomes F2. The y table maps F to L and M to s, so Mw becomes sw. An
 unrecognized face is a user error. Four tests cover reversal,
 mirrors, turns, and algorithm text. `oll.el` is unchanged.
+
+[`oll.el`](./games/cube/oll.el) now loads independently with lexical
+binding. It declares `cl-lib` and `cube-utils`. Face diagrams, corner
+expansion, and the TeX tables no longer need `concat*`, `project`,
+`ssymbol`, `string-to-integer`, `split-if`, `awhen`, or the startup
+aliases. A cell whose text is G is still the left-right mirror of the
+other algorithm. The algorithm list is the CSV beside the library,
+and the grouping still begins with an empty section. Six tests cover
+corners, faces, sides, TeX, one table row, and the document.
 
 ## Standard-library supersession register
 

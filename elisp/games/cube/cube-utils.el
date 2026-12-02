@@ -34,22 +34,22 @@ reverted."
 (defun cube-rotate-symbol-y (symbol)
   "Return SYMBOL turned one quarter about y."
   (cl-case symbol
-    (r f) (R F) (f l) (F L) (l b) (L B) (b r) (B R)
-    (M s) (s m) (m S) (S M)
+    (r 'f) (R 'F) (f 'l) (F 'L) (l 'b) (L 'B) (b 'r) (B 'R)
+    (M 's) (s 'm) (m 'S) (S 'M)
     (otherwise symbol)))
 
 (defun cube-rotate-symbol-x (symbol)
   "Return SYMBOL turned one quarter about x."
   (cl-case symbol
-    (u f) (U F) (f d) (F D) (d b) (D B) (b u) (B U)
-    (E S) (S e) (e s) (s E)
+    (u 'f) (U 'F) (f 'd) (F 'D) (d 'b) (D 'B) (b 'u) (B 'U)
+    (E 'S) (S 'e) (e 's) (s 'E)
     (otherwise symbol)))
 
 (defun cube-rotate-symbol-z (symbol)
   "Return SYMBOL turned one quarter about z."
   (cl-case symbol
-    (u l) (U L) (l d) (L D) (d r) (D R) (r u) (R U)
-    (M E) (E m) (m e) (e M)
+    (u 'l) (U 'L) (l 'd) (L 'D) (d 'r) (D 'R) (r 'u) (R 'U)
+    (M 'E) (E 'm) (m 'e) (e 'M)
     (otherwise symbol)))
 
 (defun cube--turn-face (face dir)
@@ -76,7 +76,8 @@ reverted."
 (defun cube-rotate-symbol (symbol &optional n dir)
   "Return SYMBOL rotated N quarter turns about DIR.
 N defaults to 1 and DIR to :y.  A suffix such as 2 or w stays.
-The y table maps M to s, so Mw becomes sw."
+About y, F becomes L and M becomes s, so R2 becomes F2 and Mw
+becomes sw."
   (cube--repeat-turn symbol (or n 1) (or dir :y)))
 
 (defun cube--swap-face (name new-face)

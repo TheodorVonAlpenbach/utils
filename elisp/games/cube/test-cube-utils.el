@@ -20,8 +20,8 @@
 
 (ert-deftest test-cube-rotate ()
   "A quarter turn keeps a 2 or w suffix."
-  (should (equal (cube-rotate-symbol 'F) 'R))
-  (should (equal (cube-rotate-symbol 'R2) 'B2))
+  (should (equal (cube-rotate-symbol 'F) 'L))
+  (should (equal (cube-rotate-symbol 'R2) 'F2))
   (should (equal (cube-rotate-symbol 'Mw) 'sw))
   (should (equal (cube-rotate-symbol 'U2) 'U2))
   (should (equal (cube-rotate-symbol 'F 2) 'B))
