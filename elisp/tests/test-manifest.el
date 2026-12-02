@@ -54,6 +54,7 @@
     "lilypond/test-make-source.el"
     "games/test-card.el"
     "games/test-deck.el"
+    "games/test-klondike.el"
     "mode-extensions/test-mb-lisp.el"
     "mode-extensions/test-mb-metafont.el"
     "mode-extensions/test-mb-octave-eval.el"

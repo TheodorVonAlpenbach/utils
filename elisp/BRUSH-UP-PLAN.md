@@ -412,6 +412,8 @@ The first subset is intentionally conservative:
   suits, ranks, parsing, and the two-character display.
 * [`test-deck.el`](./games/test-deck.el): two ERT tests for a
   shuffled deck and the solitaire face.
+* [`test-klondike.el`](./games/test-klondike.el): six ERT tests for
+  Klondike rules, a deal, moves, the display, and the mode.
 * [`test-mb-utils-buffer.el`](./utils/test-mb-utils-buffer.el): sixteen ERT
   tests for buffer metadata, marks and regions, line navigation, editing,
   comments, word transformations, temporary files, save-as behavior, and the
@@ -2087,6 +2089,15 @@ needs `0-n`. The result is still a fresh permutation of the cards
 0 through 51. The `solitaire` face still has relative height 3.0.
 Two tests cover the permutation and that face. `klondike.el` is
 unchanged.
+
+[`klondike.el`](./games/klondike.el) now loads independently with
+lexical binding. It declares `cl-lib`, `face-remap`, `card`, and
+`deck`. Dealing, rotation, tableau padding, and the moves are small
+named functions, so the game no longer needs `aif`, `pop-list`,
+`rotatef-list`, `concat*`, `xor`, or the startup aliases. A column
+letter matches in either case. Evil keys are bound only when Evil
+is loaded. Six tests cover the rules, a deal, moves, the display,
+and the mode.
 
 ## Standard-library supersession register
 
