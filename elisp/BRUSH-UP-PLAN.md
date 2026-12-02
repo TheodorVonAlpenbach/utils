@@ -414,6 +414,9 @@ The first subset is intentionally conservative:
   shuffled deck and the solitaire face.
 * [`test-klondike.el`](./games/test-klondike.el): six ERT tests for
   Klondike rules, a deal, moves, the display, and the mode.
+* [`test-cube-utils.el`](./games/cube/test-cube-utils.el): four ERT
+  tests for reversed moves, left-right mirrors, quarter turns, and
+  algorithm text.
 * [`test-mb-utils-buffer.el`](./utils/test-mb-utils-buffer.el): sixteen ERT
   tests for buffer metadata, marks and regions, line navigation, editing,
   comments, word transformations, temporary files, save-as behavior, and the
@@ -2098,6 +2101,17 @@ named functions, so the game no longer needs `aif`, `pop-list`,
 letter matches in either case. Evil keys are bound only when Evil
 is loaded. Six tests cover the rules, a deal, moves, the display,
 and the mode.
+
+[`cube-utils.el`](./games/cube/cube-utils.el) now loads independently
+with lexical binding. It declares `cl-lib` and `mb-sequences`.
+Move text uses `symbol-name`, `remove-nth`, and `insert-sequence`,
+so it no longer needs `sstring` or `char`. A prime is still w inside
+a move symbol. Reversal still toggles that marker and reverses
+lists. A left-right mirror swaps l with r and no longer rewrites
+the symbol's own name. A quarter turn keeps a 2 or w suffix, so R2
+becomes B2. The y table maps M to s, so Mw becomes sw. An
+unrecognized face is a user error. Four tests cover reversal,
+mirrors, turns, and algorithm text. `oll.el` is unchanged.
 
 ## Standard-library supersession register
 

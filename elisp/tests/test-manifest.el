@@ -6,7 +6,7 @@
 
 (defconst mb-tests-load-directories
   '("" "download" "elisp" "external" "games/cram" "games/maths" "global"
-    "games" "lilypond" "list-database" "mode-extensions"
+    "games" "games/cube" "lilypond" "list-database" "mode-extensions"
     "projects/midi" "projects/ratings" "prototypes/geometry" "quiz" "utils"))
 
 (defconst mb-tests-baseline-files
@@ -55,6 +55,7 @@
     "games/test-card.el"
     "games/test-deck.el"
     "games/test-klondike.el"
+    "games/cube/test-cube-utils.el"
     "mode-extensions/test-mb-lisp.el"
     "mode-extensions/test-mb-metafont.el"
     "mode-extensions/test-mb-octave-eval.el"
