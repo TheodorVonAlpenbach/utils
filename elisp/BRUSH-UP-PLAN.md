@@ -405,6 +405,9 @@ The first subset is intentionally conservative:
   status, and rejected input.
 * [`test-ly-functions.el`](./lilypond/test-ly-functions.el): four ERT
   tests for LilyPond strings, music lists, markup, and scores.
+* [`test-make-source.el`](./lilypond/test-make-source.el): four ERT
+  tests for instrument lookup, expansion, generated scores, and the
+  compile guard.
 * [`test-mb-utils-buffer.el`](./utils/test-mb-utils-buffer.el): sixteen ERT
   tests for buffer metadata, marks and regions, line navigation, editing,
   comments, word transformations, temporary files, save-as behavior, and the
@@ -2046,6 +2049,21 @@ with lexical binding. It declares `cl-lib` and `mb-utils-strings`, so
 their LilyPond spelling, including the two spaces in an empty brace
 list. Scratch evaluations are gone. Four tests cover strings, music
 lists, markup, and scores. `make-source.el` is unchanged.
+
+[`make-source.el`](./lilypond/make-source.el) now loads independently
+with lexical binding. It declares `cl-lib` and `ly-functions`, so the
+instrument table no longer needs `*shared-projects-dir*`, `aif`,
+`bind`, `copy-if`, `explicit<`, `listify`, or the startup aliases.
+`ly-source-directory` stays nil until a compile should write files,
+and compiling without it is a user error. The old no-argument
+`ly-make-and-compile` shadowed the generator, so the part compiler
+called the wrong function. One generator remains. Unknown instruments
+are a user error. `tutti` still expands to the whole table, in table
+order, and an empty staff group is still nil. The Host-2012 names,
+the "-eksamen-H12" tag, and the misspelled accessors stay. Notes
+search uses `substring-no-properties`, and `.ily` detection uses
+`file-name-extension`. Four tests cover lookup, expansion, a
+generated score, and the compile guard.
 
 ## Standard-library supersession register
 

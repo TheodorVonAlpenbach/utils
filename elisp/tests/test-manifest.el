@@ -51,6 +51,7 @@
     "mode-extensions/test-mb-json.el"
     "mode-extensions/test-mb-lilypond.el"
     "lilypond/test-ly-functions.el"
+    "lilypond/test-make-source.el"
     "mode-extensions/test-mb-lisp.el"
     "mode-extensions/test-mb-metafont.el"
     "mode-extensions/test-mb-octave-eval.el"
