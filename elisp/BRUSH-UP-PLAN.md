@@ -420,6 +420,9 @@ The first subset is intentionally conservative:
 * [`test-oll.el`](./games/cube/test-oll.el): six ERT tests for corner
   expansion, yellow faces, side colors, TeX, a table row, and the
   document.
+* [`test-risk.el`](./games/test-risk.el): four ERT tests for one
+  roll, the one-die odds, a three-against-two enumeration, and a
+  finished battle.
 * [`test-mb-utils-buffer.el`](./utils/test-mb-utils-buffer.el): sixteen ERT
   tests for buffer metadata, marks and regions, line navigation, editing,
   comments, word transformations, temporary files, save-as behavior, and the
@@ -2124,6 +2127,15 @@ aliases. A cell whose text is G is still the left-right mirror of the
 other algorithm. The algorithm list is the CSV beside the library,
 and the grouping still begins with an empty section. Six tests cover
 corners, faces, sides, TeX, one table row, and the document.
+
+[`risk.el`](./games/risk.el) now loads independently with lexical
+binding. It declares `cl-lib`. Battle rolls no longer need
+`random-integer`, `average`, `transpose`, `head`, `copy-if`,
+`combine`, `1-n`, or `plusp`. Black still rolls up to three dice
+and red up to two. A plain face is 0 through 5. Dice are compared
+from the highest, and a tie is still a red win. Four tests cover
+one roll, the one-die odds, a three-against-two enumeration, and a
+finished battle.
 
 ## Standard-library supersession register
 

@@ -1,54 +1,96 @@
-(cl-defun roll-dice (&optional base)
-  (if base (random-integer base (+ base 5)) (random 6)))
-;; (roll-dice 1)
+;;; risk.el --- Risk battle rolls -*- lexical-binding: t; -*-
 
-(cl-defun roll-dices-no-sort (n)
+;;; Commentary:
+
+;; Black is the attacker and rolls up to three dice.  Red is the
+;; defender and rolls up to two.  Faces are compared from the
+;; highest, and a tie is a red win.  A plain roll is 0 through 5,
+;; which orders the same way as faces 1 through 6.
+
+;;; Code:
+
+(require 'cl-lib)
+
+(defun roll-dice (&optional base)
+  "Return one die face.
+Without BASE the face is 0 through 5.  With BASE it is BASE
+through BASE plus 5."
+  (if base
+      (+ base (random 6))
+    (random 6)))
+
+(defun roll-dices-no-sort (n)
+  "Return N unsorted die faces."
   (cl-loop repeat n collect (roll-dice)))
-;;(roll-dices-no-sort 3)
 
-(cl-defun roll-dices (n)
-  (sort (cl-loop repeat n collect (roll-dice)) #'>))
-;;(roll-dices 3)
+(defun roll-dices (n)
+  "Return N die faces, highest first."
+  (sort (roll-dices-no-sort n) #'>))
 
-(cl-defun risk-roll-loss (blacks reds)
-  "Returns the losses in a single roll as (BLACKS-LOST REDS-LOST).
-T means a black win, NIL means a red win."
-  (let* ((bd (roll-dices blacks))
-	 (rd (roll-dices reds))
-	 (bres (cl-mapcar #'> bd rd)))
-    (list (cl-count nil bres) (cl-count t bres) bd rd)))
-;;(risk-roll-loss 3 2)
+(defun risk-losses (black-dice red-dice)
+  "Return (BLACKS-LOST REDS-LOST) for dice ordered highest first.
+Comparison stops at the shorter list.  A tie is a red win."
+  (let ((wins (cl-mapcar #'> black-dice red-dice)))
+    (list (cl-count nil wins) (cl-count t wins))))
 
-(cl-defun risk-roll-loss-prediction (blacks reds &optional (n 100000))
-  "Simulate N single rolls"
-  (mapcar #'average
-    (transpose (cl-loop repeat n collect (head 2 (risk-roll-loss blacks reds))))))
-;;(risk-roll-loss-prediction 3 2)
-;;(0.421116 0.578884)
-;;(risk-roll-loss-prediction 1 1)
-;;(/ 5.0 12)
-;;(- 1 (/ 49.0 144))
+(defun risk-roll-loss (blacks reds)
+  "Roll BLACKS and REDS dice and return the losses.
+The result is (BLACKS-LOST REDS-LOST BLACK-DICE RED-DICE)."
+  (let ((black-dice (roll-dices blacks))
+        (red-dice (roll-dices reds)))
+    (append (risk-losses black-dice red-dice)
+            (list black-dice red-dice))))
 
-(cl-defun risk-simulate (blacks reds)
-  (cl-loop while (and (plusp blacks)
-		   (plusp reds))
-	for loss = (risk-roll-loss (min blacks 3) (min reds 2))
-	for (blacks-lost reds-lost) = loss
-	collect loss into losses
-	do (decf blacks blacks-lost)
-	do (decf reds reds-lost)
-	finally return (list blacks reds losses)))
-;;(risk-simulate 10 10)
+(defun risk--average (numbers)
+  "Return the mean of NUMBERS as a float."
+  (/ (apply #'+ numbers) (float (length numbers))))
 
-(cl-defun risk-simulate-prediction (blacks reds &optional (n 10000))
-  "Simulate N single rolls"
-  (let* ((res (cl-loop repeat n collect (head 2 (risk-simulate blacks reds))))
-	 (bwins (copy-if #'(lambda (x) (apply #'> x)) res)))
-    (list (/ (length bwins) (float n))
-	  (average bwins :key #'first))))
-;;(risk-simulate-prediction 7 7 100)
+(defun risk--averages (rows)
+  "Return the mean of each column in ROWS."
+  (mapcar #'risk--average (apply #'cl-mapcar #'list rows)))
 
-(cl-defun risk-simulate-prediction-table (blacks reds &optional (n 1000))
-  (combine (list (1-n blacks) (1-n reds))
-	   :key #'(lambda (x y) (risk-simulate-prediction x y n))))
-;;(time (risk-simulate-prediction-table 20 20))
+(defun risk-roll-loss-prediction (blacks reds &optional n)
+  "Return average losses over N rolls of BLACKS and REDS dice.
+N defaults to 100000.  The result is (BLACKS-LOST REDS-LOST)."
+  (risk--averages
+   (cl-loop repeat (or n 100000)
+            collect (cl-subseq (risk-roll-loss blacks reds) 0 2))))
+
+(defun risk-simulate (blacks reds)
+  "Fight until one side is eliminated.
+Return (BLACKS-LEFT REDS-LEFT LOSSES).  Each roll uses at most
+three black dice and two red dice."
+  (cl-loop while (and (cl-plusp blacks) (cl-plusp reds))
+           for loss = (risk-roll-loss (min blacks 3) (min reds 2))
+           for (blacks-lost reds-lost) = loss
+           collect loss into losses
+           do (cl-decf blacks blacks-lost)
+           do (cl-decf reds reds-lost)
+           finally return (list blacks reds losses)))
+
+(defun risk--black-win-p (outcome)
+  "Return non-nil when OUTCOME leaves black with more armies."
+  (> (car outcome) (cadr outcome)))
+
+(defun risk-simulate-prediction (blacks reds &optional n)
+  "Simulate N battles and return (BLACK-WIN-RATE REMAINING-BLACKS).
+N defaults to 10000.  REMAINING-BLACKS is the average black army
+left in the battles black wins."
+  (let* ((results (cl-loop repeat (or n 10000)
+                           collect (cl-subseq
+                                    (risk-simulate blacks reds) 0 2)))
+         (wins (cl-remove-if-not #'risk--black-win-p results)))
+    (list (/ (length wins) (float (or n 10000)))
+          (risk--average (mapcar #'car wins)))))
+
+(defun risk-simulate-prediction-table (blacks reds &optional n)
+  "Predict every battle with up to BLACKS and REDS armies.
+Black counts vary slowest.  N defaults to 1000 simulations each."
+  (let ((n (or n 1000)))
+    (cl-loop for black from 1 to blacks
+             nconc (cl-loop for red from 1 to reds
+                            collect (risk-simulate-prediction black red n)))))
+
+(provide 'risk)
+
+;;; risk.el ends here
