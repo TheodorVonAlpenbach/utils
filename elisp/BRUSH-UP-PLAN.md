@@ -410,6 +410,8 @@ The first subset is intentionally conservative:
   compile guard.
 * [`test-card.el`](./games/test-card.el): eight ERT tests for card
   suits, ranks, parsing, and the two-character display.
+* [`test-deck.el`](./games/test-deck.el): two ERT tests for a
+  shuffled deck and the solitaire face.
 * [`test-mb-utils-buffer.el`](./utils/test-mb-utils-buffer.el): sixteen ERT
   tests for buffer metadata, marks and regions, line navigation, editing,
   comments, word transformations, temporary files, save-as behavior, and the
@@ -2077,6 +2079,14 @@ shorthand for ranks 2 through 9. Negative numbers remain empty
 foundations. Eight tests cover suits, ranks, aces and kings,
 parsing, and the two-character display. `deck.el` and `klondike.el`
 are unchanged.
+
+[`deck.el`](./games/deck.el) now loads independently with lexical
+binding. It declares `mb-sequences` and shuffles with `randomize`.
+The card list comes from `number-sequence`, so the file no longer
+needs `0-n`. The result is still a fresh permutation of the cards
+0 through 51. The `solitaire` face still has relative height 3.0.
+Two tests cover the permutation and that face. `klondike.el` is
+unchanged.
 
 ## Standard-library supersession register
 

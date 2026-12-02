@@ -53,6 +53,7 @@
     "lilypond/test-ly-functions.el"
     "lilypond/test-make-source.el"
     "games/test-card.el"
+    "games/test-deck.el"
     "mode-extensions/test-mb-lisp.el"
     "mode-extensions/test-mb-metafont.el"
     "mode-extensions/test-mb-octave-eval.el"
