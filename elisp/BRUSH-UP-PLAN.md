@@ -408,6 +408,8 @@ The first subset is intentionally conservative:
 * [`test-make-source.el`](./lilypond/test-make-source.el): four ERT
   tests for instrument lookup, expansion, generated scores, and the
   compile guard.
+* [`test-card.el`](./games/test-card.el): eight ERT tests for card
+  suits, ranks, parsing, and the two-character display.
 * [`test-mb-utils-buffer.el`](./utils/test-mb-utils-buffer.el): sixteen ERT
   tests for buffer metadata, marks and regions, line navigation, editing,
   comments, word transformations, temporary files, save-as behavior, and the
@@ -2064,6 +2066,17 @@ the "-eksamen-H12" tag, and the misspelled accessors stay. Notes
 search uses `substring-no-properties`, and `.ily` detection uses
 `file-name-extension`. Four tests cover lookup, expansion, a
 generated score, and the compile guard.
+
+[`card.el`](./games/card.el) now loads independently with lexical
+binding. It declares `cl-lib`, so ranks, suits, and parsing no
+longer need `a-b`, `position`, `ssymbol`, `char`, or the startup
+aliases. A card is still an integer from 0 through 51: rank modulo
+13, suit the quotient, in the order spades, hearts, diamonds, and
+clubs. Ten remains the symbol `T`. Letters b through i remain the
+shorthand for ranks 2 through 9. Negative numbers remain empty
+foundations. Eight tests cover suits, ranks, aces and kings,
+parsing, and the two-character display. `deck.el` and `klondike.el`
+are unchanged.
 
 ## Standard-library supersession register
 
