@@ -38,6 +38,16 @@ TEMPLATE-NUMBER  Conversions
   (format "%s%d" ada-prefix (ada-tag-number number template-number cut-off)))
 ;;(ada-jira-tag 984)
 
+(defun ada-utils--ensure-directory (dir)
+  (or
+   (file-directory-p dir)
+   (when (yes-or-no-p
+	  (format
+	      "Task directory %s does not exist. Do you want to create one? "
+	    dir))
+     (make-directory dir t)
+     t)))
+
 (defun ada-open-readme-in-task-folder (jira-tag-suffix)
   "Opens ~/ada-tasks/JIRA-TAG/README.md.
 If the JIRA-TAG subfolder does not exist, create it."
@@ -45,12 +55,7 @@ If the JIRA-TAG subfolder does not exist, create it."
   (let* ((tag (ada-jira-tag jira-tag-suffix))
 	 (dir (expand-file-name tag "~/ada-tasks"))
 	 (filename (expand-file-name "README.org" dir)))
-    (if (and (not (file-directory-p dir))
-	     (yes-or-no-p
-	      (format
-		  "Task directory %s does not exist. Do you want to create one? "
-		dir)))
-      (make-directory dir t)
+    (when (ada-utils--ensure-directory dir)
       (if (file-exists-p filename)
 	(find-file filename)
 	(with-current-buffer (find-file filename)
