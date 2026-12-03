@@ -58,6 +58,7 @@
     "games/cube/test-cube-utils.el"
     "games/cube/test-oll.el"
     "games/test-risk.el"
+    "games/test-mastermind.el"
     "mode-extensions/test-mb-lisp.el"
     "mode-extensions/test-mb-metafont.el"
     "mode-extensions/test-mb-octave-eval.el"

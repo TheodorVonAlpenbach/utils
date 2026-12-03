@@ -423,6 +423,8 @@ The first subset is intentionally conservative:
 * [`test-risk.el`](./games/test-risk.el): four ERT tests for one
   roll, the one-die odds, a three-against-two enumeration, and a
   finished battle.
+* [`test-mastermind.el`](./games/test-mastermind.el): four ERT
+  tests for scoring, peg colors, a solved row, and the mode.
 * [`test-mb-utils-buffer.el`](./utils/test-mb-utils-buffer.el): sixteen ERT
   tests for buffer metadata, marks and regions, line navigation, editing,
   comments, word transformations, temporary files, save-as behavior, and the
@@ -2136,6 +2138,18 @@ and red up to two. A plain face is 0 through 5. Dice are compared
 from the highest, and a tie is still a red win. Four tests cover
 one roll, the one-die odds, a three-against-two enumeration, and a
 finished battle.
+
+[`mastermind.el`](./games/mastermind.el) now loads independently
+with lexical binding. It declares `cl-lib` and `mb-sequences`.
+Scoring, peg letters, and the mode no longer need `char`,
+`position`, `filter-duplicates`, `keyword-name`, `bind`, or the
+startup aliases. The color table is `+peg-colors+`. Black pegs are
+still the right color in place, and
+white pegs still use each secret peg once. A draw without
+replacement returns the pegs themselves. Delete kills the next
+sexp. A positive prefix still sets the peg count, and a negative
+prefix still allows duplicates. Four tests cover scoring, colors, a
+solved row, and the mode.
 
 ## Standard-library supersession register
 
