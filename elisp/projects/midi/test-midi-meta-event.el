@@ -80,6 +80,28 @@
     (should (equal (midi-meta-event-to-bytes end) '(#xff #x2f 0)))
     (should (equal (midi-meta-event-to-string end) "end-of-track "))))
 
+(ert-deftest midi-meta-event-smpte-frame-rates ()
+  "The hour byte 0rrhhhhh decodes to hours, frame rate, and drop frame."
+  (dolist (case '((#x01 24 nil) (#x21 25 nil) (#x41 30 t) (#x61 30 nil)))
+    (let* ((bytes (list (car case) 2 3 4 5))
+           (offset (create-smpte-offset bytes)))
+      (should (eql (smpte-offset-hours offset) 1))
+      (should (eql (smpte-offset-frame-rate offset) (nth 1 case)))
+      (should (eq (smpte-offset-drop-frame-p offset) (nth 2 case)))
+      (should (equal (smpte-offset-to-string offset)
+                     "01:02:03 frames=4 subframes=5"))
+      (should (equal (smpte-offset-to-bytes offset) (cons 5 bytes)))))
+  (should-error (create-smpte-offset '(#x81 2 3 4 5)) :type 'user-error)
+  (should-error (smpte-offset-to-bytes
+                 (make-smpte-offset :hours 1 :minutes 2 :seconds 3
+                                    :frames 4 :sub-frames 5
+                                    :frame-rate 25 :drop-frame-p t))
+                :type 'user-error)
+  (should-error (smpte-offset-to-bytes
+                 (make-smpte-offset :hours 32 :minutes 2 :seconds 3
+                                    :frames 4 :sub-frames 5))
+                :type 'user-error))
+
 (ert-deftest midi-meta-event-filter ()
   "Filtering accepts meta events and the midi-event wrappers file code uses."
   (let* ((tempo (make-midi-meta-event

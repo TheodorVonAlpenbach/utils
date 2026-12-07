@@ -2060,6 +2060,25 @@ form clears the running status. The sample files contain neither
 form. The old converter signaled that it was not implemented. Four
 tests cover both forms, a 128-byte length, and rejected input.
 
+The two MIDI brush-ups were later merged, and the merge kept the design
+described in the preceding MIDI paragraphs. This supersedes parts of
+the earlier MIDI summary: instrument ids are 1-based, each meta payload
+converter emits its own length, SMPTE time division keeps its raw wire
+bits, `midi-file-ticks-per-beat` returns the
+division struct, and `get-midi-meta-events` is gone. Running status
+lives in a buffer-local variable that each track resets. The merge left
+a conflict marker and unbalanced or split forms in the constants,
+meta-event, channel-event, and event modules. These were repaired. It
+also kept the SMPTE offset `frame-rate` and `drop-frame-p` slots from
+the earlier summary but dropped their coding, so the hour byte was
+stored raw and a 30 fps offset at one hour printed as 97 hours. The
+hour byte is again decoded into hours, frame rate, and drop frame, and
+encoded back on write. Stale cases in
+[`test-midi-utils.el`](./projects/midi/test-midi-utils.el) that
+duplicated the per-module tests, or passed only because they called a
+removed function, were removed. The remaining 22 cases use the merged
+interfaces.
+
 [`ly-functions.el`](./lilypond/ly-functions.el) now loads independently
 with lexical binding. It declares `cl-lib` and `mb-utils-strings`, so
 `sstring` and `concat*` no longer depend on startup. The builders keep

@@ -6,8 +6,9 @@
 ;; length, and the data.  Text is kept as a byte string.  The tempo
 ;; slot `ms-per-quarter-note' holds microseconds per quarter note.
 ;; The time-signature denominator is the MIDI exponent byte, so 2
-;; means a quarter note.  The SMPTE hour byte still contains the
-;; frame-rate bits and is stored as it appears on the wire.
+;; means a quarter note.  The SMPTE hour byte is 0rrhhhhh: the rr
+;; bits are decoded into the frame rate and drop-frame flag, and the
+;; low five bits are the hours.
 
 ;;; Code:
 
@@ -71,7 +72,8 @@ The slot name says milliseconds; the value is microseconds."
 
 (cl-defstruct (smpte-offset (:type list) :named)
   "An SMPTE offset.
-HOURS keeps the frame-rate bits in its top two bits."
+FRAME-RATE is 24, 25, or 30.  DROP-FRAME-P is non-nil only for
+30 fps drop-frame.  Both are encoded in the hour byte on the wire."
   (hours)
   (minutes)
   (seconds)
@@ -79,6 +81,10 @@ HOURS keeps the frame-rate bits in its top two bits."
   (sub-frames)
   (frame-rate 24)
   (drop-frame-p nil))
+
+(defconst midi-meta-event--smpte-rates
+  '((0 24 nil) (1 25 nil) (2 30 t) (3 30 nil))
+  "SMPTE hour-byte rate codes as (CODE FRAME-RATE DROP-FRAME-P).")
 
 (cl-defstruct (midi-time-signature (:type list) :named)
   "A time signature.
@@ -293,14 +299,21 @@ An integer BPM uses truncating division, matching the previous formula."
     (midi-meta-event--fixed bytes 3 "set-tempo"))))
 
 (defun create-smpte-offset (bytes)
-  "Return an SMPTE offset from five BYTES."
-  (cl-destructuring-bind (hours minutes seconds frames sub-frames)
+  "Return an SMPTE offset from five BYTES.
+The hour byte is 0rrhhhhh, where rr is the frame-rate code."
+  (cl-destructuring-bind (hour-byte minutes seconds frames sub-frames)
       (midi-meta-event--fixed bytes 5 "SMPTE offset")
-    (make-smpte-offset :hours hours
-                       :minutes minutes
-                       :seconds seconds
-                       :frames frames
-                       :sub-frames sub-frames)))
+    (unless (< hour-byte #x80)
+      (user-error "MIDI SMPTE hour byte out of range: %S" hour-byte))
+    (cl-destructuring-bind (frame-rate drop-frame-p)
+        (cdr (assq (ash hour-byte -5) midi-meta-event--smpte-rates))
+      (make-smpte-offset :hours (logand hour-byte #x1f)
+                         :minutes minutes
+                         :seconds seconds
+                         :frames frames
+                         :sub-frames sub-frames
+                         :frame-rate frame-rate
+                         :drop-frame-p drop-frame-p))))
 
 (defun create-midi-time-signature (bytes)
   "Return a time signature from four BYTES."
@@ -420,14 +433,25 @@ An integer BPM uses truncating division, matching the previous formula."
   "Return the length and five SMPTE bytes of EVENT."
   (unless (smpte-offset-p event)
     (user-error "Not a MIDI SMPTE offset: %S" event))
-  (append (midi-meta-event--vlq 5)
-          (midi-meta-event--fixed
-           (list (smpte-offset-hours event)
-                 (smpte-offset-minutes event)
-                 (smpte-offset-seconds event)
-                 (smpte-offset-frames event)
-                 (smpte-offset-sub-frames event))
-           5 "SMPTE offset")))
+  (let* ((hours (smpte-offset-hours event))
+         (frame-rate (smpte-offset-frame-rate event))
+         (drop-frame-p (and (smpte-offset-drop-frame-p event) t))
+         (code (cl-loop for (code rate drop) in midi-meta-event--smpte-rates
+                        when (and (eql rate frame-rate) (eq drop drop-frame-p))
+                        return code)))
+    (unless (and (integerp hours) (<= 0 hours #x1f))
+      (user-error "MIDI SMPTE hours out of range: %S" hours))
+    (unless code
+      (user-error "Invalid MIDI SMPTE frame rate: %S%s"
+                  frame-rate (if drop-frame-p " drop-frame" "")))
+    (append (midi-meta-event--vlq 5)
+            (midi-meta-event--fixed
+             (list (logior (ash code 5) hours)
+                   (smpte-offset-minutes event)
+                   (smpte-offset-seconds event)
+                   (smpte-offset-frames event)
+                   (smpte-offset-sub-frames event))
+             5 "SMPTE offset"))))
 
 (defun midi-time-signature-to-bytes (event)
   "Return the length and four time-signature bytes of EVENT."
