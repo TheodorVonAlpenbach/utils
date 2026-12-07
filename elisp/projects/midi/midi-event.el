@@ -145,6 +145,8 @@ Program changes are included."
                          (= (mce-channel (me-subevent event)) channel)))
            collect event))
 
+(defun midi-meta-events (events)
+  "Return the meta events in EVENTS."
   (cl-loop for event in events
            when (eq (me-subtype event) 'midi-meta-event)
            collect event))

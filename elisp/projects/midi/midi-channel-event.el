@@ -49,7 +49,6 @@ Velocity 0 is kept as a note-on."
   (instrument))
 
 (cl-defstruct (channel-aftertouch (:type list) :named)
-  )(
   "Channel pressure at PRESSURE."
   (pressure))
 

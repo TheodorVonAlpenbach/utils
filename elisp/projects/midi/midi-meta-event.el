@@ -104,7 +104,6 @@ ACCIDENTALS is -7 through 7.  MODE is `major' or `minor'."
     (user-error "MIDI %s out of range: %S" what byte))
   byte)
 
-(
 (defun midi-meta-event--bytes (value what)
   "Return VALUE as a list of bytes."
   (let ((tail value)

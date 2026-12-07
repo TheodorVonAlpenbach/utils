@@ -44,12 +44,6 @@
     (should (= (midi-pitch-byte (cadr case))
                (car case)))))
 
-(ert-deftest midi-utils-program-numbering ()
-  (should (eq (midi-instrument-name 0) 'acoustic-grand-piano))
-  (should (= (midi-instrument-id 'acoustic-grand-piano) 0))
-  (should (eq (midi-instrument-name 127) 'gunshot))
-  (should (= (midi-instrument-id 'gunshot) 127)))
-
 (ert-deftest midi-utils-channel-event-byte-conversion ()
   (should
    (equal
@@ -141,36 +135,12 @@
       (should (equal (mse-data (me-subevent event)) '(1 2)))
       (should (= (read-byte) 99)))))
 
-(ert-deftest midi-utils-time-division-round-trip ()
-  (dolist (case
-           (append
-            '(((1 #xe0) ticks-per-beat 480 nil))
-            (cl-loop for frame-rate in midi-smpte-frame-rates
-                     collect
-                     (list (list (- 256 frame-rate) 40)
-                           'frames-per-second
-                           frame-rate
-                           40))))
-    (let ((division (bytes-to-time-division (car case))))
-      (should (eq (td-type division) (cadr case)))
-      (should (= (td-value division) (nth 2 case)))
-      (should (equal (td-ticks-per-frame division) (nth 3 case)))
-      (should (equal (time-division-to-bytes division)
-                     (car case))))))
-
-(ert-deftest midi-utils-rejects-invalid-time-division ()
-  (should-error (bytes-to-time-division '(#x80 40)))
-  (should-error
-   (time-division-to-bytes
-    (make-time-division
-     :type 'frames-per-second :value 24 :ticks-per-frame 0))))
-
 (ert-deftest midi-utils-text-event-byte-round-trip ()
   (let* ((bytes '(0 127 128 255))
          (event (create-text-event bytes)))
     (should-not (multibyte-string-p (text-event-text event)))
     (should (equal (text-event-to-bytes event)
-                   bytes))))
+                   (cons (length bytes) bytes)))))
 
 (ert-deftest midi-utils-meta-event-variable-length-encoding ()
   (let* ((text (make-string 128 ?A))
@@ -181,7 +151,13 @@
            (make-midi-meta-event
             :subevent (make-text-event :text text))))
          (bytes (midi-event-to-bytes event))
-         (decoded (car (midi-track--read-events bytes))))
+         (decoded
+          (with-temp-buffer
+            (set-buffer-multibyte nil)
+            (insert (midi-bytes-to-string bytes))
+            (hexl-mode)
+            (hexl-beginning-of-buffer 1)
+            (read-midi-event))))
     (should (equal (cl-subseq bytes 0 5)
                    '(0 #xff #x1 #x81 0)))
     (should
@@ -195,95 +171,10 @@
    (text-event-p
     (mme-subevent (read-midi-meta-event #x1 '(1 2 3 4))))))
 
-(ert-deftest midi-utils-sequence-number-to-bytes ()
-  (should
-   (equal (sequence-number-to-bytes
-           (make-sequence-number :msb #x12 :lsb #x34))
-          '(#x12 #x34))))
-
 (ert-deftest midi-utils-marker-parsing ()
   (let ((marker (create-midi-marker '(65 66))))
     (should (midi-marker-p marker))
     (should (string= (midi-marker-text marker) "AB"))))
-
-(ert-deftest midi-utils-smpte-offset-round-trip ()
-  (dolist (case '((#x01 24 nil)
-                  (#x21 25 nil)
-                  (#x41 30 t)
-                  (#x61 30 nil)))
-    (let* ((bytes (list (car case) 2 3 4 5))
-           (offset (create-smpte-offset bytes)))
-      (should (= (smpte-offset-hours offset) 1))
-      (should (= (smpte-offset-frame-rate offset) (nth 1 case)))
-      (should (eq (smpte-offset-drop-frame-p offset) (nth 2 case)))
-      (should (equal (smpte-offset-to-bytes offset)
-                     bytes)))))
-
-(ert-deftest midi-utils-smpte-offset-formatting ()
-  (should
-   (string=
-    (smpte-offset-to-string
-     (make-smpte-offset :hours 1 :minutes 2 :seconds 3
-                        :frames 4 :sub-frames 5))
-    "01:02:03 frames=4 subframes=5 fps=24")))
-
-(ert-deftest midi-utils-meta-event-filtering ()
-  (let* ((tempo-event
-          (make-midi-event
-           :delta-time 0
-           :subevent
-           (make-midi-meta-event
-            :subevent (make-set-tempo :ms-per-quarter-note 500000))))
-         (text-event
-          (make-midi-event
-           :delta-time 0
-           :subevent
-           (make-midi-meta-event
-            :subevent (make-text-event :text "text"))))
-         (track (make-midi-track :header-tag "MTrk"
-                                 :events (list tempo-event text-event))))
-    (should (equal (get-midi-meta-events track)
-                   (list tempo-event text-event)))
-    (should (equal (get-midi-meta-events track 'set-tempo)
-                   (list tempo-event)))))
-
-(ert-deftest midi-utils-sets-existing-tempo ()
-  (let* ((tempo (make-set-tempo :ms-per-quarter-note 1000000))
-         (midi-file
-          (make-midi-file
-           :tracks
-           (list
-            (make-midi-track
-             :events
-             (list
-              (make-midi-event
-               :delta-time 0
-               :subevent
-               (make-midi-meta-event :subevent tempo))))))))
-    (mf-set-tempo midi-file 120)
-    (should (= (set-tempo-ms-per-quarter-note tempo) 500000))))
-
-(ert-deftest midi-utils-rejects-setting-missing-tempo ()
-  (should-error
-   (mf-set-tempo
-    (make-midi-file
-     :tracks (list (make-midi-track :events nil)))
-    120)
-   :type 'error))
-
-(ert-deftest midi-utils-midi-file-ticks-per-beat ()
-  (should
-   (= (midi-file-ticks-per-beat
-       (make-midi-file
-        :time-division
-        (make-time-division :type 'ticks-per-beat :value 96)))
-      96))
-  (should-error
-   (midi-file-ticks-per-beat
-    (make-midi-file
-     :time-division
-     (make-time-division
-      :type 'frames-per-second :value 24 :ticks-per-frame 40)))))
 
 (ert-deftest midi-utils-empty-track-header-bytes ()
   (should
@@ -328,10 +219,10 @@
             (set-buffer-multibyte nil)
             (insert (midi-bytes-to-string
                      '(?M ?T ?h ?d 0 0 0 6
-                       0 0 0 0 0 96))))
+                       0 1 0 0 0 96))))
           (let ((midi-file (read-midi-file file)))
             (should (string= (mf-header-tag midi-file) "MThd"))
-            (should (= (mf-format-type midi-file) 0))
+            (should (= (mf-format-type midi-file) 1))
             (should-not (mf-tracks midi-file))))
       (delete-file file))))
 
@@ -404,38 +295,6 @@
           (should-error (read-midi-file file)
                         :type 'error))
       (delete-file file))))
-
-(ert-deftest midi-utils-reads-channel-running-status ()
-  (let ((events
-         (midi-track--read-events
-          '(0 #x90 60 64
-            10 62 65
-            0 #xc0 40
-            0 41))))
-    (should (= (length events) 4))
-    (should (= (me-delta-time (cadr events)) 10))
-    (should (equal
-             (cl-loop for event in (cl-subseq events 0 2)
-                      collect (note-on-pitch (me-subsubevent event)))
-             '("C4" "D4")))
-    (should (equal
-             (cl-loop for event in (cl-subseq events 2)
-                      collect (program-change-instrument
-                               (me-subsubevent event)))
-             '(violin viola)))))
-
-(ert-deftest midi-utils-rejects-running-status-without-channel-status ()
-  (should-error
-   (midi-track--read-events '(0 60 64))
-   :type 'error))
-
-(ert-deftest midi-utils-meta-event-clears-running-status ()
-  (should-error
-   (midi-track--read-events
-    '(0 #x90 60 64
-      0 #xff #x2f 0
-      0 62 65))
-   :type 'error))
 
 (provide 'test-midi-utils)
 

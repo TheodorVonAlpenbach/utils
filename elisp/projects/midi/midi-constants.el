@@ -61,7 +61,6 @@ Return nil when no row matches."
 (defun midi-chrome-id (chrome)
   "Return the pitch-class index of CHROME, or nil if it is unknown."
   (cl-position chrome midi-chromees :test #'equal))
->>>>>>> 1e283af (Modernize MIDI pitch and constants)
 
 (defconst midi-chromees '("C" "C#" "D" "D#" "E" "F" "F#" "G" "G#" "A" "A#" "B"))
 (defconst midi-key-chromees '((major ("Cb" "Gb" "Db" "Ab" "Eb" "Bb" "F" "C" "G" "D" "A" "E" "B" "F#" "C#"))
