@@ -33,7 +33,7 @@ TEMPLATE-NUMBER  Conversions
 
 (cl-defun ada-jira-tag (number &optional
 				 (ada-prefix "ADA-")
-				 (template-number 17000)
+				 (template-number 17400)
 				 (cut-off 300))
   (format "%s%d" ada-prefix (ada-tag-number number template-number cut-off)))
 ;;(ada-jira-tag 984)

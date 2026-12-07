@@ -8,6 +8,8 @@
  *simple-swaps* :test #'equal)
 
 (require 'ada-logins)
+(require 'ada-utils)
+(require 'quiz-park)
 
 ;; Sentences, see info node Sentences
 (setf sentence-end "[.?!][]\"')]*\\($\\|\t\\| \\)[ \t\n]*")
