@@ -6,8 +6,9 @@
 set -euo pipefail
 
 function printUsage {
-    echo "Usage: mysql-from-pseudonym PSEUDONYM [local|utv|preprod|prod]"
-    echo "Return id and username for the user matching PSEUDONYM"
+    echo "Usage: mysql-from-pseudonym ID_OR_PSEUDONYM [local|utv|preprod|prod]"
+    echo "Return id and username for the user matching ID_OR_PSEUDONYM."
+    echo "ID_OR_PSEUDONYM is matched against id if purely numeric, otherwise against pseudonym."
     echo ""
     echo "Options:"
     echo "  -v          Verbose mode"
@@ -40,13 +41,19 @@ shift $((OPTIND - 1))
 
 vecho "Verbose mode is on"
 
-pseudonym="${1:-}"
-if [ -z "$pseudonym" ]; then
+identifier="${1:-}"
+if [ -z "$identifier" ]; then
     printUsage
     exit 0
 fi
 
-vecho pseudonym: $pseudonym
+if [[ "$identifier" =~ ^[0-9]+$ ]]; then
+    where_clause="id = $identifier"
+else
+    where_clause="pseudonym = '$identifier'"
+fi
+vecho identifier: $identifier
+vecho where clause: "$where_clause"
 
 env="${2:-local}"
 vecho env: $env
@@ -76,7 +83,7 @@ SELECT
 	) AS CHAR
     ) AS username
 FROM user
-WHERE pseudonym = '$pseudonym'";
+WHERE $where_clause";
 vecho "$sql"
 
 if [ "$env" == "local" ]; then
