@@ -89,7 +89,14 @@
   (should (equal (concat* '(Peter Paul Mary)
 		   :infun #'(lambda (i n) (if (= i (- n 2)) ", and " ", "))
 		   :key #'sstring)
-		 "Peter, Paul, and Mary")))
+		 "Peter, Paul, and Mary"))
+  (should (equal (concat* '("a" "b" "c") :style :sql)
+		 (concat* '("a" "b" "c") :pre "(" :in ", " :suf ")")))
+  (should (equal (concat* '("a" "b" "c") :style :sql) "(a, b, c)"))
+  (should (equal (concat* '("a" "b" "c") :style :sql :suf "]") "(a, b, c]"))
+  (should (equal (concat* '("a" "b" "c") :style :sql :pre "[" :in " ")
+		 "[a b c)"))
+  (should-error (concat* '("a" "b") :style :bogus) :type 'error))
 
 (ert-deftest mb-utils-strings-split-string ()
   "Test of `split-string*'"

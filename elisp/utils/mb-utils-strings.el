@@ -350,17 +350,41 @@ result of FUNCTION."
 ;;(string-indent-lines "a\nb\nc" "<<")
 
 
-(cl-defun concat* (list &key (pre "") (in "") (infun nil) (suf "")
+(defvar *concat-style-presets*
+  '((:sql . (:pre "(" :in ", " :suf ")")))
+  "Named PRE/IN/SUF presets for `concat*'s STYLE argument.
+Each entry is (STYLE . PLIST), where PLIST may contain :pre, :in,
+and/or :suf overrides.")
+
+(cl-defun concat* (list &key (pre "" pre-supplied-p) (in "" in-supplied-p)
+			  (infun nil) (suf "" suf-supplied-p)
 			  (test (constantly t))
 			  (key #'identity)
 			  (indent-string "")
+			  style
 			  discard-nil
 			  discard-empty)
   "Concat strings in LIST adding prefix, suffix, and regular infixes.
 If an element does not satisfy TEST then it is not inserted. Before
 insertion, KEY modifies the elements. Note that KEY manipulation does
 not affect TEST.
-IN may also be a function (fn i), taking an index argument, see `infix-list'."
+IN may also be a function (fn i), taking an index argument, see `infix-list'.
+STYLE is a shortcut for common PRE/IN/SUF combinations, e.g. :sql for
+\(concat* LIST :pre \"(\" :in \", \" :suf \")\"\). See `*concat-style-presets*'
+for the available styles. An explicitly given PRE, IN, or SUF takes
+precedence over STYLE's preset for that argument."
+  (when style
+    (let ((preset (cdr (assq style *concat-style-presets*))))
+      (unless preset
+	(error "concat*: unknown :style %s; expected one of %s"
+	       style (mapcar #'car *concat-style-presets*)))
+      (cl-destructuring-bind (&key ((:pre style-pre) "")
+				    ((:in style-in) "")
+				    ((:suf style-suf) ""))
+	  preset
+	(unless pre-supplied-p (setq pre style-pre))
+	(unless in-supplied-p (setq in style-in))
+	(unless suf-supplied-p (setq suf style-suf)))))
   (let* ((list* (mapcar key
 		  (cl-remove-if-not test
 		    (if discard-nil (cl-remove nil list) list)))))
@@ -372,6 +396,8 @@ IN may also be a function (fn i), taking an index argument, see `infix-list'."
 			   (or infun in) infun))
 	     suf)
      indent-string)))
+;;(concat* '("a" "b" "c") :style :sql)
+;;(concat* '("a" "b" "c") :style :sql :suf "]")
 
 (cl-defun andcat (list &optional
 		       (delimiter ", ")
