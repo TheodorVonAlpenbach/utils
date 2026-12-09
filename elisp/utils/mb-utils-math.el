@@ -120,11 +120,6 @@ For the key arguments, see `cumsum-list'."
   (abs (- x y)))
 ;;(distance 2 1)
 
-(cl-defun average (list &key key)
-  (/ (apply #'+ (if key (mapcar key list) list))
-     (float (length list))))
-;;(average (list 1 2 3) :key #'1+)
-
 (defmacro negatef (n)
   "Negates N"
   `(setf ,n (- ,n)))

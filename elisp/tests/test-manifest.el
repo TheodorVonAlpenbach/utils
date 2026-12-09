@@ -103,6 +103,7 @@
     "utils/test-mb-table.el"
     "utils/test-mb-math-functions.el"
     "utils/test-mb-utils-math.el"
+    "utils/test-mb-utils-statistics.el"
     "utils/test-mb-lists.el"
     "utils/test-mb-sequences.el"
     "utils/test-mb-things.el"

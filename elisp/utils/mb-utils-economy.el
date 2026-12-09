@@ -8,7 +8,7 @@
 ;;; Code:
 
 (require 'cl-lib)
-(require 'mb-utils-math)
+(require 'mb-utils-statistics)
 
 (defun mb-economy--check-number (value name)
   "Signal an error unless VALUE is a number named NAME."

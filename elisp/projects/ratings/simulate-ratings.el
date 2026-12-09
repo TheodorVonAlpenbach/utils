@@ -1,4 +1,5 @@
 (require 'glicko)
+(require 'mb-utils-statistics)
 ;;;; Simulate a converge from default ratings to actual ratings
 
 ;; Since these ratings are assumed to be the completely correct, RD is zero

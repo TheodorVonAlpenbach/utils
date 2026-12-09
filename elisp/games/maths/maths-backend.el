@@ -8,6 +8,7 @@
 (require 'glicko)
 (require 'mb-utils-iso-time)
 (require 'mb-utils-sets)
+(require 'mb-utils-statistics)
 (require 'mb-utils-strings)
 
 ;;; Stats

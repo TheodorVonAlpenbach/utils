@@ -1,4 +1,6 @@
 ;; simple-demographics-simulator (sds)
+(require 'mb-utils-statistics)
+
 (cl-defun sds-next-generation (population
 			       average-number-of-children
 			       &optional (premature-death-rate '(0.01 0.1)))

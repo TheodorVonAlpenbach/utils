@@ -485,6 +485,7 @@ loading of files."
 
 (require 'mb-utils-strings)
 (require 'mb-utils-math)
+(require 'mb-utils-statistics)
 (require 'maths)
 (require 'cram)
 (require 'mb-gnuplot)
