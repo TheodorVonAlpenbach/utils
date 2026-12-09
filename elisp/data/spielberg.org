@@ -3,48 +3,646 @@
 *** Which film and year?                                              :drill:
 :PROPERTIES:
 :DRILL_CARD_TYPE: hide2cloze
+:ID:       824c5019-a47a-46f1-a3d9-6fd12ba48e42
 :END:
-0: <very short synopsis, with main characters>
+Forskerne Tony Karcher og UFO-entusiasten Howard Richards undersøker
+fargede lys og forsvinninger i Freeport, Arizona (Spielbergs søster
+som Lisa); romvesener planlegger en menneskelig dyrehage på Altaris.
 **** Answer
-Firelight (1964)
+Firelight (0; 1964)
+**** Memo
+Se for deg en *kake* som dekoreres med glødende fargede lys inne i et
+*skredderverksted* mens unge Spielberg jobber og romvesensskyggene ser
+på fra stoffrullene.
 **** Rotten Tomatoes
-Scores
+Kritikerpoeng: N/A (amatør/delvis tapt)
+Publikumspoeng: N/A
 
- # year title
- 0 1964 Firelight
- 1 1971	Duel
- 2 1974	The Sugarland Express
- 3 1975	Jaws
- 4 1977	Close Encounters of the Third Kind
- 5 1979	1941
- 6 1981	Raiders of the Lost Ark
- 7 1982	E.T. the Extra-Terrestrial
- X 1983	Twilight Zone: The Movie
- 8 1984	Indiana Jones and the Temple of Doom
- 9 1985	The Color Purple
-10 1987	Empire of the Sun
-11 1989	Indiana Jones and the Last Crusade
-12 1989	Always
-13 1991	Hook
-14 1993	Jurassic Park
-15 1993	Schindler's List
-16 1997	The Lost World: Jurassic Park
-17 1997	Amistad
-18 1998	Saving Private Ryan
-19 2001	A.I. Artificial Intelligence
-20 2002	Minority Report
-21 2002	Catch Me If You Can
-22 2004	The Terminal
-23 2005	War of the Worlds
-24 2005	Munich
-25 2008	Indiana Jones and the Kingdom of the Crystal Skull
-26 2011	The Adventures of Tintin
-27 2011	War Horse
-28 2012	Lincoln
-29 2015	Bridge of Spies
-30 2016	The BFG
-31 2017	The Post
-32 2018	Ready Player One
-33 2021	West Side Story
-34 2022	The Fabelmans
-35 2026	Disclosure Day
+*** Which film and year?                                              :drill:
+:PROPERTIES:
+:DRILL_CARD_TYPE: hide2cloze
+:ID:       49560314-41f2-44c0-a627-481941f01839
+:END:
+Selgeren David Mann (Dennis Weaver) blir nådeløst forfulgt over
+ørkenen av en mystisk tankbil hvis sjåfør aldri sees.
+**** Answer
+Duel (1; 1971)
+**** Memo
+Se for deg et *stearinlys* som står på *utskytningsrampen* mens den
+enorme tankbilen skytes ut ned rampen og jager mannen som prøver å
+holde lyset tent.
+**** Rotten Tomatoes
+Kritikerpoeng: 90%
+Publikumspoeng: 84%
+
+*** Which film and year?                                              :drill:
+:PROPERTIES:
+:DRILL_CARD_TYPE: hide2cloze
+:ID:       54e3d8d1-dc7a-479d-a4cb-39173373cc43
+:END:
+Det unge paret Lou Jean Poplin (Goldie Hawn) og Clovis (William
+Atherton) kidnapper en politimann for å hente tilbake barnet sitt fra
+fosterhjem, noe som utløser en lang jakt i Texas.
+**** Answer
+The Sugarland Express (2; 1974)
+**** Memo
+Se for deg en *svane* som svømmer over det grønne filten på et
+*kasino*-bord mens Goldie Hawn og William Atherton deler ut kort og
+politi-chips jager svanen mot babyen deres.
+**** Rotten Tomatoes
+Kritikerpoeng: 87%
+Publikumspoeng: 66%
+
+*** Which film and year?                                              :drill:
+:PROPERTIES:
+:DRILL_CARD_TYPE: hide2cloze
+:ID:       de6848a7-187e-4e7d-9ad2-94cc7c9f9e42
+:END:
+Politimester Martin Brody (Roy Scheider), marinbiolog Matt Hooper
+(Richard Dreyfuss) og haijeger Quint (Robert Shaw) jakter en hvithai
+som angriper Amity Island.
+**** Answer
+Jaws (3; 1975)
+**** Memo
+Se for deg et kjempe *hjerte* som flyter i et *lager* mens Brody,
+Hooper og Quint jakter hjertet mellom hyllene og en haifinne skjærer
+gjennom støvet.
+**** Rotten Tomatoes
+Kritikerpoeng: 97%
+Publikumspoeng: 91%
+
+*** Which film and year?                                              :drill:
+:PROPERTIES:
+:DRILL_CARD_TYPE: hide2cloze
+:ID:       90127aa7-d1e9-4e3b-bec6-02966332684b
+:END:
+Linjemontør Roy Neary (Richard Dreyfuss) blir besatt etter et
+UFO-møte; Jillian Guiler (Melinda Dillon) og sønnen Barry blir med i
+flukten mot Devil’s Tower.
+**** Answer
+Close Encounters of the Third Kind (4; 1977)
+**** Memo
+Se for deg en *bjelle* som ringer inne i et *fengsel* mens Roy Neary
+former potetmos på fengselsgulvet til Devil’s Tower og de fargede
+lysene skinner gjennom gitteret.
+**** Rotten Tomatoes
+Kritikerpoeng: 91%
+Publikumspoeng: 85%
+
+*** Which film and year?                                              :drill:
+:PROPERTIES:
+:DRILL_CARD_TYPE: hide2cloze
+:ID:       d258125b-e1f6-4b48-aa4c-b712793e80b7
+:END:
+Kaotisk andre verdenskrig-komedie om paranoia og slapstick i Los
+Angeles etter Pearl Harbor, med John Belushi, Dan Aykroyd og Ned
+Beatty.
+**** Answer
+1941 (5; 1979)
+**** Memo
+Se for deg *hansker* som ligger strødd utover en *parkeringsplass*
+mens Belushi og Aykroyd herjer i full 1941-panikk.
+**** Rotten Tomatoes
+Kritikerpoeng: 39%
+Publikumspoeng: 48%
+
+*** Which film and year?                                              :drill:
+:PROPERTIES:
+:DRILL_CARD_TYPE: hide2cloze
+:ID:       2db128cf-bcab-46cc-a771-bd481fa73f30
+:END:
+Arkeologen Indiana Jones (Harrison Ford) og Marion Ravenwood (Karen
+Allen) kappløper med nazistene om Paktens ark.
+**** Answer
+Raiders of the Lost Ark (6; 1981)
+**** Memo
+Se for deg en kjempe *elefant* som tråkker rundt på en *badestrand*
+mens Indy pisker ringmesteren og snapper arken under parasollene.
+**** Rotten Tomatoes
+Kritikerpoeng: 94%
+Publikumspoeng: 96%
+
+*** Which film and year?                                              :drill:
+:PROPERTIES:
+:DRILL_CARD_TYPE: hide2cloze
+:ID:       75547820-96a4-444e-91d6-8628ccc021a7
+:END:
+Gutten Elliott (Henry Thomas) blir venn med et strandet romvesen han
+kaller E.T.; søsteren Gertie (Drew Barrymore) og broren Michael
+hjelper til å skjule det for myndighetene.
+**** Answer
+E.T. the Extra-Terrestrial (7; 1982)
+**** Memo
+Se for deg et *flagg* som vaier inne i en *utstyrsforretning* mens
+Elliotts sykkel letter og E.T.s glødende finger peker hjem forbi
+hyllene.
+**** Rotten Tomatoes
+Kritikerpoeng: 99%
+Publikumspoeng: 72%
+
+*** Which film and year?                                              :drill:
+:PROPERTIES:
+:DRILL_CARD_TYPE: hide2cloze
+:ID:       8af89041-d005-4afe-9e7e-20bebf9187ac
+:END:
+Antologifilm; Spielberg regisserte «Kick the Can», der eldre beboere
+på et sykehjem (blant annet Scatman Crothers) magisk blir barn igjen.
+**** Answer
+Twilight Zone: The Movie (X; 1983)
+**** Memo
+Se for deg de gamle beboerne som sparker en boks gjennom en
+*skobutikk* til de krymper tilbake til barn.
+**** Rotten Tomatoes
+Kritikerpoeng: 57%
+Publikumspoeng: 55%
+
+*** Which film and year?                                              :drill:
+:PROPERTIES:
+:DRILL_CARD_TYPE: hide2cloze
+:ID:       a9681ad7-4b93-44be-8af6-bc837edcfea1
+:DRILL_LAST_INTERVAL: 0.0
+:DRILL_REPEATS_SINCE_FAIL: 1
+:DRILL_TOTAL_REPEATS: 1
+:DRILL_FAILURE_COUNT: 1
+:DRILL_AVERAGE_QUALITY: 2.0
+:DRILL_EASE: 2.5
+:DRILL_LAST_QUALITY: 2
+:DRILL_LAST_REVIEWED: [Y-12-09 Wed 01:%]
+:END:
+Indiana Jones (Harrison Ford), Short Round (Ke Huy Quan) og Willie
+Scott (Kate Capshaw) kjemper mot Thuggee-kulten og Mola Ram i India.
+**** Answer
+Indiana Jones and the Temple of Doom (8; 1984)
+**** Memo
+Se for deg en smeltende *snemann* inne på et *apotek* mens Indy raser
+ned gruvebanen og Short Round roper «Hold fast!».
+**** Rotten Tomatoes
+Kritikerpoeng: 77%
+Publikumspoeng: 82%
+
+*** Which film and year?                                              :drill:
+:PROPERTIES:
+:DRILL_CARD_TYPE: hide2cloze
+:ID:       3f1cc1bc-331e-4a98-b744-dff2f267f011
+:END:
+Celie (Whoopi Goldberg) tåler overgrep fra Mister (Danny Glover); hun
+finner styrke gjennom søsteren Nettie, Shug Avery (Margaret Avery) og
+Sofia (Oprah Winfrey).
+**** Answer
+The Color Purple (9; 1985)
+**** Memo
+Se for deg en lilla *blomst* som blomstrer inne hos en *gullsmed* mens
+Celie endelig reiser seg blant smykkene.
+**** Rotten Tomatoes
+Kritikerpoeng: 72%
+Publikumspoeng: 94%
+
+*** Which film and year?                                              :drill:
+:PROPERTIES:
+:DRILL_CARD_TYPE: hide2cloze
+:ID:       e05e8113-2825-4efa-a21a-e2af4c1232a8
+:END:
+Den unge britiske gutten Jim Graham (Christian Bale) blir skilt fra
+foreldrene og overlever en japansk interneringsleir i Shanghai under
+andre verdenskrig, der han blir venn med den amerikanske piloten Basie
+(John Malkovich).
+**** Answer
+Empire of the Sun (10; 1987)
+**** Memo
+Se for deg en *tallerken* som står inne hos en *glassmester* mens Jim
+ser på jagerflyene over taket og drømmer om å fly.
+**** Rotten Tomatoes
+Kritikerpoeng: 75%
+Publikumspoeng: 90%
+
+*** Which film and year?                                              :drill:
+:PROPERTIES:
+:DRILL_CARD_TYPE: hide2cloze
+:ID:       1ff61d67-60d4-4c6f-bb3d-f4b61dd000e2
+:END:
+Indiana Jones (Harrison Ford) og faren Henry (Sean Connery) kappløper
+med nazistene om den hellige gralen, hjulpet av Marcus Brody (Denholm
+Elliott) og Sallah (John Rhys-Davies).
+**** Answer
+Indiana Jones and the Last Crusade (11; 1989)
+**** Memo
+Se for deg en *blyant* som skriver i graldagboken på en *fjelltopp*
+mens Indy og faren krangler om den riktige oversettelsen.
+**** Rotten Tomatoes
+Kritikerpoeng: 84%
+Publikumspoeng: 94%
+
+*** Which film and year?                                              :drill:
+:PROPERTIES:
+:DRILL_CARD_TYPE: hide2cloze
+:ID:       85835e64-4025-4a61-9ac5-521db29235fa
+:END:
+Flybrannmannen Pete Sandich (Richard Dreyfuss) dør og blir skytsengel
+for en ny pilot og kjæresten Dorinda (Holly Hunter); bestevennen Al
+Yackey (John Goodman) og veilederen Hap (Audrey Hepburn).
+**** Answer
+Always (12; 1989)
+**** Memo
+Se for deg en *klokke* som står stille på en *fjelltopp* i øyeblikket
+flyet styrter mens Petes ånd fortsatt veileder neste pilot.
+**** Rotten Tomatoes
+Kritikerpoeng: 70%
+Publikumspoeng: 58%
+
+*** Which film and year?                                              :drill:
+:PROPERTIES:
+:DRILL_CARD_TYPE: hide2cloze
+:ID:       106d94de-e9c4-4194-9a5c-faf793777104
+:END:
+Den voksne Peter Banning (Robin Williams) vender tilbake til Neverland
+som Peter Pan for å redde barna sine fra Kaptein Hook (Dustin
+Hoffman), med Tinker Bell (Julia Roberts).
+**** Answer
+Hook (13; 1991)
+**** Memo
+Se for deg en *stige* som lener seg mot et *sagbruk* og plutselig blir
+til masten på Jolly Roger mens Hook og Pan duellerer over taket.
+**** Rotten Tomatoes
+Kritikerpoeng: 37%
+Publikumspoeng: 76%
+
+*** Which film and year?                                              :drill:
+:PROPERTIES:
+:DRILL_CARD_TYPE: hide2cloze
+:ID:       c231f0fd-4718-431b-a658-3f07a2bb6667
+:END:
+Paleontologen Alan Grant (Sam Neill), paleobotanisten Ellie Sattler
+(Laura Dern) og kaos-teoretikeren Ian Malcolm (Jeff Goldblum) besøker
+John Hammonds (Richard Attenborough) dinosaur-øy sammen med
+barnebarna.
+**** Answer
+Jurassic Park (14; 1993)
+**** Memo
+Se for deg en *modell-båt* som blir jaget av en liten T-rex inne i en
+*fabrikk* mens de tre forskerne roper «Hold dere fast!».
+**** Rotten Tomatoes
+Kritikerpoeng: 91%
+Publikumspoeng: 91%
+
+*** Which film and year?                                              :drill:
+:PROPERTIES:
+:DRILL_CARD_TYPE: hide2cloze
+:ID:       9495c0a4-aa0a-4610-a25f-0a375e8614e5
+:END:
+Forretningsmannen Oskar Schindler (Liam Neeson) og regnskapsføreren
+Itzhak Stern (Ben Kingsley) redder over tusen jøder fra Holocaust;
+SS-kommandanten Amon Göth (Ralph Fiennes) er antagonisten.
+**** Answer
+Schindler's List (15; 1993)
+**** Memo
+Se for deg en *tavle* som står inne i en *fabrikk* der Schindler
+skriver den livreddende listen med rød kritt.
+**** Rotten Tomatoes
+Kritikerpoeng: 98%
+Publikumspoeng: 97%
+
+*** Which film and year?                                              :drill:
+:PROPERTIES:
+:DRILL_CARD_TYPE: hide2cloze
+:ID:       ec51c18f-c1be-4a67-a7e9-00007af1c2fc
+:END:
+Ian Malcolm (Jeff Goldblum) vender tilbake til Site B sammen med
+paleontologen Sarah Harding (Julianne Moore) og jegeren Roland Tembo
+(Pete Postlethwaite) for å studere dinosaurene.
+**** Answer
+The Lost World: Jurassic Park (16; 1997)
+**** Memo
+Se for deg en *severdighet* på en *golfbane* der et T-rex-skjelett
+plutselig blir levende og jager utgraverne.
+**** Rotten Tomatoes
+Kritikerpoeng: 57%
+Publikumspoeng: 52%
+
+*** Which film and year?                                              :drill:
+:PROPERTIES:
+:DRILL_CARD_TYPE: hide2cloze
+:ID:       7eaff286-a3d6-4a6f-bc3f-5c53bc6e8c9a
+:END:
+Den afrikanske fangen Cinqué (Djimon Hounsou) leder et mytteri på
+slaveskipet Amistad; advokatene Theodore Joadson (Morgan Freeman) og
+tidligere president John Quincy Adams (Anthony Hopkins) forsvarer dem.
+**** Answer
+Amistad (17; 1997)
+**** Memo
+Se for deg et *horn* som blåser på en *golfbane* mens de frigitte
+fangene mottar papirene sine og Cinqué hever hornet i triumf.
+**** Rotten Tomatoes
+Kritikerpoeng: 78%
+Publikumspoeng: 79%
+
+*** Which film and year?                                              :drill:
+:PROPERTIES:
+:DRILL_CARD_TYPE: hide2cloze
+:ID:       741ef1ed-1695-41ac-91a6-90353794ac24
+:END:
+Kaptein John Miller (Tom Hanks) leder en tropp med blant andre
+sersjant Horvath (Tom Sizemore) og menig Reiben (Edward Burns) for å
+finne menig James Ryan (Matt Damon) i Normandie.
+**** Answer
+Saving Private Ryan (18; 1998)
+**** Memo
+Se for deg et *leketog* som kjører på en *racerbane* mens soldatene
+kryper gjennom sporene under ild og leter etter den savnede menige.
+**** Rotten Tomatoes
+Kritikerpoeng: 94%
+Publikumspoeng: 95%
+
+*** Which film and year?                                              :drill:
+:PROPERTIES:
+:DRILL_CARD_TYPE: hide2cloze
+:ID:       60cb9b1b-5285-451e-bde6-522448145ac3
+:END:
+Robotgutten David (Haley Joel Osment) er programmert til å elske; han
+blir forlatt av sin menneskelige mor Monica (Frances O’Connor) og
+reiser sammen med Gigolo Joe (Jude Law) for å finne den blå feen.
+**** Answer
+A.I. Artificial Intelligence (19; 2001)
+**** Memo
+Se for deg en *mobiltelefon* som ringer inne i en *fargehandel* med
+Davids bønn «Mamma» mens betjeningen ignorerer robotbarnet.
+**** Rotten Tomatoes
+Kritikerpoeng: 76%
+Publikumspoeng: 64%
+
+*** Which film and year?                                              :drill:
+:PROPERTIES:
+:DRILL_CARD_TYPE: hide2cloze
+:ID:       b48cb3e5-1971-4676-9b91-d1e71268f64c
+:END:
+PreCrime-sjefen John Anderton (Tom Cruise) blir anklaget for et
+fremtidig drap; han blir jaget av agent Danny Witwer (Colin Farrell)
+mens han veiledes av precogen Agatha (Samantha Morton).
+**** Answer
+Minority Report (20; 2002)
+**** Memo
+Se for deg en *tennisracket* på en *radiostasjon* mens Anderton
+serverer ballen og fremtidens drapsscene vises i linjene.
+**** Rotten Tomatoes
+Kritikerpoeng: 89%
+Publikumspoeng: 80%
+
+*** Which film and year?                                              :drill:
+:PROPERTIES:
+:DRILL_CARD_TYPE: hide2cloze
+:ID:       8ef4daed-5aa1-4b56-9b2b-90f9e3338651
+:END:
+Den tenårings-svindleren Frank Abagnale Jr. (Leonardo DiCaprio)
+forfalsker sjekker mens han utgir seg for pilot, lege og advokat;
+FBI-agent Carl Hanratty (Tom Hanks) forfølger ham.
+**** Answer
+Catch Me If You Can (21; 2002)
+**** Memo
+Se for deg et *eple* som ligger i en *radiostasjon* stemplet med et
+falskt pilotbevis mens DiCaprio biter i det og Hanks venter utenfor.
+**** Rotten Tomatoes
+Kritikerpoeng: 96%
+Publikumspoeng: 89%
+
+*** Which film and year?                                              :drill:
+:PROPERTIES:
+:DRILL_CARD_TYPE: hide2cloze
+:ID:       0e456564-ecf0-44ba-8a6a-7423223f5b25
+:END:
+Østeuropeeren Viktor Navorski (Tom Hanks) blir sittende fast på
+JFK-flyplassen etter et kupp; han blir venn med flyvertinnen Amelia
+(Catherine Zeta-Jones) og terminalpersonalet.
+**** Answer
+The Terminal (22; 2004)
+**** Memo
+Se for deg et *gevær* som står i et *matvaresenter* der målene er
+avgangstavler og Viktor stadig bommer på flyet hjem.
+**** Rotten Tomatoes
+Kritikerpoeng: 61%
+Publikumspoeng: 73%
+
+*** Which film and year?                                              :drill:
+:PROPERTIES:
+:DRILL_CARD_TYPE: hide2cloze
+:ID:       2ed9c07b-79af-4078-91cf-cf58042e0260
+:END:
+Den fraskilte havnearbeideren Ray Ferrier (Tom Cruise) flykter fra en
+romvesen-invasjon sammen med barna Rachel (Dakota Fanning) og Robbie
+(Justin Chatwin).
+**** Answer
+War of the Worlds (23; 2005)
+**** Memo
+Se for deg et *fotballmål* som står inne i en *kino* mens tripodene
+skyter ned målstengene og Ray bærer barna forbi den brennende salen.
+**** Rotten Tomatoes
+Kritikerpoeng: 76%
+Publikumspoeng: 42%
+
+*** Which film and year?                                              :drill:
+:PROPERTIES:
+:DRILL_CARD_TYPE: hide2cloze
+:ID:       6f0f1778-e582-4c54-8d1e-9d1a2bb80188
+:END:
+Mossad-agenten Avner (Eric Bana) leder et team (blant andre Steve
+(Daniel Craig) og Carl (Ciarán Hinds)) for å likvidere de ansvarlige
+for München-massakren.
+**** Answer
+Munich (24; 2005)
+**** Memo
+Se for deg et *speil* som henger inne i en *kino* og reflekterer
+målenes ansikter mens Avners team venter utenfor med dempede våpen.
+**** Rotten Tomatoes
+Kritikerpoeng: 79%
+Publikumspoeng: 83%
+
+*** Which film and year?                                              :drill:
+:PROPERTIES:
+:DRILL_CARD_TYPE: hide2cloze
+:ID:       6b1dfc8d-ce0e-4780-aa23-fc454462e1d1
+:END:
+Indiana Jones (Harrison Ford), Marion (Karen Allen) og sønnen Mutt
+(Shia LaBeouf) leter etter en krystallhodeskalle knyttet til
+romvesener, forfulgt av Irina Spalko (Cate Blanchett).
+**** Answer
+Indiana Jones and the Kingdom of the Crystal Skull (25; 2008)
+**** Memo
+Se for deg en *spåkule* som står inne i et *vaskeri* og viser
+hodeskalens romvesenansikt mens Indy og Mutt unngår sovjetiske agenter
+mellom vaskemaskinene.
+**** Rotten Tomatoes
+Kritikerpoeng: 77%
+Publikumspoeng: 53%
+
+*** Which film and year?                                              :drill:
+:PROPERTIES:
+:DRILL_CARD_TYPE: hide2cloze
+:ID:       ac1ddf83-b0ad-4ad3-82dd-cac260c93f39
+:END:
+Den unge reporteren Tintin (Jamie Bell) og Kaptein Haddock (Andy
+Serkis) leter etter Unicorn-skatten, hjulpet av Snowy og Thomson &
+Thompson.
+**** Answer
+The Adventures of Tintin (26; 2011)
+**** Memo
+Se for deg en *regnemaskin* som står i et *dikterstue* og summerer
+skatten mens Tintin og Haddock seiler modellskipet over skrivebordet.
+**** Rotten Tomatoes
+Kritikerpoeng: 75%
+Publikumspoeng: 74%
+
+*** Which film and year?                                              :drill:
+:PROPERTIES:
+:DRILL_CARD_TYPE: hide2cloze
+:ID:       062fa668-f720-40bf-87b9-f7a09257e33b
+:END:
+Gårds gutten Albert Narracott (Jeremy Irvine) trener hesten Joey;
+hesten blir solgt til britisk kavaleri under første verdenskrig og
+møter kaptein Nicholls (Tom Hiddleston) og andre.
+**** Answer
+War Horse (27; 2011)
+**** Memo
+Se for deg et tveegget *sverd* som står i et *urforretning* mens Joey
+settes for retten for tapperhet og Albert fører hans sak.
+**** Rotten Tomatoes
+Kritikerpoeng: 74%
+Publikumspoeng: 74%
+
+*** Which film and year?                                              :drill:
+:PROPERTIES:
+:DRILL_CARD_TYPE: hide2cloze
+:ID:       6907856d-9e10-411d-b48b-18d706c60fca
+:END:
+President Abraham Lincoln (Daniel Day-Lewis) arbeider med
+utenriksminister Seward (David Strathairn) og den radikale
+republikaneren Thaddeus Stevens (Tommy Lee Jones) for å få gjennom
+den 13. tilleggsbestemmelsen.
+**** Answer
+Lincoln (28; 2012)
+**** Memo
+Se for deg *lesebriller* som ligger hos en *optiker* mens Lincoln
+leser tillegget gjennom dem og optikeren ser frihetens fremtid.
+**** Rotten Tomatoes
+Kritikerpoeng: 89%
+Publikumspoeng: 80%
+
+*** Which film and year?                                              :drill:
+:PROPERTIES:
+:DRILL_CARD_TYPE: hide2cloze
+:ID:       7515bb93-c0b4-452c-957f-7b7b2d48fa5e
+:END:
+Forsikringsadvokaten James Donovan (Tom Hanks) blir rekruttert av CIA
+for å forhandle byttet av den sovjetiske spionen Rudolf Abel (Mark
+Rylance) mot den fangede U-2-piloten Francis Gary Powers.
+**** Answer
+Bridge of Spies (29; 2015)
+**** Memo
+Se for deg en *girstang* som står hos en *bilforhandler* mens Donovan
+girer inn i «forhandle» og broen dukker opp i utstillingsvinduet.
+**** Rotten Tomatoes
+Kritikerpoeng: 91%
+Publikumspoeng: 87%
+
+*** Which film and year?                                              :drill:
+:PROPERTIES:
+:DRILL_CARD_TYPE: hide2cloze
+:ID:       9709068f-b393-464f-ab5a-56e271425bf1
+:END:
+Foreldreløse Sophie (Ruby Barnhill) blir tatt av den store vennlige
+kjempen (Mark Rylance); sammen møter de de andre kjempene og får hjelp
+av den engelske dronningen (Penelope Wilton).
+**** Answer
+The BFG (30; 2016)
+**** Memo
+Se for deg en *historiebok* som ligger i et *bibliotek* og åpner seg
+inn i kjempens verden mens Sophie og BFG gjemmer seg mellom hyllene.
+**** Rotten Tomatoes
+Kritikerpoeng: 74%
+Publikumspoeng: 57%
+
+*** Which film and year?                                              :drill:
+:PROPERTIES:
+:DRILL_CARD_TYPE: hide2cloze
+:ID:       114faf05-4f50-4e6d-96c7-790a4e422454
+:END:
+Washington Post-utgiveren Katharine Graham (Meryl Streep) og
+redaktøren Ben Bradlee (Tom Hanks) bestemmer seg for å publisere
+Pentagon-papirene, hjulpet av reporteren Ben Bagdikian (Bob Odenkirk).
+**** Answer
+The Post (31; 2017)
+**** Memo
+Se for deg en *lommelykt* som lyser inne i en *tunell* og belyser de
+hemmelige papirene mens Graham og Bradlee bestemmer seg for å
+publisere og løper mot lyset.
+**** Rotten Tomatoes
+Kritikerpoeng: 88%
+Publikumspoeng: 74%
+
+*** Which film and year?                                              :drill:
+:PROPERTIES:
+:DRILL_CARD_TYPE: hide2cloze
+:ID:       610c9b60-d87a-411f-be21-f5aa20d9a582
+:END:
+Tenåringsspilleren Wade Watts / Parzival (Tye Sheridan) går inn i den
+virtuelle verdenen OASIS sammen med Art3mis (Olivia Cooke) og Aech
+(Lena Waithe) for å finne påskeegget etter skaperen James Halliday
+(Mark Rylance).
+**** Answer
+Ready Player One (32; 2018)
+**** Memo
+Se for deg en *flosshatt* (med kanin) som står i et *selskapslokale*
+mens Wade trekker kaninen ut og hele festen blir til OASIS.
+**** Rotten Tomatoes
+Kritikerpoeng: 71%
+Publikumspoeng: 77%
+
+*** Which film and year?                                              :drill:
+:PROPERTIES:
+:DRILL_CARD_TYPE: hide2cloze
+:ID:       ff0be955-9d7a-4e86-8ead-5d892164bc8b
+:END:
+Maria (Rachel Zegler) og Tony (Ansel Elgort) forelsker seg på tvers av
+rivaliserende gjenger; Anita (Ariana DeBose) og Bernardo (David
+Alvarez) prøver å holde dem fra hverandre.
+**** Answer
+West Side Story (33; 2021)
+**** Memo
+Se for deg en *kjole* som henger i en *motebutikk* og plutselig blir
+til Marias hvite kjole mens Jets og Sharks slåss mellom klesstativene.
+**** Rotten Tomatoes
+Kritikerpoeng: 91%
+Publikumspoeng: 84%
+
+*** Which film and year?                                              :drill:
+:PROPERTIES:
+:DRILL_CARD_TYPE: hide2cloze
+:ID:       5a310fef-1f76-4b10-ae39-eb0ddef60f5f
+:END:
+Den unge Sammy Fabelman (Gabriel LaBelle) oppdager filmskaping mens
+foreldrene Burt (Paul Dano) og Mitzi (Michelle Williams) og onkelen
+Boris (Judd Hirsch) former barndommen hans.
+**** Answer
+The Fabelmans (34; 2022)
+**** Memo
+Se for deg en *pil og bue* inne i en *wigwam* mens Sammy filmer pilen
+som flyr og fanger familiens historie på 8 mm.
+**** Rotten Tomatoes
+Kritikerpoeng: 92%
+Publikumspoeng: 78%
+
+*** Which film and year?                                              :drill:
+:PROPERTIES:
+:DRILL_CARD_TYPE: hide2cloze
+:ID:       7bacb146-50f0-4e0d-b7e6-f9ed381e178c
+:END:
+Meteorologen Margaret Fairchild (Emily Blunt) og
+cybersikkerhetseksperten Daniel Kellner (Josh O’Connor) avdekker en
+flere tiår lang regjeringsdekning av romvesenkontakt; Colin Firth og
+Colman Domingo har også roller.
+**** Answer
+Disclosure Day (35; 2026)
+**** Memo
+Se for deg en *vekt* som står i en *slankesalong* og tipper vilt mens
+sannheten om romvesener endelig veies og Margaret trår på den for å
+avsløre disclosure.
+**** Rotten Tomatoes
+Kritikerpoeng: ~81–83%
+Publikumspoeng: ~69% (eller ufullstendig)
