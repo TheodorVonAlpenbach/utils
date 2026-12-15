@@ -144,6 +144,14 @@ Publikumspoeng: 72%
 :PROPERTIES:
 :DRILL_CARD_TYPE: hide2cloze
 :ID:       8af89041-d005-4afe-9e7e-20bebf9187ac
+:DRILL_LAST_INTERVAL: 0.0
+:DRILL_REPEATS_SINCE_FAIL: 1
+:DRILL_TOTAL_REPEATS: 1
+:DRILL_FAILURE_COUNT: 1
+:DRILL_AVERAGE_QUALITY: 0.0
+:DRILL_EASE: 2.5
+:DRILL_LAST_QUALITY: 0
+:DRILL_LAST_REVIEWED: [Y-12-10 Thu 08:%]
 :END:
 Antologifilm; Spielberg regisserte «Kick the Can», der eldre beboere
 på et sykehjem (blant annet Scatman Crothers) magisk blir barn igjen.
@@ -201,6 +209,14 @@ Publikumspoeng: 94%
 :PROPERTIES:
 :DRILL_CARD_TYPE: hide2cloze
 :ID:       e05e8113-2825-4efa-a21a-e2af4c1232a8
+:DRILL_LAST_INTERVAL: 0.0
+:DRILL_REPEATS_SINCE_FAIL: 1
+:DRILL_TOTAL_REPEATS: 1
+:DRILL_FAILURE_COUNT: 1
+:DRILL_AVERAGE_QUALITY: 1.0
+:DRILL_EASE: 2.5
+:DRILL_LAST_QUALITY: 1
+:DRILL_LAST_REVIEWED: [Y-12-09 Wed 01:%]
 :END:
 Den unge britiske gutten Jim Graham (Christian Bale) blir skilt fra
 foreldrene og overlever en japansk interneringsleir i Shanghai under
