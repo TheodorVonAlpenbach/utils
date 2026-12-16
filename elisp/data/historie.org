@@ -25,7 +25,7 @@ også KART.
 :DRILL_CARD_TYPE: hide2cloze
 :ID:       ce1f1834-36e5-4831-b515-13c4cac9e785
 :END:
-Kong [Eirik 1 Haraldsson Blodøks||2] regjerte fra ca [931] til ca [933] 
+Kong [Eirik 1 Haraldsson Blodøks||2] regjerte fra ca 931 til ca [933] 
 **** Memo
 På slottet har lyset gått. Erik benytter seg av STEARINLYSET han har
 fått, til å brenne opp den rosa KJOLEN sin.
@@ -44,7 +44,7 @@ SCHEDULED: <2026-10-17 Sat>
 :DRILL_LAST_REVIEWED: [Y-10-13 Tue 14:%]
 :END:
 Kong [Håkon 1 Haraldsson Adelstensfostre – den gode||3] regjerte fra
-ca [933] til ca [960]
+ca 933 til ca [960]
 **** Memo
 På slottet har lyset gått. Håkon på wc har fått et *stearinlys* og en
 *drink* til å trøste seg med. Men han vil ikke ha alkohol så han
@@ -55,7 +55,7 @@ slukker da også lyset...
 :DRILL_CARD_TYPE: hide2cloze
 :ID:       ae11d7d2-78b1-4602-94b7-f4882a16d08b
 :END:
-Kong [Harald 2 Eriksson Gråfell||4] regjerte fra ca [960] til ca [970] 
+Kong [Harald 2 Eriksson Gråfell||4] regjerte fra ca 960 til ca [970] 
 **** Memo
 Harald misbruker en SVANE på balkongen, og avslutter med å gi den en
 småkake (BOMBE).
@@ -64,7 +64,7 @@ småkake (BOMBE).
 :DRILL_CARD_TYPE: hide2cloze
 :ID:       d96e49a5-3c79-47f3-a3e8-cb37ed173f97
 :END:
-Kong [Håkon Sigurdsson Ladejarl dansk styre||5] regjerte fra ca [970]
+Kong [Håkon Sigurdsson Ladejarl dansk styre||5] regjerte fra ca 970
 til [995].
 
 Han vant i slaget ved [Hjørungavåg||nordøst på Hareidlandet] (muligens
@@ -78,7 +78,7 @@ Håkon blir drept på wc. Kark gjennomborer ham med MONOLITTEN.
 :DRILL_CARD_TYPE: hide2cloze
 :ID:       2c13c568-fe32-4cde-b568-82ae4501c896
 :END:
-Kong [Olav 1 Tryggvason||6] regjerte fra [995] til [1000].
+Kong [Olav 1 Tryggvason||6] regjerte fra 995 til [1000].
 
 Han falt i slaget ved [Svolder] i [999 eller 1000].
 **** Memo
@@ -90,7 +90,7 @@ men koser seg i mørket med slottets unge piker (*00*).
 :ID:       f00a9387-0eb4-4f9e-8178-e882f4f477d7
 :END:
 Kong [Eirik og Svein Håkonsson Ladejarler dansk styre||7] regjerte fra
-[1000] til [1015]
+1000 til [1015]
 **** Memo
 Erik og (Jons) Svein har brukt en STIGE til å klatre opp i
 FLAGGSTANGEN. Nå er de støkk, da noen har fjernet stigen.
@@ -99,37 +99,37 @@ FLAGGSTANGEN. Nå er de støkk, da noen har fjernet stigen.
 :DRILL_CARD_TYPE: hide2cloze
 :ID:       3f9a7e56-39ee-4b09-ae35-f9333006a4c5
 :END:
-Kong [Olav 2 Haraldsson den Hellige||8] regjerte fra [1015] til [1028] 
+Kong [Olav 2 Haraldsson den Hellige||8] regjerte fra 1015 til [1028] 
 **** Memo
 I salongen har Olav laget en *snømann-svane*, med *briller*!
 *** Konge :drill:
-SCHEDULED: <2026-10-16 Fri>
+SCHEDULED: <2026-12-18 Fri>
 :PROPERTIES:
 :DRILL_CARD_TYPE: hide2cloze
 :ID:       f2c7887d-fd47-4f5e-8b64-3e43d0f1594c
-:DRILL_LAST_INTERVAL: 4.14
+:DRILL_LAST_INTERVAL: 3.995
 :DRILL_REPEATS_SINCE_FAIL: 2
-:DRILL_TOTAL_REPEATS: 2
-:DRILL_FAILURE_COUNT: 1
-:DRILL_AVERAGE_QUALITY: 3.5
-:DRILL_EASE: 2.6
-:DRILL_LAST_QUALITY: 5
-:DRILL_LAST_REVIEWED: [Y-10-12 Mon 13:%]
+:DRILL_TOTAL_REPEATS: 4
+:DRILL_FAILURE_COUNT: 2
+:DRILL_AVERAGE_QUALITY: 2.75
+:DRILL_EASE: 2.46
+:DRILL_LAST_QUALITY: 3
+:DRILL_LAST_REVIEWED: [Y-12-14 Mon 16:%]
 :END:
-Kong [Håkon Eiriksson Ladejarl dansk styre||9] regjerte fra [1028] til [1029].
+Kong [Håkon Eiriksson Ladejarl dansk styre||9] regjerte fra 1028 til [1029].
 
 Han var sønn av [Gyda Sveinsdatter||Tjueskjegg]. Døde som følge av [drukning]
 **** Memo
-Håkon på wc er delirisk av all dansken han har måttet lære seg. En
-blomsterbukett faller i hodet hans. Han tror imidlertid at det er en
-*girstang*, faller feigt sammen, og slår hodet i klosettkanten slik at
-han *drukner* i dassen.
+Håkon *Sjokoladejarl* på WC er delirisk av all dansken han har måttet
+lære seg. En *blomsterbukett* faller i hodet hans. Han tror imidlertid
+at det er en *girstang*, faller feigt sammen, og slår hodet i
+klosettkanten slik at han *drukner* i dassen.
 *** Konge :drill:
 :PROPERTIES:
 :DRILL_CARD_TYPE: hide2cloze
 :ID:       7a78120f-a012-49ad-a38a-20509991b59c
 :END:
-Kong [Knud Sveinsson den store / den mektige||10] regjerte fra [1029]
+Kong [Knud Sveinsson den store / den mektige||10] regjerte fra 1029
 til [1030].
 
 Sønn av [Svein Tjueskjegg], som igjen var sønn av [Harald Blåtann],
@@ -141,7 +141,7 @@ som igjen var sønn av [Gorm den gamle]
 :DRILL_CARD_TYPE: hide2cloze
 :ID:       c95771c0-48c0-4439-b1bc-6085ac5f529b
 :END:
-Kong [Svein Knutsson Alfivason dansk styre||11] regjerte fra 1030 til 1035.
+Kong [Svein Knutsson Alfivason dansk styre||11] regjerte fra 1030 til [1035].
 
 Sønn av [Knud den store]
 **** Memo
@@ -152,7 +152,7 @@ nesen.
 :DRILL_CARD_TYPE: hide2cloze
 :ID:       62ce953b-7d3b-4558-bc7d-f4d12f181d3c
 :END:
-Kong [Magnus 1 Olavsson den gode||12] regjerte fra [1035] til [1047].
+Kong [Magnus 1 Olavsson den gode||12] regjerte fra 1035 til [1047].
 
 Sønn av [Olav den Hellige]
 **** Memo
@@ -178,7 +178,7 @@ Kong [Harald 3 Sigurdsson Hardråde||13] regjerte fra [1045] til [1066]
 :DRILL_LAST_QUALITY: 3
 :DRILL_LAST_REVIEWED: [Y-04-22 Tue 15:%]
 :END:
-Kong [Magnus 2 Haraldsson||14] regjerte fra [1066] til [1069]
+Kong [Magnus 2 Haraldsson||14] regjerte fra 1066 til [1069]
 **** Memo
 Gardist Magnus må forsvare Slottet mot Havnekongen, og *pisker*
 *svanen* frenetisk.
@@ -207,7 +207,7 @@ finner. En skoleklasse er publikum, så salongen er et provisorisk
 :DRILL_LAST_REVIEWED: [Y-10-12 Mon 13:%]
 :END:
 Kong [Håkon Magnusson Toresfostre. Han fikk ikke nummer etter
-navn||16] regjerte fra [1093] til [1095].
+navn||16] regjerte fra 1093 til [1095].
 Sønn av [Magnus 2]
 **** Memo
 På slottets WC viser Haakon frem det utskårne *fosteret* av Tore Dahl,
@@ -230,7 +230,7 @@ SCHEDULED: <2026-10-22 Thu>
 :DRILL_LAST_QUALITY: 3
 :DRILL_LAST_REVIEWED: [Y-10-13 Tue 11:%]
 :END:
-Kong [Magnus 3 Olavsson Berrføtt||17] regjerte fra [1093] til [1103]
+Kong [Magnus 3 Olavsson Berrføtt||17] regjerte fra 1093 til [1103]
 **** Memo
 Gardist Magnus er *barfot*, og har heist en *slange* med et *hjerte* i
 gapet opp i flaggstangen.
@@ -251,7 +251,7 @@ SCHEDULED: <2026-10-30 Fri>
 :DRILL_LAST_QUALITY: 4
 :DRILL_LAST_REVIEWED: [Y-10-26 Mon 17:%]
 :END:
-Kong [Olav Magnusson||18] regjerte fra [1103] til [1115], før han døde,
+Kong [Olav Magnusson||18] regjerte fra 1103 til [1115], før han døde,
 bare 16 år gammel.
 **** Memo
 Olav i salongen har tatt ned *tavlen* og lagt den på gulvet, hvor han nå
@@ -267,19 +267,19 @@ heller ikke fått noe nummer (han skulle da ha blitt Olav 4).
 :DRILL_CARD_TYPE: hide2cloze
 :ID:       eb068919-9ac1-4f3e-ae92-49ae40342b53
 :END:
-Kong [Øystein 1 Magnusson||19] regjerte fra [1103] til [1123]
+Kong [Øystein 1 Magnusson||19] regjerte fra 1103 til [1123]
 *** Konge :drill:
 :PROPERTIES:
 :DRILL_CARD_TYPE: hide2cloze
 :ID:       cd6ca29b-b24e-4bef-82c2-65422ce944ec
 :END:
-Kong [Sigurd 1 Magnusson Jorsalfare||20] regjerte fra [1103] til [1130]
+Kong [Sigurd 1 Magnusson Jorsalfare||20] regjerte fra 1103 til [1130]
 *** Konge :drill:
 :PROPERTIES:
 :DRILL_CARD_TYPE: hide2cloze
 :ID:       f2dc530f-5f72-45fa-b1f4-8cbbdf9a49bb
 :END:
-Kong [Magnus 4 Sigurdsson den blinde||21] regjerte fra [1130] til [1135].
+Kong [Magnus 4 Sigurdsson den blinde||21] regjerte fra 1130 til [1135].
 
 Han tapte slaget ved [Minne], og falt ved slaget ved [Holmengrå],
 utenfor Hvaler.
@@ -306,7 +306,7 @@ SCHEDULED: <2026-10-30 Fri>
 :DRILL_LAST_QUALITY: 3
 :DRILL_LAST_REVIEWED: [Y-10-26 Mon 17:%]
 :END:
-Kong [Harald 4 Magnusson Gille||22] regjerte fra [1130] til [1136]
+Kong [Harald 4 Magnusson Gille||22] regjerte fra 1130 til [1136]
 
 Gift med [Ingerid Ragnvaldsdatter], datter av den svenske kongen
 Ragnvald (Ingesson) [Knaphövde].
@@ -323,13 +323,13 @@ Harald skyter Gillebo med en *hagle*.
 :DRILL_CARD_TYPE: hide2cloze
 :ID:       3348c78e-61ae-4c0d-9ded-a51f421f279b
 :END:
-Kong [Sigurd 2 Haraldsson Munn||23] regjerte fra [1136] til [1155]
+Kong [Sigurd 2 Haraldsson Munn||23] regjerte fra 1136 til [1155]
 *** Konge :drill:
 :PROPERTIES:
 :DRILL_CARD_TYPE: hide2cloze
 :ID:       cd34f0ad-dd54-44b1-b891-e755d6e99514
 :END:
-Kong [Inge 1 Haraldsson Krokrygg||24] regjerte fra [1136] til [1161]
+Kong [Inge 1 Haraldsson Krokrygg||24] regjerte fra 1136 til [1161]
 *** Konge :drill:
 :PROPERTIES:
 :DRILL_CARD_TYPE: hide2cloze
@@ -337,28 +337,35 @@ Kong [Inge 1 Haraldsson Krokrygg||24] regjerte fra [1136] til [1161]
 :END:
 Kong [Øystein 2 Haraldsson||25] regjerte fra [1142] til [1157]
 *** Konge :drill:
-SCHEDULED: <2026-10-16 Fri>
+:PROPERTIES:
+:ID:       af4bbba8-085b-44a0-a05f-d4965856dc6a
+:END:
+**** Memo
+Quiz-Øystein sitter i kassen på Slottet og teller penger. Så blir han
+angrepet av *Havnesjefen* denne gang med *frue*. Men Øystein slår dem
+ihjel med sin *palantir*.
 :PROPERTIES:
 :DRILL_CARD_TYPE: hide2cloze
 :ID:       cef013fe-7dac-4e73-b3fa-0752ee527d86
-:DRILL_LAST_INTERVAL: 3.86
-:DRILL_REPEATS_SINCE_FAIL: 2
-:DRILL_TOTAL_REPEATS: 1
-:DRILL_FAILURE_COUNT: 0
-:DRILL_AVERAGE_QUALITY: 3.0
+:DRILL_LAST_INTERVAL: 0.0
+:DRILL_REPEATS_SINCE_FAIL: 1
+:DRILL_TOTAL_REPEATS: 2
+:DRILL_FAILURE_COUNT: 1
+:DRILL_AVERAGE_QUALITY: 2.5
 :DRILL_EASE: 2.36
-:DRILL_LAST_QUALITY: 3
-:DRILL_LAST_REVIEWED: [Y-10-12 Mon 13:%]
+:DRILL_LAST_QUALITY: 2
+:DRILL_LAST_REVIEWED: [Y-12-10 Thu 15:%]
 :END:
-Kong [Håkon 2 Sigurdsson Herdebrei||26] regjerte fra [1157] til [1162].
+Kong [Håkon 2 Sigurdsson Herdebrei||26] regjerte fra 1157 til [1162].
 
 Falt i slaget på [Sekken]
-***** Memo
-Håkon har fått den uregjerlige SVANEN Havnesjefen inne på wc. Han
-fanger den med en SEKK, og prøver å kryste livet ut av den. Det klarer
-han forsåvidt, men svanen forvandler seg da til en sverm SOMMERFUGLER,
-som med letthet slipper ut av sekken. Men Håkon mener likevel han har
-gjort jobben, og regner ut fakturabeløpet på et KASSAAPPARAT.
+**** Memo
+Håkon har fått den uregjerlige *svanen* Havnesjefen inne på wc. Han
+fanger den med *Sekken* sin, og prøver å kryste livet ut av den. Det
+klarer han forsåvidt, men svanen forvandler seg da til en sverm
+*sommerfugler*, som med letthet slipper ut av sekken. Men Håkon mener
+likevel han har gjort jobben, og regner ut fakturabeløpet på et
+*kassaapparat*.
 *** Konge :drill:
 SCHEDULED: <2026-12-22 Tue>
 :PROPERTIES:
@@ -407,13 +414,13 @@ som døde det året.
 :DRILL_CARD_TYPE: hide2cloze
 :ID:       5aa420b7-9420-4c4f-9bb9-b8040cbd9132
 :END:
-Kong [Håkon 3 Sverresson||29] regjerte fra [1202] til [1204]
+Kong [Håkon 3 Sverresson||29] regjerte fra 1202 til [1204]
 *** Konge :drill:
 :PROPERTIES:
 :DRILL_CARD_TYPE: hide2cloze
 :ID:       b6c61acf-c1d7-44d6-bd6f-d204ffc0c883
 :END:
-Kong [Inge 2 Bårdsson||30] regjerte fra [1204] til [1217].
+Kong [Inge 2 Bårdsson||30] regjerte fra 1204 til [1217].
 
 Datter av [Cecilia||Sigurdsdatter], [Sverre]s søster. Halvbror til [Hertug Skule]
 *** Konge :drill:
@@ -421,7 +428,7 @@ Datter av [Cecilia||Sigurdsdatter], [Sverre]s søster. Halvbror til [Hertug Skul
 :DRILL_CARD_TYPE: hide2cloze
 :ID:       02b6094f-5458-48d5-adf7-c87628de089c
 :END:
-Kong [Håkon 4 Håkonsson||31] regjerte fra [1217] til [1263]
+Kong [Håkon 4 Håkonsson||31] regjerte fra 1217 til [1263]
 **** Memo
 Håkon sitter på dass i mørket og det eneste lyset kommer fra
 *lommelykten* han holder i hånden. I den andre hånden ringer han med
@@ -441,7 +448,7 @@ SCHEDULED: <2026-10-23 Fri>
 :DRILL_LAST_QUALITY: 4
 :DRILL_LAST_REVIEWED: [Y-10-13 Tue 11:%]
 :END:
-Kong [Magnus 6 Håkonsson Lagabøte||32] regjerte fra [1263] til [1280]
+Kong [Magnus 6 Håkonsson Lagabøte||32] regjerte fra 1263 til [1280]
 **** Memo
 Gardist Pål Magnus har satt seg på en *elefant*: Han bærer kongens
 *flosshatt* (som han har stjålet), og med *ballong* i hånden (i stedet
@@ -460,7 +467,7 @@ SCHEDULED: <2027-01-01 Fri>
 :DRILL_LAST_QUALITY: 4
 :DRILL_LAST_REVIEWED: [Y-10-12 Mon 12:%]
 :END:
-Kong [Eirik 2 Magnusson||33] regjerte fra [1280] til [1299]
+Kong [Eirik 2 Magnusson||33] regjerte fra 1280 til [1299]
 **** Memo
 Erik i rosa *kjole* innser tabben, og tar den av seg og kaster den i
 en stor *hekk*.
@@ -478,7 +485,7 @@ SCHEDULED: <2027-01-28 Thu>
 :DRILL_LAST_QUALITY: 5
 :DRILL_LAST_REVIEWED: [Y-10-12 Mon 13:%]
 :END:
-Kong [Håkon 5 Magnusson||34] regjerte fra [1299] til [1319]
+Kong [Håkon 5 Magnusson||34] regjerte fra 1299 til [1319]
 **** Memo
 På WC står Haakon på kne med *hagehansker*, *pil og bue*, klar til å
 skyte den første vannrotten som dukker opp. Som agn har han lagt en
@@ -497,7 +504,7 @@ SCHEDULED: <2026-11-22 Sun>
 :DRILL_LAST_QUALITY: 4
 :DRILL_LAST_REVIEWED: [Y-11-11 Wed 16:%]
 :END:
-Kong [Magnus 7 Eriksson||35] regjerte fra [1319] til [1355]
+Kong [Magnus 7 Eriksson||35] regjerte fra 1319 til [1355]
 **** Memo
 Gardist Pål-Magnus sover i en *sovepose* som er heist opp i
 *flaggstangen*. Soveposen er ubehagelig, da den er stappfull av
@@ -516,48 +523,51 @@ SCHEDULED: <2026-11-04 Wed>
 :DRILL_LAST_QUALITY: 4
 :DRILL_LAST_REVIEWED: [Y-10-26 Mon 17:%]
 :END:
-Kong [Håkon 6 Magnusson||36] regjerte fra [1355] til [1380]
+Kong [Håkon 6 Magnusson||36] regjerte fra 1355 til [1380]
 **** Memo
 Haakon på wc rir på leke-*elefanten* sin og skal overlevere
 kongs-*nøkkelen* til Olav 4. Men han er så anemisk at han må ha en
 heliums-*ballong* festet til nøkkelen for å orke å holde den.
 *** Konge :drill:
-SCHEDULED: <2026-10-17 Sat>
+SCHEDULED: <2026-12-18 Fri>
 :PROPERTIES:
 :DRILL_CARD_TYPE: hide2cloze
 :ID:       dfe2f894-8dd2-4c64-a93c-8031376071b6
 :DRILL_LAST_INTERVAL: 4.14
 :DRILL_REPEATS_SINCE_FAIL: 2
-:DRILL_TOTAL_REPEATS: 2
-:DRILL_FAILURE_COUNT: 1
-:DRILL_AVERAGE_QUALITY: 3.5
+:DRILL_TOTAL_REPEATS: 4
+:DRILL_FAILURE_COUNT: 2
+:DRILL_AVERAGE_QUALITY: 3.25
 :DRILL_EASE: 2.6
-:DRILL_LAST_QUALITY: 5
-:DRILL_LAST_REVIEWED: [Y-10-13 Tue 14:%]
+:DRILL_LAST_QUALITY: 4
+:DRILL_LAST_REVIEWED: [Y-12-14 Mon 16:%]
 :END:
-Kong [Olav 4 Håkonsson||37] regjerte fra [1380] til [1387]
+Kong [Olav 4 Håkonsson||37] regjerte fra 1380 til [1387]
 **** Memo
 I salongen ringer Olav frenetisk med *bjellen*: inn av *vinduet*
 kommer det stråler som bender seg i spiral innover og lager en *halo*
 på hodet hans.
 *** Konge :drill:
-SCHEDULED: <2026-10-16 Fri>
+SCHEDULED: <2026-12-18 Fri>
 :PROPERTIES:
 :DRILL_CARD_TYPE: hide2cloze
 :ID:       5a295ad7-84e0-45d9-aab7-f374d9535181
-:DRILL_LAST_INTERVAL: 3.86
+:DRILL_LAST_INTERVAL: 3.725
 :DRILL_REPEATS_SINCE_FAIL: 2
-:DRILL_TOTAL_REPEATS: 1
-:DRILL_FAILURE_COUNT: 0
-:DRILL_AVERAGE_QUALITY: 3.0
-:DRILL_EASE: 2.36
+:DRILL_TOTAL_REPEATS: 3
+:DRILL_FAILURE_COUNT: 1
+:DRILL_AVERAGE_QUALITY: 2.667
+:DRILL_EASE: 2.22
 :DRILL_LAST_QUALITY: 3
-:DRILL_LAST_REVIEWED: [Y-10-12 Mon 13:%]
+:DRILL_LAST_REVIEWED: [Y-12-14 Mon 15:%]
 :END:
 [Margrete Valdemarsdatter||38] regjerte fra [1388] til [1412].
 
 Datter av [Valdemar 4. Atterdag]. Førte krigen mot [Albrekt av
 Mecklenburg] (1388-1395)
+**** Memo
+Margrete sykler *tandem* med dvergen *Alberich*, og «kriger» med ham
+ved å slå ham i hodet med en mini-*monolitt*.
 *** Konge :drill:
 :PROPERTIES:
 :DRILL_CARD_TYPE: hide2cloze
@@ -567,20 +577,19 @@ Kong [Eirik 3 Erik av Pommern||39] regjerte fra [1389] til [1442].
 
 Førte krigen om [Slesvig] (1416-1432)
 *** Konge :drill:
-SCHEDULED: <2026-10-17 Sat>
 :PROPERTIES:
 :DRILL_CARD_TYPE: hide2cloze
 :ID:       73592d3b-e1cd-483e-9d90-b7c599cfa291
-:DRILL_LAST_INTERVAL: 3.86
-:DRILL_REPEATS_SINCE_FAIL: 2
-:DRILL_TOTAL_REPEATS: 1
-:DRILL_FAILURE_COUNT: 0
-:DRILL_AVERAGE_QUALITY: 3.0
+:DRILL_LAST_INTERVAL: 0.0
+:DRILL_REPEATS_SINCE_FAIL: 1
+:DRILL_TOTAL_REPEATS: 2
+:DRILL_FAILURE_COUNT: 1
+:DRILL_AVERAGE_QUALITY: 2.5
 :DRILL_EASE: 2.36
-:DRILL_LAST_QUALITY: 3
-:DRILL_LAST_REVIEWED: [Y-10-13 Tue 14:%]
+:DRILL_LAST_QUALITY: 2
+:DRILL_LAST_REVIEWED: [Y-12-14 Mon 16:%]
 :END:
-Kong [Christoffer av Bayern||40] regjerte fra [1442] til [1448]
+Kong [Christoffer av Bayern||40] regjerte fra 1442 til [1448]
 **** Memo
 På slottet har lyset gått. Elektriker Kristoffer blir tilkalt for å
 reparere, men han gjør ingenting etter at han finner en kasse med
@@ -613,20 +622,20 @@ ettersom den nye kongen, Christian (I) av Oldenburg, ikke ble godkjent
 i hele Norge. Det fikk svensken Karl til å sikte mot Norge, og han
 inntok oss i oktober 1449, og ble kort tid konge etterpå.
 *** Konge :drill:
-SCHEDULED: <2026-10-16 Fri>
+SCHEDULED: <2026-12-19 Sat>
 :PROPERTIES:
 :DRILL_CARD_TYPE: hide2cloze
 :ID:       e22ed935-2eab-4213-83ca-5844de066ec1
-:DRILL_LAST_INTERVAL: 3.86
-:DRILL_REPEATS_SINCE_FAIL: 2
-:DRILL_TOTAL_REPEATS: 1
+:DRILL_LAST_INTERVAL: 8.9861
+:DRILL_REPEATS_SINCE_FAIL: 3
+:DRILL_TOTAL_REPEATS: 2
 :DRILL_FAILURE_COUNT: 0
 :DRILL_AVERAGE_QUALITY: 3.0
-:DRILL_EASE: 2.36
+:DRILL_EASE: 2.22
 :DRILL_LAST_QUALITY: 3
-:DRILL_LAST_REVIEWED: [Y-10-12 Mon 13:%]
+:DRILL_LAST_REVIEWED: [Y-12-10 Thu 15:%]
 :END:
-Kong [Christian 1||42] regjerte fra [1450] til [1481]
+Kong [Christian 1||42] regjerte fra 1450 til [1481]
 **** Memo
 Kong Christian går inn i den mørke ballsalen med et *stearinlys*, og
 da ser han at alle gjestene har lagt seg til å sove på *solsenger*!
@@ -635,7 +644,7 @@ da ser han at alle gjestene har lagt seg til å sove på *solsenger*!
 :DRILL_CARD_TYPE: hide2cloze
 :ID:       9d4141be-6fef-4841-b74b-98b01b0cedec
 :END:
-Det første nordiske [interregnum] varte fra [1481] til [1483]
+Det første nordiske [interregnum] varte fra 1481 til [1483]
 *** Konge :drill:
 SCHEDULED: <2026-11-15 Sun>
 :PROPERTIES:
@@ -650,7 +659,7 @@ SCHEDULED: <2026-11-15 Sun>
 :DRILL_LAST_QUALITY: 4
 :DRILL_LAST_REVIEWED: [Y-11-11 Wed 16:%]
 :END:
-Kong [Hans||43] regjerte fra [1483] til [1513]
+Kong [Hans||43] regjerte fra 1483 til [1513]
 **** Memo
 Kong *Hans* Borchgrevink er *ikke* invitert av kong Christian til
 ballet, men prøver å snike seg inn via en *stige*, akkurat som hine
@@ -669,7 +678,7 @@ SCHEDULED: <2026-10-18 Sun>
 :DRILL_LAST_QUALITY: 3
 :DRILL_LAST_REVIEWED: [Y-08-24 Mon 13:%]
 :END:
-Kong [Christian 2||44] regjerte fra [1513] til [1523]
+Kong [Christian 2||44] regjerte fra 1513 til [1523]
 **** Memo
 I ballsalen er det en lek der Thorn prøver å score mot en SVANE som FOTBALL-målvakt.
 Og Thorn lurer svanen med først å kyle en klubbe i hodet til svanen.
@@ -687,7 +696,7 @@ SCHEDULED: <2026-10-25 Sun>
 :DRILL_LAST_QUALITY: 5
 :DRILL_LAST_REVIEWED: [Y-10-13 Tue 11:%]
 :END:
-Kong [Frederik 1||45] regjerte fra [1523] til [1533]
+Kong [Frederik 1||45] regjerte fra 1523 til [1533]
 **** Memo
 På datalabben sitter IT-sjef Frederik i drag med *kjole*. Derfor har
 han skrudd lyset, så ingen kan se ham. Men nå har noen tent et
@@ -706,7 +715,7 @@ SCHEDULED: <2026-11-13 Fri>
 :DRILL_LAST_QUALITY: 3
 :DRILL_LAST_REVIEWED: [Y-10-21 Wed 10:%]
 :END:
-Det andre norskdanske interregnum varte fra [1533] til [1537]
+Det andre norskdanske interregnum varte fra 1533 til [1537]
 
 Man klarte ikke å bestemme seg for hvem som skulle bli konge av
 lutheraneren [Christian 3] og den katolske halvbroren hans, [Hans].
@@ -733,7 +742,7 @@ SCHEDULED: <2026-10-17 Sat>
 :DRILL_LAST_QUALITY: 3
 :DRILL_LAST_REVIEWED: [Y-10-13 Tue 12:%]
 :END:
-Kong [Christian 3||46] regjerte fra [1537] til [1559]
+Kong [Christian 3||46] regjerte fra 1537 til [1559]
 **** Memo
 Christian Thorn i ballsalen: med *glanspapirhjerte* festet til brystet
 med en *klype* og med *ballmaske* og klar for slottsball.
@@ -742,7 +751,7 @@ med en *klype* og med *ballmaske* og klar for slottsball.
 :DRILL_CARD_TYPE: hide2cloze
 :ID:       63c29d3d-1c28-4b68-bc9a-4bb04459d3e9
 :END:
-Kong [Frederik 2||47] regjerte fra [1559] til [1588]
+Kong [Frederik 2||47] regjerte fra 1559 til [1588]
 **** Memo
 Når havnesjefen (*svane*) kommer inn i datalabben, prøver Frederik
 Dahl å fange den med et *fiskegarn*.
@@ -760,7 +769,7 @@ SCHEDULED: <2026-11-27 Fri>
 :DRILL_LAST_QUALITY: 4
 :DRILL_LAST_REVIEWED: [Y-10-26 Mon 17:%]
 :END:
-Kong [Christian 4||48] regjerte fra [1588] til [1648].
+Kong [Christian 4||48] regjerte fra 1588 til [1648].
 
 Tapte [Hannibalfeiden], som i Sverige kalles for [Torstensonska kriget].
 Krigen startet i [1643], og endte med Freden i [Brömsebro] i [1645]
@@ -796,7 +805,7 @@ SCHEDULED: <2026-11-11 Wed>
 :DRILL_LAST_QUALITY: 3
 :DRILL_LAST_REVIEWED: [Y-10-26 Mon 17:%]
 :END:
-Kong [Frederik 3||49] regjerte fra [1648] til [1670].
+Kong [Frederik 3||49] regjerte fra 1648 til [1670].
 
 Tapte [Karl X Gustavs første danske krig] fra [1657], som endte med
 Freden i [Roskilde] i [1658].
@@ -827,7 +836,7 @@ SCHEDULED: <2026-11-01 Sun>
 :DRILL_LAST_QUALITY: 5
 :DRILL_LAST_REVIEWED: [Y-08-24 Mon 13:%]
 :END:
-Kong [Christian 5||50] regjerte fra [1670] til [1699]
+Kong [Christian 5||50] regjerte fra 1670 til [1699]
 **** Memo
 Thorn i ballsalen kaster de hvite *hanskene* (pga slåsskamp) ut av
 vinduet. De lander i en *hekk*.
@@ -847,26 +856,26 @@ SCHEDULED: <2026-11-12 Thu>
 :DRILL_LAST_QUALITY: 3
 :DRILL_LAST_REVIEWED: [Y-10-26 Mon 17:%]
 :END:
-Kong [Frederik 4||51] regjerte fra [1699] til [1730]
+Kong [Frederik 4||51] regjerte fra 1699 til [1730]
 **** Memo
 Frederik Dahl, IT-ansvarlig ved hoffet, ringer desperat med
 *alarmbjellen* sin fra labben. Alle *bøkene* i IT-biblioteket står i
 brann.
 *** Konge :drill:
-SCHEDULED: <2026-10-17 Sat>
+SCHEDULED: <2026-12-24 Thu>
 :PROPERTIES:
 :DRILL_CARD_TYPE: hide2cloze
 :ID:       8686ac1e-d842-4fd2-953d-f1116b3ad262
-:DRILL_LAST_INTERVAL: 4.0
-:DRILL_REPEATS_SINCE_FAIL: 2
-:DRILL_TOTAL_REPEATS: 2
+:DRILL_LAST_INTERVAL: 9.648
+:DRILL_REPEATS_SINCE_FAIL: 3
+:DRILL_TOTAL_REPEATS: 3
 :DRILL_FAILURE_COUNT: 1
 :DRILL_AVERAGE_QUALITY: 3.0
-:DRILL_EASE: 2.5
-:DRILL_LAST_QUALITY: 4
-:DRILL_LAST_REVIEWED: [Y-10-13 Tue 12:%]
+:DRILL_EASE: 2.36
+:DRILL_LAST_QUALITY: 3
+:DRILL_LAST_REVIEWED: [Y-12-14 Mon 13:%]
 :END:
-Kong [Christian 6||52] regjerte fra [1730] til [1746]
+Kong [Christian 6||52] regjerte fra 1730 til [1746]
 **** Memo
 Kong Christian Thorn i ballsalen: en *kabalspillende* *elefant* har
 ødelagt ballet, og Christian hjelpeløst å kvele den med en
@@ -876,7 +885,7 @@ Kong Christian Thorn i ballsalen: en *kabalspillende* *elefant* har
 :DRILL_CARD_TYPE: hide2cloze
 :ID:       1929b0dc-9308-431b-bd69-2029b91b1d9f
 :END:
-Kong [Frederik 5||53] regjerte fra [1746] til [1766]
+Kong [Frederik 5||53] regjerte fra 1746 til [1766]
 *** Konge :drill:
 SCHEDULED: <2026-10-17 Sat>
 :PROPERTIES:
@@ -891,7 +900,7 @@ SCHEDULED: <2026-10-17 Sat>
 :DRILL_LAST_QUALITY: 3
 :DRILL_LAST_REVIEWED: [Y-10-13 Tue 14:%]
 :END:
-Kong [Christian 7||54] regjerte fra [1766] til [1808].
+Kong [Christian 7||54] regjerte fra 1766 til [1808].
 
 Førte den «meningsløse» [Tyttebærkrigen] i årene [1788-1789]
 
@@ -924,7 +933,7 @@ SCHEDULED: <2026-11-15 Sun>
 :DRILL_LAST_QUALITY: 4
 :DRILL_LAST_REVIEWED: [Y-11-11 Wed 16:%]
 :END:
-Kong [Frederik 6||55] regjerte fra [1808] til [1814]
+Kong [Frederik 6||55] regjerte fra 1808 til [1814]
 **** Memo
 På datalabben dukker det opp en *elefant*. Frederik blir redd og
 prøver å slå den i hjel med en leketøys-*båt*.
@@ -942,22 +951,22 @@ SCHEDULED: <2026-11-15 Sun>
 :DRILL_LAST_QUALITY: 5
 :DRILL_LAST_REVIEWED: [Y-10-21 Wed 09:%]
 :END:
-Kong [Christian Frederik||56] regjerte fra [1814] til [1814]
+Kong [Christian Frederik||56] regjerte fra 1814 til [1814]
 *** Konge :drill:
-SCHEDULED: <2026-10-16 Fri>
+SCHEDULED: <2026-12-22 Tue>
 :PROPERTIES:
 :DRILL_CARD_TYPE: hide2cloze
 :ID:       d0e07451-0be4-401a-89f8-199a59220ee2
-:DRILL_LAST_INTERVAL: 4.28
-:DRILL_REPEATS_SINCE_FAIL: 2
-:DRILL_TOTAL_REPEATS: 6
+:DRILL_LAST_INTERVAL: 11.7828
+:DRILL_REPEATS_SINCE_FAIL: 3
+:DRILL_TOTAL_REPEATS: 7
 :DRILL_FAILURE_COUNT: 1
-:DRILL_AVERAGE_QUALITY: 4.0
-:DRILL_EASE: 2.66
+:DRILL_AVERAGE_QUALITY: 4.143
+:DRILL_EASE: 2.76
 :DRILL_LAST_QUALITY: 5
-:DRILL_LAST_REVIEWED: [Y-10-12 Mon 13:%]
+:DRILL_LAST_REVIEWED: [Y-12-10 Thu 16:%]
 :END:
-Kong [Karl 2||57] regjerte fra [1814] til [1818]
+Kong [Karl 2||57] regjerte fra 1814 til [1818]
 **** Memo
 På taket er fiolin-Karl litt trist da han bare har en *svane* å danse
 med. Men så ankommer et *tog* fult av salsadansere. Togdøren er så høy
@@ -977,7 +986,7 @@ SCHEDULED: <2026-11-05 Thu>
 :DRILL_LAST_QUALITY: 4
 :DRILL_LAST_REVIEWED: [Y-10-26 Mon 17:%]
 :END:
-Kong [Karl 3 Johan||58] regjerte fra [1818] til [1844]
+Kong [Karl 3 Johan||58] regjerte fra 1818 til [1844]
 *** Konge :drill:
 SCHEDULED: <2026-11-19 Thu>
 :PROPERTIES:
@@ -992,7 +1001,7 @@ SCHEDULED: <2026-11-19 Thu>
 :DRILL_LAST_QUALITY: 3
 :DRILL_LAST_REVIEWED: [Y-10-26 Mon 17:%]
 :END:
-Kong [Oscar 1||59] regjerte fra [1844] til [1859], sammen med sin
+Kong [Oscar 1||59] regjerte fra 1844 til [1859], sammen med sin
 dronning [Josefine].
 **** Memo
 Oskar i 3. etasje med *maske*. Dette gjelder både som *kongenummer* og
@@ -1004,7 +1013,7 @@ Josefine var datter av Napoleons stesønn, Eugène de Beauharnais.
 :DRILL_CARD_TYPE: hide2cloze
 :ID:       33b06c52-e56e-4b2c-874e-28e378d6b0c6
 :END:
-Kong [Karl 4||60] regjerte fra [1859] til [1872]
+Kong [Karl 4||60] regjerte fra 1859 til [1872]
 **** Memo
 Fiolinspiller Karl på taket danser en merkelig type salsa med en
 *bjelle* i den ene hånden og et *stoppskilt* i den andre.
@@ -1022,27 +1031,30 @@ SCHEDULED: <2026-10-24 Sat>
 :DRILL_LAST_QUALITY: 5
 :DRILL_LAST_REVIEWED: [Y-10-13 Tue 11:%]
 :END:
-Kong [Oscar 2||61] regjerte fra [1872] til [1905]
+Kong [Oscar 2||61] regjerte fra 1872 til [1905]
 *** Konge :drill:
-SCHEDULED: <2026-10-17 Sat>
+SCHEDULED: <2026-12-25 Fri>
 :PROPERTIES:
 :DRILL_CARD_TYPE: hide2cloze
 :ID:       9f0aba19-bffe-4ee9-98ad-afc2eecf4cb6
-:DRILL_LAST_INTERVAL: 4.14
-:DRILL_REPEATS_SINCE_FAIL: 2
-:DRILL_TOTAL_REPEATS: 1
+:DRILL_LAST_INTERVAL: 11.1407
+:DRILL_REPEATS_SINCE_FAIL: 3
+:DRILL_TOTAL_REPEATS: 2
 :DRILL_FAILURE_COUNT: 0
 :DRILL_AVERAGE_QUALITY: 5.0
-:DRILL_EASE: 2.6
+:DRILL_EASE: 2.7
 :DRILL_LAST_QUALITY: 5
-:DRILL_LAST_REVIEWED: [Y-10-13 Tue 11:%]
+:DRILL_LAST_REVIEWED: [Y-12-14 Mon 16:%]
 :END:
-Kong [Haakon 7||62] regjerte fra [1905] til [1957]
+Kong [Haakon 7||62] regjerte fra 1905 til [1957]
 *** Konge :drill:
 :PROPERTIES:
 :DRILL_CARD_TYPE: hide2cloze
 :ID:       380c14f2-c40e-4e66-b220-8e2a105e10f4
 :END:
-Kong [Olav 5||63] regjerte fra [1957] til [1991]
-
-(provide 'historie)
+Kong [Olav 5||63] regjerte fra 1957 til [1991]
+*** Konge :drill:
+:PROPERTIES:
+:DRILL_CARD_TYPE: hide2cloze
+:END:
+Kong [Harald 5||64] regjerte fra 1991 til [2026]
