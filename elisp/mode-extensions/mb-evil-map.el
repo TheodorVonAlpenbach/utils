@@ -133,6 +133,18 @@
 (define-key evil-normal-state-map "gs" 'isearch-forward)
 (define-key evil-normal-state-map "gS" 'isearch-backward)
 
+(with-eval-after-load 'eww
+  (evil-define-key '(normal motion) eww-mode-map
+    (kbd "SPC") #'scroll-up-command
+    (kbd "TAB") #'shr-next-link
+    (kbd "<tab>") #'shr-next-link))
+
+(with-eval-after-load 'elfeed-show
+  (evil-define-key '(normal motion) elfeed-show-mode-map
+    (kbd "SPC") #'elfeed-show-scroll-up-or-next
+    (kbd "TAB") #'elfeed-show-next-link
+    (kbd "<tab>") #'elfeed-show-next-link))
+
 (let ((evil-sp-map (make-sparse-keymap)))
   (evil-key-chord-define '(normal motion) global-map "gb" evil-sp-map)
   (define-key evil-sp-map "j" #'sp-down-sexp)

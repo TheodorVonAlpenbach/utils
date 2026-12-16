@@ -53,7 +53,7 @@
                (lambda (argument)
                  (setq chord-mode-argument argument)))
               ((symbol-function 'featurep)
-               (lambda (feature)
+               (lambda (feature &optional _subfeature)
                  (memq feature '(mb-evil key-chord))))
               ((symbol-function 'key-chord-define)
                (lambda (map key definition)
@@ -80,6 +80,21 @@
                 #'mb-evil-buffer))
     (should (eq (lookup-key evil-inner-text-objects-map "D")
                 #'mb-evil-inner-defun))))
+
+(ert-deftest mb-evil-map-news-navigation ()
+  (skip-unless (and (featurep 'evil) (locate-library "elfeed-show")))
+  (require 'eww)
+  (require 'elfeed-show)
+  (dolist (case '((eww-mode scroll-up-command shr-next-link)
+                  (elfeed-show-mode elfeed-show-scroll-up-or-next
+                                    elfeed-show-next-link)))
+    (with-temp-buffer
+      (funcall (nth 0 case))
+      (evil-local-mode 1)
+      (evil-normal-state)
+      (should (eq (key-binding (kbd "SPC")) (nth 1 case)))
+      (should (eq (key-binding (kbd "TAB")) (nth 2 case)))
+      (should (eq (key-binding (kbd "<tab>")) (nth 2 case))))))
 
 (provide 'test-mb-evil-map)
 
