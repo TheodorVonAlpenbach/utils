@@ -143,7 +143,16 @@
   (evil-define-key '(normal motion) elfeed-show-mode-map
     (kbd "SPC") #'elfeed-show-scroll-up-or-next
     (kbd "TAB") #'elfeed-show-next-link
-    (kbd "<tab>") #'elfeed-show-next-link))
+    (kbd "<tab>") #'elfeed-show-next-link
+    (kbd "<return>") #'elfeed-search-show-entry
+    (kbd "p") #'elfeed-show-prev
+    (kbd "s") #'shr-browse-url
+    (kbd "q") #'quiz-import-region))
+
+(with-eval-after-load 'elfeed-search
+  (evil-define-key '(normal motion) elfeed-search-mode-map
+    (kbd "r") #'elfeed-update
+    (kbd "<return>") #'elfeed-search-show-entry))
 
 (let ((evil-sp-map (make-sparse-keymap)))
   (evil-key-chord-define '(normal motion) global-map "gb" evil-sp-map)

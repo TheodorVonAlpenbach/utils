@@ -4,7 +4,40 @@
 
 (require 'cl-lib)
 (require 'subr-x)
+(require 'quiz-config)
+(require 'quiz-edit)
 (require 'quiz-format)
+
+(declare-function elfeed-entry-link "elfeed-db" (entry))
+(declare-function eww-current-url "eww" ())
+(defvar elfeed-show-entry)
+
+(defun quiz-import--region-source ()
+  "Return the current reader's article URL, or an empty string."
+  (or (cond
+       ((derived-mode-p 'eww-mode)
+        (eww-current-url))
+       ((and (derived-mode-p 'elfeed-show-mode)
+             (bound-and-true-p elfeed-show-entry))
+        (elfeed-entry-link elfeed-show-entry)))
+      ""))
+
+(defun quiz-import-region (beg end &optional scratch)
+  "Append the region from BEG to END as a quiz question.
+Use today's quiz file, or `quiz-scratch-buffer-name' when SCRATCH
+is non-nil.  Interactively, a prefix argument selects scratch.
+Record the article URL in EWW or Elfeed; otherwise leave the source
+blank.  Display the quiz buffer without saving it."
+  (interactive "r\nP")
+  (let ((text (string-trim (buffer-substring-no-properties beg end)))
+        (source (quiz-import--region-source)))
+    (when (string-empty-p text)
+      (user-error "The selected region is empty"))
+    (let* ((buffer (quiz-get-buffer (and scratch quiz-scratch-buffer-name)))
+           (end-position (quiz-insert-question text "" source buffer)))
+      (pop-to-buffer buffer)
+      (goto-char end-position)
+      (quiz-beginning-of-item-text "Q"))))
 
 (defun quiz-import-aftenposten-parse-question (text)
   "Parse one Aftenposten question from TEXT.

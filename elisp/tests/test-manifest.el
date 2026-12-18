@@ -113,6 +113,7 @@
     "utils/test-mb-utils-file.el"
     "utils/test-mb-utils-geometry.el"
     "utils/test-mb-utils-io.el"
+    "utils/test-mb-lookup.el"
     "utils/test-mb-utils-iso-time.el"
     "utils/test-mb-utils-matrix.el"
     "utils/test-mb-utils-physics.el"

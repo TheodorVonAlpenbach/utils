@@ -288,7 +288,20 @@ and running Git.")
 (add-hook 'text-mode-hook 'turn-on-auto-fill)
 
 (add-hook 'sh-mode-hook 'display-line-numbers-mode)
-;; DD_API_KEY
+
+;; https://www.nrk.no/rss/ 
+(add-hook 'elfeed-show-mode-hook
+          (lambda ()
+            (setq-local shr-width 80)))
+
+(setq elfeed-feeds
+	'("https://www.nrk.no/nyheter/siste.rss"
+	  "https://www.nrk.no/oslo.rss"
+	  "https://www.nrk.no/filmpolitiet/toppsaker.rss"
+	  "www.nrk.no/sport/toppsaker.rss"
+	  "https://www.focus.it/rss/tecnologia.rss"))
+
+(setq browse-url-browser-function #'eww-browse-url)
 
 ;;; What's this?! (2015-04-30, but now I have a Clue...)
 ;; for some reason the following must be done in addition to the above
@@ -307,6 +320,7 @@ and running Git.")
 ;; autoload?
 (cl-loop for m in (append '(global-map
 			    mb-utils-io
+			    mb-lookup
 			    mb-evil-map
 			    mb-things
 			    mb-lisp
