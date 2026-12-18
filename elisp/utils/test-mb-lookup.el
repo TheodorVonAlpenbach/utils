@@ -32,6 +32,7 @@
 (ert-deftest mb-lookup-browses-constructed-url ()
   (let ((mb-lookup-sources
          '(("Dictionary" . "https://example.org/search?q=%s")))
+        (mb-lookup-source "Dictionary")
         opened)
     (cl-letf (((symbol-function 'browse-url)
                (lambda (url) (setq opened url))))
@@ -39,6 +40,37 @@
     (should
      (equal opened
             "https://example.org/search?q=exact%20phrase"))))
+
+(ert-deftest mb-lookup-uses-and-remembers-default-source ()
+  (let ((mb-lookup-sources
+         '(("Dictionary" . "https://dictionary.example/%s")
+           ("Encyclopedia" . "https://encyclopedia.example/%s")))
+        (mb-lookup-source "Dictionary")
+        opened)
+    (cl-letf (((symbol-function 'browse-url)
+               (lambda (url) (setq opened url))))
+      (mb-lookup-at-point "term")
+      (should (equal opened "https://dictionary.example/term"))
+      (mb-lookup-at-point "topic" "Encyclopedia")
+      (should (equal opened "https://encyclopedia.example/topic"))
+      (should (equal mb-lookup-source "Encyclopedia")))))
+
+(ert-deftest mb-lookup-rejects-an-empty-unconfirmed-query ()
+  (should-error (mb-lookup-at-point " ")
+                :type 'user-error))
+
+(ert-deftest mb-lookup-selects-sources-with-prefix ()
+  (let ((mb-lookup-sources
+         '(("Dictionary" . "https://dictionary.example/%s")
+           ("Encyclopedia" . "https://encyclopedia.example/%s")))
+        (mb-lookup-source "Dictionary"))
+    (should (equal (mb-lookup--source-for-prefix nil) "Dictionary"))
+    (should (equal (mb-lookup--source-for-prefix 2) "Encyclopedia"))
+    (should-error (mb-lookup--source-for-prefix 3) :type 'user-error)
+    (cl-letf (((symbol-function 'completing-read)
+               (lambda (&rest _) "Encyclopedia")))
+      (should
+       (equal (mb-lookup--source-for-prefix '(4)) "Encyclopedia")))))
 
 (provide 'test-mb-lookup)
 

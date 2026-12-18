@@ -298,7 +298,7 @@ and running Git.")
 	'("https://www.nrk.no/nyheter/siste.rss"
 	  "https://www.nrk.no/oslo.rss"
 	  "https://www.nrk.no/filmpolitiet/toppsaker.rss"
-	  "www.nrk.no/sport/toppsaker.rss"
+	  "https://www.nrk.no/sport/toppsaker.rss"
 	  "https://www.focus.it/rss/tecnologia.rss"))
 
 (setq browse-url-browser-function #'eww-browse-url)

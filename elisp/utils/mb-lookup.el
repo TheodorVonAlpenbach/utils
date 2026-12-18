@@ -19,6 +19,12 @@ one `%s' placeholder for the URL-encoded query."
   :type '(alist :key-type string :value-type string)
   :group 'mb)
 
+(defcustom mb-lookup-source "Ordbokene"
+  "Default source for `mb-lookup-at-point'.
+The most recently selected source becomes the value for this option."
+  :type 'string
+  :group 'mb)
+
 (defun mb-lookup--text ()
   "Return the active region or the word at point."
   (string-trim
@@ -33,19 +39,44 @@ one `%s' placeholder for the URL-encoded query."
       (user-error "Unknown lookup source: %s" source))
     (format template (url-hexify-string query))))
 
-(defun mb-lookup-at-point (query source)
+(defun mb-lookup--source-for-prefix (prefix)
+  "Return a lookup source for interactive PREFIX.
+With no prefix return the default source.  With a non-numeric prefix
+prompt for a source.  With a numeric prefix select the corresponding
+entry in `mb-lookup-sources'."
+  (cond
+   ((null prefix)
+    mb-lookup-source)
+   ((integerp prefix)
+    (unless (> prefix 0)
+      (user-error "Lookup source number must be positive: %d" prefix))
+    (let ((source (nth (1- prefix) mb-lookup-sources)))
+      (unless source
+        (user-error "Lookup source %d is not defined" prefix))
+      (car source)))
+   (t
+    (completing-read "Source: " (mapcar #'car mb-lookup-sources)
+                     nil t mb-lookup-source nil mb-lookup-source))))
+
+(defun mb-lookup-at-point (query &optional source prefix)
   "Look up QUERY in SOURCE using `browse-url'.
-When called interactively, use the active region or word at point as
-the initial query."
+When called interactively, use the active region or word at point.
+SOURCE defaults to `mb-lookup-source'.  A plain prefix prompts for
+a source; numeric prefixes select that numbered source.  Selected
+sources are remembered for later lookups."
   (interactive
-   (let ((initial (mb-lookup--text)))
-     (list
-      (read-string "Lookup: " (unless (string-empty-p initial) initial))
-      (completing-read "Source: " (mapcar #'car mb-lookup-sources)
-                       nil t nil nil (caar mb-lookup-sources)))))
+   (list (mb-lookup--text)
+         nil
+         current-prefix-arg))
   (when (string-empty-p (string-trim query))
     (user-error "Lookup query is empty"))
-  (browse-url (mb-lookup-url source (string-trim query))))
+  (let ((selected-source
+         (or source
+             (mb-lookup--source-for-prefix prefix)))
+        (url))
+    (setq url (mb-lookup-url selected-source (string-trim query)))
+    (setq mb-lookup-source selected-source)
+    (browse-url url)))
 
 (provide 'mb-lookup)
 
